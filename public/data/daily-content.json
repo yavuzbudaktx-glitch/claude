@@ -1,26 +1,26 @@
 {
-  "date": "2026-11-29",
-  "generatedAt": "2026-11-29T19:40:15.745Z",
+  "date": "2026-11-30",
+  "generatedAt": "2026-11-30T19:07:26.704Z",
   "art": null,
   "bird": {
-    "name": "Emei leaf warbler",
+    "name": "Rufous-bellied kookaburra",
     "scientific": "",
-    "blurb": "The Emei leaf warbler is a species of leaf warbler. It was formerly included in the \"Old World warbler\" assemblage.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Phylloscopus_emeiensis_-_Wang.QG_-_421952402.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The rufous-bellied kookaburra, originally known as Gaudichaud's kookaburra after French botanist Charles Gaudichaud-Beaupré, is a species of kookaburra that is widely distributed through the forests of lowland New Guinea.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Rufous-bellied_Kookaburra_0A2A2796.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Emei_leaf_warbler",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Emei%20leaf%20warbler%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Rufous-bellied_kookaburra",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Rufous-bellied%20kookaburra%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "United Nations General Assembly resolution 67/19",
-    "description": "2012 resolution concerning Palestine",
-    "extract": "United Nations General Assembly resolution 67/19 was a resolution accepting Palestine as a non-member observer state in the United Nations General Assembly. It was adopted by the sixty-seventh session of the United Nations General Assembly on 29 November 2012, the date of the International Day of Solidarity with the Palestinian People and the 65th anniversary of the adoption by the General Assembly of Resolution 181(II) on the future government of Palestine. The draft resolution was proposed by Palestine's representative at the United Nations. It, however, maintains the status of the Palestine Liberation Organization as the representative of the Palestinian people within the United Nations System. Though strongly contested by the United States and the government of Israel, former Israeli prime minister Ehud Olmert expressed support for the measure. The motion was seen as largely symbolic, though it could allow Palestine to start proceedings at the International Criminal Court against Israel. Its timing, following a year in which Palestine obtained membership of UNESCO and the UN Security Council was unable \"to make a unanimous recommendation\" on their application for full UN membership, and coming several days after the completion of Operation Pillar of Defense, was also noted. The new status equates Palestine with that of the Holy See within the United Nations System and implicitly recognises Palestinian sovereignty.",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/UN_Resolution_of_Palestine_as_Observer_State.svg/960px-UN_Resolution_of_Palestine_as_Observer_State.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "pageUrl": "https://en.wikipedia.org/wiki/United_Nations_General_Assembly_resolution_67%2F19",
-    "source": "Wikipedia · On this day"
+    "title": "Fremantle Prison",
+    "description": "Prison in Fremantle, Western Australia",
+    "extract": "Fremantle Prison, sometimes referred to as Fremantle Gaol or Fremantle Jail, is a former Australian prison and World Heritage Site in Fremantle, Western Australia. The site includes the prison cellblocks, gatehouse, perimeter walls, cottages, and tunnels. It was initially used to hold convicts transported from Britain, but was transferred to the colonial government in 1886 for use for locally-sentenced prisoners. Royal Commissions were held in 1898 and 1911, and instigated some reform to the prison system, but significant changes did not begin until the 1960s. The government department in charge of the prison underwent several reorganisations in the 1970s and 1980s, but the culture of Fremantle Prison was resistant to change. Growing prisoner discontent culminated in a 1988 riot with guards taken hostage, and a fire that caused $1.8 million worth of damage. The prison closed in 1991, replaced by the new maximum-security Casuarina Prison.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Freo_prison_WMAU_gnangarra-131.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Fremantle_Prison",
+    "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
     "title": "APOD",
