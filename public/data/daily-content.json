@@ -1,25 +1,25 @@
 {
-  "date": "2026-11-30",
-  "generatedAt": "2026-12-01T00:24:39.179Z",
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-02T02:07:21.864Z",
   "art": null,
   "bird": {
-    "name": "Rufous-bellied kookaburra",
+    "name": "Crimson-collared grosbeak",
     "scientific": "",
-    "blurb": "The rufous-bellied kookaburra, originally known as Gaudichaud's kookaburra after French botanist Charles Gaudichaud-Beaupré, is a species of kookaburra that is widely distributed through the forests of lowland New Guinea.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Rufous-bellied_Kookaburra_0A2A2796.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The crimson-collared grosbeak is a species of bird in the family Cardinalidae, the cardinals, grosbeaks, and “tanager” allies. It is endemic to Mexico but has occurred several times as a vagrant in southern Texas in the U. S.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Crimson-colored_Grosbeak_From_The_Crossley_ID_Guide_Eastern_Birds.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Rufous-bellied_kookaburra",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Rufous-bellied%20kookaburra%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Crimson-collared_grosbeak",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Crimson-collared%20grosbeak%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Fremantle Prison",
-    "description": "Prison in Fremantle, Western Australia",
-    "extract": "Fremantle Prison, sometimes referred to as Fremantle Gaol or Fremantle Jail, is a former Australian prison and World Heritage Site in Fremantle, Western Australia. The site includes the prison cellblocks, gatehouse, perimeter walls, cottages, and tunnels. It was initially used to hold convicts transported from Britain, but was transferred to the colonial government in 1886 for use for locally-sentenced prisoners. Royal Commissions in 1898 and 1911 instigated some reform to the prison system, but significant changes did not begin until the 1960s. The government department in charge of the prison underwent several reorganisations in the 1970s and 1980s, but the culture of Fremantle Prison was resistant to change. Growing prisoner discontent culminated in a 1988 riot with guards taken hostage and a fire that caused $1.8 million worth of damage. The prison closed in 1991, replaced by the new maximum-security Casuarina Prison.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Freo_prison_WMAU_gnangarra-131.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Fremantle_Prison",
+    "title": "Archie MacLaren",
+    "description": "English cricketer (1871–1944)",
+    "extract": "Archibald Campbell MacLaren was an English cricketer who captained the England cricket team at various times between 1898 and 1909. A right-handed batsman, he played 35 Test matches for England, as captain in 22 of those games, and led the team to defeat in four Ashes series against Australia. An amateur, MacLaren played first-class cricket for Lancashire, captaining that county for most of his career. As a batsman, MacLaren was one of the leading cricketers of his time and had a reputation as a fast-scoring stylist. In 1895, he scored 424 runs in an innings against Somerset which was the highest individual score in first-class cricket until 1923 and remained a record in English cricket until 1994. Opinions were divided over his captaincy. He was a deep thinker on the game and critics believed him to be tactically advanced, but his pessimism, clashes with the selectors and inability to get the best out of his players led most commentators to rate him a poor leader.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Archie_MacLaren.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Archie_MacLaren",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
