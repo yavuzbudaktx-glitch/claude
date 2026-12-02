@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-01",
-  "generatedAt": "2026-12-02T05:13:44.037Z",
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T09:24:11.496Z",
   "art": null,
   "bird": {
-    "name": "Crimson-collared grosbeak",
+    "name": "Crab-plover",
     "scientific": "",
-    "blurb": "The crimson-collared grosbeak is a species of bird in the family Cardinalidae, the cardinals, grosbeaks, and “tanager” allies. It is endemic to Mexico but has occurred several times as a vagrant in southern Texas in the U. S.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Crimson-colored_Grosbeak_From_The_Crossley_ID_Guide_Eastern_Birds.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The crab-plover or crab plover is a coastal wader (shorebird). It is the only member of the genus Dromas and the family Dromadidae. It is unique among waders in making use of ground warmth to aid the incubation of its eggs. The crab-plover is classified in the suborder Lari in a group together with the Glareolidae, and next most closely related to the Laridae, rather than to most other waders such as plovers and sandpipers.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Crab_plover_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Crimson-collared_grosbeak",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Crimson-collared%20grosbeak%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Crab-plover",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Crab-plover%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Archie MacLaren",
-    "description": "English cricketer (1871–1944)",
-    "extract": "Archibald Campbell MacLaren was an English cricketer who captained the England cricket team at various times between 1898 and 1909. A right-handed batsman, he played 35 Test matches for England, as captain in 22 of those games, and led the team to defeat in four Ashes series against Australia. An amateur, MacLaren played first-class cricket for Lancashire, captaining that county for most of his career. As a batsman, MacLaren was one of the leading cricketers of his time and had a reputation as a fast-scoring stylist. In 1895, he scored 424 runs in an innings against Somerset which was the highest individual score in first-class cricket until 1923 and remained a record in English cricket until 1994. Opinions were divided over his captaincy. He was a deep thinker on the game and critics believed him to be tactically advanced, but his pessimism, clashes with the selectors and inability to get the best out of his players led most commentators to rate him a poor leader.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/82/Archie_MacLaren.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Archie_MacLaren",
+    "title": "Chilean cruiser Esmeralda (1883)",
+    "description": "Protected cruiser",
+    "extract": "The Chilean cruiser Esmeralda was the first protected cruiser, a ship type named for an arched armoured deck that protected vital areas such as propulsion machinery and ammunition magazines. The British shipbuilder Armstrong Mitchell constructed Esmeralda in the early 1880s, and it was hailed by the company's founder \"the swiftest and most powerfully armed cruiser in the world\". After Esmeralda entered service, the Chileans deployed it to Panama in 1885 to show the flag during an emerging crisis in the region. The cruiser was later used to support the Congressionalist cause during the 1891 Chilean Civil War.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Crucero_Esmeralda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Chilean_cruiser_Esmeralda_(1883)",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
