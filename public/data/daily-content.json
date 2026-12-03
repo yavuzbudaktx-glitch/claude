@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-02",
-  "generatedAt": "2026-12-02T09:24:11.496Z",
+  "date": "2026-12-03",
+  "generatedAt": "2026-12-03T07:04:07.507Z",
   "art": null,
   "bird": {
-    "name": "Crab-plover",
+    "name": "Common rosefinch",
     "scientific": "",
-    "blurb": "The crab-plover or crab plover is a coastal wader (shorebird). It is the only member of the genus Dromas and the family Dromadidae. It is unique among waders in making use of ground warmth to aid the incubation of its eggs. The crab-plover is classified in the suborder Lari in a group together with the Glareolidae, and next most closely related to the Laridae, rather than to most other waders such as plovers and sandpipers.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Crab_plover_6.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "audioUrl": "",
+    "blurb": "The common rosefinch or scarlet rosefinch is the most widespread and common rosefinch of Asia and Europe.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Carpodacus_erythrinus_284921386.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "audioUrl": "/api/bird-audio?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F0a%2FRosenfink_%2528Carpodacus_erythrinus%2529-Ystad-2021.mp3%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Crab-plover",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Crab-plover%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Common_rosefinch",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Common%20rosefinch%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Chilean cruiser Esmeralda (1883)",
-    "description": "Protected cruiser",
-    "extract": "The Chilean cruiser Esmeralda was the first protected cruiser, a ship type named for an arched armoured deck that protected vital areas such as propulsion machinery and ammunition magazines. The British shipbuilder Armstrong Mitchell constructed Esmeralda in the early 1880s, and it was hailed by the company's founder \"the swiftest and most powerfully armed cruiser in the world\". After Esmeralda entered service, the Chileans deployed it to Panama in 1885 to show the flag during an emerging crisis in the region. The cruiser was later used to support the Congressionalist cause during the 1891 Chilean Civil War.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/49/Crucero_Esmeralda.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Chilean_cruiser_Esmeralda_(1883)",
-    "source": "Wikipedia · Today's Featured Article"
+    "title": "Yoon Suk Yeol",
+    "description": "President of South Korea from 2022 to 2025",
+    "extract": "Yoon Suk Yeol is a South Korean politician who served as the 13th President of South Korea from 2022 until his removal from office in 2025. A member of the People Power Party during his presidency, he had the shortest presidency as an elected leader in the country's democratic history. Yoon previously served as prosecutor general from 2019 to 2021. Yoon is currently serving a life sentence in prison after being convicted of heading an insurrection and other crimes.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/South_Korea_President_Yoon_Suk_Yeol_portrait_%28crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "pageUrl": "https://en.wikipedia.org/wiki/Yoon_Suk_Yeol",
+    "source": "Wikipedia · On this day"
   },
   "nasa": {
     "title": "APOD",
