@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-03",
-  "generatedAt": "2026-12-03T13:49:55.896Z",
+  "date": "2026-12-04",
+  "generatedAt": "2026-12-04T14:51:00.666Z",
   "art": null,
   "bird": {
-    "name": "Common rosefinch",
+    "name": "Bismarck kingfisher",
     "scientific": "",
-    "blurb": "The common rosefinch or scarlet rosefinch is the most widespread and common rosefinch of Asia and Europe.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/19/Carpodacus_erythrinus_284921386.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "audioUrl": "/api/bird-audio?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F0a%2FRosenfink_%2528Carpodacus_erythrinus%2529-Ystad-2021.mp3%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
+    "blurb": "The Bismarck kingfisher is a species of bird in the family Alcedinidae. It is endemic to Papua New Guinea.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ceyx_websteri_-_Bismarck_Kingfisher_-_photo_by_Kai_Squires_%28cropped%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Common_rosefinch",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Common%20rosefinch%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Bismarck_kingfisher",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Bismarck%20kingfisher%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Yoon Suk Yeol",
-    "description": "President of South Korea from 2022 to 2025",
-    "extract": "Yoon Suk Yeol is a South Korean politician who served as the 13th President of South Korea from 2022 until his removal from office in 2025. A member of the People Power Party during his presidency, he had the shortest presidency as an elected leader in the country's democratic history. Yoon previously served as prosecutor general from 2019 to 2021. Yoon is currently serving a life sentence in prison after being convicted of heading an insurrection and other crimes.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/South_Korea_President_Yoon_Suk_Yeol_portrait_%28crop%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "pageUrl": "https://en.wikipedia.org/wiki/Yoon_Suk_Yeol",
-    "source": "Wikipedia · On this day"
+    "title": "Crocodylia",
+    "description": "Order of reptiles",
+    "extract": "Crocodylia or Crocodilia is an order of semiaquatic, predatory reptiles that are known as crocodilians. The order includes the true crocodiles, the alligators and caimans, and the gharial and false gharial. Although the term \"crocodiles\" is sometimes used to refer to all these families, the term \"crocodilians\" is less ambiguous. Crocodilians appeared 83.5 million years ago in the Late Cretaceous period and are the closest living relatives of birds, as the two groups are the only known survivors of the Archosauria.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Crocodilia_montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Crocodylia",
+    "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
     "title": "APOD",
