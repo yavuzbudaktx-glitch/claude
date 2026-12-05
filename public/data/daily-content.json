@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-04",
-  "generatedAt": "2026-12-04T20:00:52.371Z",
+  "date": "2026-12-05",
+  "generatedAt": "2026-12-05T15:41:28.614Z",
   "art": null,
   "bird": {
-    "name": "Bismarck kingfisher",
+    "name": "Bearded tachuri",
     "scientific": "",
-    "blurb": "The Bismarck kingfisher is a species of bird in the family Alcedinidae. It is endemic to Papua New Guinea.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Ceyx_websteri_-_Bismarck_Kingfisher_-_photo_by_Kai_Squires_%28cropped%29.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The bearded tachuri is a Near Threatened species of bird in subfamily Elaeniinae of family Tyrannidae, the tyrant flycatchers. It is found in every mainland South American country except Chile, Ecuador, and Peru.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Polystictus_pectoralis_Bearded_Tachuri.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Bismarck_kingfisher",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Bismarck%20kingfisher%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Bearded_tachuri",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Bearded%20tachuri%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Crocodylia",
-    "description": "Order of reptiles",
-    "extract": "Crocodylia or Crocodilia is an order of semiaquatic, predatory reptiles that are known as crocodilians. The order includes the true crocodiles, the alligators and caimans, and the gharial and false gharial. Although the term \"crocodiles\" is sometimes used to refer to all these families, the term \"crocodilians\" is less ambiguous. Crocodilians appeared 83.5 million years ago in the Late Cretaceous period and are the closest living relatives of birds, as the two groups are the only known survivors of the Archosauria.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/58/Crocodilia_montage.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Crocodylia",
-    "source": "Wikipedia · Today's Featured Article"
+    "title": "2013 Yemeni Ministry of Defense attack",
+    "description": "2013 militant attack in Yemen",
+    "extract": "On 5 December 2013, a coordinated terrorist attack occurred targeting the Ministry of Defense complex in Sanaa, Yemen. Heavily armed militants utilized a car bomb to breach the gates of the complex before storming it and occupying a hospital within it. The attack, which killed 52 people and injured 167, was claimed by Ansar al-Sharia, an affiliate of al-Qaeda in the Arabian Peninsula (AQAP). AQAP later issued an apology for the attack after footage from within the hospital was broadcast showing the gunmen murdering medical personnel.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e5/Yemeni_Ministry_of_Defense_complex_on_fire%2C_Sana%27a%2C_December_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "pageUrl": "https://en.wikipedia.org/wiki/2013_Yemeni_Ministry_of_Defense_attack",
+    "source": "Wikipedia · On this day"
   },
   "nasa": {
     "title": "APOD",
