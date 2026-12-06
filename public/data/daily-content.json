@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-05",
-  "generatedAt": "2026-12-05T19:37:40.834Z",
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-06T15:33:54.610Z",
   "art": null,
   "bird": {
-    "name": "Bearded tachuri",
+    "name": "Wakolo myzomela",
     "scientific": "",
-    "blurb": "The bearded tachuri is a Near Threatened species of bird in subfamily Elaeniinae of family Tyrannidae, the tyrant flycatchers. It is found in every mainland South American country except Chile, Ecuador, and Peru.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Polystictus_pectoralis_Bearded_Tachuri.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The Wakolo myzomela is a species of bird in the family Meliphagidae. It is endemic to Indonesia, where it occurs in the Moluccan Islands of Buru and Seram. Its natural habitats are subtropical or tropical moist lowland forests, subtropical or tropical mangrove forests, and subtropical or tropical moist montane forests.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Myzomela_wakoloensis_elisabethae_416866095_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Bearded_tachuri",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Bearded%20tachuri%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Wakolo_myzomela",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Wakolo%20myzomela%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "2013 Yemeni Ministry of Defense attack",
-    "description": "2013 militant attack in Yemen",
-    "extract": "On 5 December 2013, a coordinated terrorist attack occurred targeting the Ministry of Defense complex in Sanaa, Yemen. Heavily armed militants utilized a car bomb to breach the gates of the complex before storming it and occupying a hospital within it. The attack, which killed 52 people and injured 167, was claimed by Ansar al-Sharia, an affiliate of al-Qaeda in the Arabian Peninsula (AQAP). AQAP later issued an apology for the attack after footage from within the hospital was broadcast showing the gunmen murdering medical personnel.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/e/e5/Yemeni_Ministry_of_Defense_complex_on_fire%2C_Sana%27a%2C_December_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "pageUrl": "https://en.wikipedia.org/wiki/2013_Yemeni_Ministry_of_Defense_attack",
-    "source": "Wikipedia · On this day"
+    "title": "Ico",
+    "description": "2001 video game",
+    "extract": "Ico is a 2001 action-adventure video game by Sony Computer Entertainment for the PlayStation 2. It was first released in September and December 2001 for North America and Japan, respectively, with a March 2002 release for Europe. It was first re-released in Europe with its spiritual successor, Shadow of the Colossus, in 2006. A high-definition remaster, included in the Ico & Shadow of the Colossus Collection, was released for PlayStation 3 in 2011. The story follows Ico and Yorda as they escape an abandoned castle to save each other from being sacrificed. Players control Ico, who must protect Yorda from enemies, assist her across obstacles, and solve puzzles.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/40/Ico_cover_-_EU%2BJP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Ico",
+    "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
     "title": "APOD",
