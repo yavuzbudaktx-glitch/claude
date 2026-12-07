@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-06",
-  "generatedAt": "2026-12-06T19:32:54.657Z",
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T19:01:09.103Z",
   "art": null,
   "bird": {
-    "name": "Wakolo myzomela",
+    "name": "Vesper sparrow",
     "scientific": "",
-    "blurb": "The Wakolo myzomela is a species of bird in the family Meliphagidae. It is endemic to Indonesia, where it occurs in the Moluccan Islands of Buru and Seram. Its natural habitats are subtropical or tropical moist lowland forests, subtropical or tropical mangrove forests, and subtropical or tropical moist montane forests.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Myzomela_wakoloensis_elisabethae_416866095_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The vesper sparrow is a medium-sized New World sparrow. The only member of the genus Pooecetes, it is a pale sparrow with brown streaks that breeds across the grasslands of northern North America. It migrates to winter in the southern United States and Mexico.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Pooecetes_gramineus_-USA-8_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Wakolo_myzomela",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Wakolo%20myzomela%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Vesper_sparrow",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Vesper%20sparrow%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Ico",
-    "description": "2001 video game",
-    "extract": "Ico is a 2001 action-adventure video game by Sony Computer Entertainment for the PlayStation 2. It was first released in September and December 2001 for North America and Japan, respectively, with a March 2002 release for Europe. It was first re-released in Europe with its spiritual successor, Shadow of the Colossus, in 2006. A high-definition remaster, included in the Ico & Shadow of the Colossus Collection, was released for PlayStation 3 in 2011. The story follows Ico and Yorda as they escape an abandoned castle to save each other from being sacrificed. Players control Ico, who must protect Yorda from enemies, assist her across obstacles, and solve puzzles.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/40/Ico_cover_-_EU%2BJP.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Ico",
+    "title": "Map",
+    "description": "Symbolic depiction of spatial relationships",
+    "extract": "In cartography, a map is a representation or abstraction of geographic reality. Maps are used for a wide range of purposes, including navigation, scientific research, governance, and warfare. A common use is route planning, which enables users to find their way to their destination. Specialized maps called charts are used for nautical navigation and aviation. Scientists use maps to organize spatial data in fields such as geology, meteorology, seismology and demographics. Governments use maps for administrative functions such as census, electoral districts, property taxation, dispatching police, and coordinating disaster relief. Military and security organizations use maps for mission planning, surveillance, border management, logistics, and intelligence analysis.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/World_Map_1689.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Map",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
