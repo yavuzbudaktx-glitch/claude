@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-07",
-  "generatedAt": "2026-12-08T00:43:19.737Z",
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T18:06:51.600Z",
   "art": null,
   "bird": {
-    "name": "Vesper sparrow",
+    "name": "Ussher's flycatcher",
     "scientific": "",
-    "blurb": "The vesper sparrow is a medium-sized New World sparrow. The only member of the genus Pooecetes, it is a pale sparrow with brown streaks that breeds across the grasslands of northern North America. It migrates to winter in the southern United States and Mexico.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/94/Pooecetes_gramineus_-USA-8_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "Ussher's flycatcher is a species of bird in the family Muscicapidae. It is found in Ivory Coast, Ghana, Guinea, Guinea-Bissau, Liberia, Nigeria, and Sierra Leone. Its natural habitats are subtropical or tropical dry forests and subtropical or tropical moist lowland forests.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Ussher%27s_Flycatcher.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Vesper_sparrow",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Vesper%20sparrow%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Ussher's_flycatcher",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Ussher's%20flycatcher%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Map",
-    "description": "Symbolic depiction of spatial relationships",
-    "extract": "In cartography, a map is a representation or abstraction of geographic reality. Maps are used for a wide range of purposes, including navigation, scientific research, governance, and warfare. A common use is route planning, which enables users to find their way to their destination. Specialized maps called charts are used for nautical navigation and aviation. Scientists use maps to organize spatial data in fields such as geology, meteorology, seismology and demographics. Governments use maps for administrative functions such as census, electoral districts, property taxation, dispatching police, and coordinating disaster relief. Military and security organizations use maps for mission planning, surveillance, border management, logistics, and intelligence analysis.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/World_Map_1689.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Map",
+    "title": "Hilda Dajč",
+    "description": "Yugoslav Jewish diarist and Holocaust victim (1922–1942)",
+    "extract": "Hilda Dajč was a Yugoslav Jewish student and Holocaust victim. Her letters from the Sajmište concentration camp are effectively the only surviving documents written by Jewish prisoners held there, and represent one of the few surviving first-person accounts from German-occupied Serbia during the Holocaust.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b4/Hilda_Dajc_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Hilda_Daj%C4%8D",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
