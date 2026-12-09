@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T22:35:47.818Z",
+  "date": "2026-12-09",
+  "generatedAt": "2026-12-09T20:32:33.021Z",
   "art": null,
   "bird": {
-    "name": "Ussher's flycatcher",
+    "name": "Rusty thicketbird",
     "scientific": "",
-    "blurb": "Ussher's flycatcher is a species of bird in the family Muscicapidae. It is found in Ivory Coast, Ghana, Guinea, Guinea-Bissau, Liberia, Nigeria, and Sierra Leone. Its natural habitats are subtropical or tropical dry forests and subtropical or tropical moist lowland forests.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Ussher%27s_Flycatcher.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The rusty thicketbird is a bird species. Previously placed in the \"Old World warbler\" family Sylviidae, it does not seem to be a close relative of the typical warblers; probably it belongs in the grass warbler family Locustellidae. It is found in New Britain only.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/OrtygocichlaRubignosaSmit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Ussher's_flycatcher",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Ussher's%20flycatcher%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Rusty_thicketbird",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Rusty%20thicketbird%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Hilda Dajč",
-    "description": "Yugoslav Jewish diarist and Holocaust victim (1922–1942)",
-    "extract": "Hilda Dajč was a Yugoslav Jewish student and Holocaust victim. Her letters from the Sajmište concentration camp are effectively the only surviving documents written by Jewish prisoners held there, and represent one of the few surviving first-person accounts from German-occupied Serbia during the Holocaust.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/b/b4/Hilda_Dajc_portrait.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Hilda_Daj%C4%8D",
+    "title": "Sicilian Baroque",
+    "description": "Baroque architectural style from Sicily",
+    "extract": "Sicilian Baroque is the distinctive form of Baroque architecture which evolved on the island of Sicily, off the southern coast of Italy, in the 17th and 18th centuries, when it was part of the Spanish Empire. The style is recognisable not only by its typical Baroque curves and flourishes, but also by distinctive grinning masks and putti and a particular flamboyance that has given Sicily a unique architectural identity.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Catania%2C_Basilica_Collegiata_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Sicilian_Baroque",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
