@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-09",
-  "generatedAt": "2026-12-10T01:43:10.516Z",
+  "date": "2026-12-10",
+  "generatedAt": "2026-12-10T22:23:13.960Z",
   "art": null,
   "bird": {
-    "name": "Rusty thicketbird",
+    "name": "Blue-banded pitta",
     "scientific": "",
-    "blurb": "The rusty thicketbird is a bird species. Previously placed in the \"Old World warbler\" family Sylviidae, it does not seem to be a close relative of the typical warblers; probably it belongs in the grass warbler family Locustellidae. It is found in New Britain only.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6a/OrtygocichlaRubignosaSmit.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The blue-banded pitta is a species of bird in the family Pittidae. It is native to lowlands of the Borneo montane rain forests.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/0A2A4626_Blue-banded_Pitta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Rusty_thicketbird",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Rusty%20thicketbird%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Blue-banded_pitta",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Blue-banded%20pitta%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Sicilian Baroque",
-    "description": "Baroque architectural style from Sicily",
-    "extract": "Sicilian Baroque is the distinctive form of Baroque architecture which evolved on the island of Sicily, off the southern coast of Italy, in the 17th and 18th centuries, when it was part of the Spanish Empire. The style is recognisable not only by its typical Baroque curves and flourishes, but also by distinctive grinning masks and putti and a particular flamboyance that has given Sicily a unique architectural identity.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Catania%2C_Basilica_Collegiata_-_panoramio.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Sicilian_Baroque",
-    "source": "Wikipedia · Today's Featured Article"
+    "title": "Edwardsville Amazon warehouse collapse",
+    "description": "2021 tornado strike at an Amazon warehouse",
+    "extract": "On the evening of December 10, 2021, the Amazon Logistics DLI4 delivery facility in Edwardsville, Illinois collapsed after being struck by an EF3 tornado, killing 6 workers in the facility and injuring 4. The building was constructed with a storm shelter, but its location was not properly communicated to workers, and workers sheltering in a different part of the building were killed in the collapse.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Destroyed_Amazon_warehouse_in_Edwardsville%2C_Illinois.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "pageUrl": "https://en.wikipedia.org/wiki/Edwardsville_Amazon_warehouse_collapse",
+    "source": "Wikipedia · On this day"
   },
   "nasa": {
     "title": "APOD",
