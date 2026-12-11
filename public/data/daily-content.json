@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-10",
-  "generatedAt": "2026-12-11T04:35:46.551Z",
+  "date": "2026-12-11",
+  "generatedAt": "2026-12-11T23:15:57.738Z",
   "art": null,
   "bird": {
-    "name": "Blue-banded pitta",
+    "name": "Black-winged lory",
     "scientific": "",
-    "blurb": "The blue-banded pitta is a species of bird in the family Pittidae. It is native to lowlands of the Borneo montane rain forests.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/0A2A4626_Blue-banded_Pitta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The black-winged lory, also known as the Biak red lory, is a medium-sized, about 30 cm (12 in) long, long-tailed lory. It has a bright red plumage, black shoulder, red iris, an orange red bill and violet ear-patch behind eye. The underwings are red, becoming yellowish with black tips. The sexes are similar.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/BlackWingedLorikeet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Blue-banded_pitta",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Blue-banded%20pitta%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Black-winged_lory",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Black-winged%20lory%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Edwardsville Amazon warehouse collapse",
-    "description": "2021 tornado strike at an Amazon warehouse",
-    "extract": "On the evening of December 10, 2021, the Amazon Logistics DLI4 delivery facility in Edwardsville, Illinois collapsed after being struck by an EF3 tornado, killing 6 workers in the facility and injuring 4. The building was constructed with a storm shelter, but its location was not properly communicated to workers, and workers sheltering in a different part of the building were killed in the collapse.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/13/Destroyed_Amazon_warehouse_in_Edwardsville%2C_Illinois.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "pageUrl": "https://en.wikipedia.org/wiki/Edwardsville_Amazon_warehouse_collapse",
-    "source": "Wikipedia · On this day"
+    "title": "Robert de Chesney",
+    "description": "12th-century bishop of Lincoln",
+    "extract": "Robert de Chesney was a twelfth-century English Bishop of Lincoln. He was the brother of an important royal official, William de Chesney, and the uncle of Gilbert Foliot, who was successively Bishop of Hereford and Bishop of London. Educated at Oxford or Paris, Chesney was Archdeacon of Leicester before he was elected bishop in December 1148.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Robert_de_Chesney%2C_bishop_of_Lincoln_-_seal%2C_1152.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Robert_de_Chesney",
+    "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
     "title": "APOD",
