@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-11",
-  "generatedAt": "2026-12-12T04:26:29.349Z",
+  "date": "2026-12-12",
+  "generatedAt": "2026-12-12T22:00:54.260Z",
   "art": null,
   "bird": {
-    "name": "Black-winged lory",
+    "name": "Black-necklaced honeyeater",
     "scientific": "",
-    "blurb": "The black-winged lory, also known as the Biak red lory, is a medium-sized, about 30 cm (12 in) long, long-tailed lory. It has a bright red plumage, black shoulder, red iris, an orange red bill and violet ear-patch behind eye. The underwings are red, becoming yellowish with black tips. The sexes are similar.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bf/BlackWingedLorikeet.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The black-necklaced honeyeater or black-chested honeyeater is a species of bird in the family Meliphagidae.\nIt is endemic to Wetar.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Black-necklaced_Honeyeater_iNaturalist.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Black-winged_lory",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Black-winged%20lory%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Black-necklaced_honeyeater",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Black-necklaced%20honeyeater%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Robert de Chesney",
-    "description": "12th-century bishop of Lincoln",
-    "extract": "Robert de Chesney was a twelfth-century English Bishop of Lincoln. He was the brother of an important royal official, William de Chesney, and the uncle of Gilbert Foliot, who was successively Bishop of Hereford and Bishop of London. Educated at Oxford or Paris, Chesney was Archdeacon of Leicester before he was elected bishop in December 1148.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Robert_de_Chesney%2C_bishop_of_Lincoln_-_seal%2C_1152.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Robert_de_Chesney",
+    "title": "Hurricane Frances",
+    "description": "Category 4 Atlantic hurricane in 2004",
+    "extract": "Hurricane Frances was a deadly and destructive tropical cyclone that affected the U.S. state of Florida in 2004. Frances also struck the Bahamas and other portions of the Southeastern United States. A Cape Verde hurricane, it formed from a tropical wave over the Atlantic Ocean, and was the second of four Atlantic hurricanes to have formed during the 2004 season. Within 18 hours of developing, the depression strengthened into Tropical Storm Frances, the sixth named storm of the season. By late the next day, Frances attained hurricane status, and it strengthened further to a major hurricane by August 27. On the following day, Frances became a Category 4 hurricane on the Saffir–Simpson scale, attaining maximum sustained winds of 145 mph (230 km/h). At the time, the hurricane was passing about 135 mi (215 km) north of Saint Thomas, U.S. Virgin Islands.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Frances_2004-08-31_1755Z.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Hurricane_Frances",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
