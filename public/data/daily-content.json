@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-12",
-  "generatedAt": "2026-12-13T03:08:14.211Z",
+  "date": "2026-12-13",
+  "generatedAt": "2026-12-13T21:18:41.775Z",
   "art": null,
   "bird": {
-    "name": "Black-necklaced honeyeater",
+    "name": "White-rumped swift",
     "scientific": "",
-    "blurb": "The black-necklaced honeyeater or black-chested honeyeater is a species of bird in the family Meliphagidae.\nIt is endemic to Wetar.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/78/Black-necklaced_Honeyeater_iNaturalist.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The white-rumped swift is a species of swift. Although this small bird is superficially similar to a house martin, it is not closely related to that passerine species. The resemblances between the swallows and swifts are due to convergent evolution reflecting similar life styles.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/White-rumped_swift%2C_Apus_caffer%2C_at_Suikerbosrand_Nature_Reserve%2C_Gauteng%2C_South_Africa_%2823057155930%29%2C_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Black-necklaced_honeyeater",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Black-necklaced%20honeyeater%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/White-rumped_swift",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=White-rumped%20swift%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Hurricane Frances",
-    "description": "Category 4 Atlantic hurricane in 2004",
-    "extract": "Hurricane Frances was a deadly and destructive tropical cyclone that affected the U.S. state of Florida in 2004. Frances also struck the Bahamas and other portions of the Southeastern United States. A Cape Verde hurricane, it formed from a tropical wave over the Atlantic Ocean, and was the second of four Atlantic hurricanes to have formed during the 2004 season. Within 18 hours of developing, the depression strengthened into Tropical Storm Frances, the sixth named storm of the season. By late the next day, Frances attained hurricane status, and it strengthened further to a major hurricane by August 27. On the following day, Frances became a Category 4 hurricane on the Saffir–Simpson scale, attaining maximum sustained winds of 145 mph (230 km/h). At the time, the hurricane was passing about 135 mi (215 km) north of Saint Thomas, U.S. Virgin Islands.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Frances_2004-08-31_1755Z.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Hurricane_Frances",
-    "source": "Wikipedia · Today's Featured Article"
+    "title": "Leader of the Liberal Democrats",
+    "description": "Most senior politician within the Liberal Democrats in the United Kingdom",
+    "extract": "The Liberal Democrats are a political party in the United Kingdom. Party members elect the leader of the Liberal Democrats, the head and highest-ranking member of the party. Liberal Democrat members of Parliament also elect a deputy leader of the Parliamentary Party in the House of Commons, often colloquially referred to as the deputy leader. Under the federal constitution of the Liberal Democrats the leader is required to be a member of the House of Commons.",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Official_portrait_of_Ed_Davey_MP%2C_2024.jpg/3840px-Official_portrait_of_Ed_Davey_MP%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "pageUrl": "https://en.wikipedia.org/wiki/Leader_of_the_Liberal_Democrats",
+    "source": "Wikipedia · On this day"
   },
   "nasa": {
     "title": "APOD",
