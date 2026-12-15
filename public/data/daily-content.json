@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-14",
-  "generatedAt": "2026-12-15T04:08:55.733Z",
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T08:53:44.553Z",
   "art": null,
   "bird": {
-    "name": "White-gorgeted flycatcher",
+    "name": "Small minivet",
     "scientific": "",
-    "blurb": "The white-gorgeted flycatcher is a species of passerine bird in the Old World flycatcher family. It is native to Bangladesh, Bhutan, China, India, Laos, Myanmar, Nepal, Thailand and Vietnam. Its natural habitat is subtropical or tropical moist montane forests. It was formerly placed in the genus Ficedula.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/White-gorgeted_Flycatcher.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The small minivet is a small passerine bird. This minivet is found in tropical southern Asia from the Indian subcontinent east to Indonesia.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/40/Pericrocotus_cinnamomeus%2C_Small_minivet_%28male%29_-_Bangkok_%2825838143941%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/White-gorgeted_flycatcher",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=White-gorgeted%20flycatcher%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Small_minivet",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Small%20minivet%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Rugrats: Search for Reptar",
-    "description": "1998 video game",
-    "extract": "Rugrats: Search for Reptar is a 1998 platform video game developed by n-Space and published by THQ. It was released in North America in the last quarter of 1998 and the PAL region in November 1998, exclusively for the PlayStation. Based on the television show Rugrats, the game follows the show's main character, Tommy Pickles, who has lost pieces of his Reptar puzzle and seeks to find them. It features stages based on episodes from the television show and minigames. Its sequel is Rugrats: Studio Tour (1999).",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Rugrats_-_Search_for_Reptar_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Rugrats%3A_Search_for_Reptar",
+    "title": "Brian Eaton",
+    "description": "Royal Australian Air Force senior commander (1916–1992)",
+    "extract": "Air Vice-Marshal Brian Alexander Eaton, was a senior commander in the Royal Australian Air Force (RAAF). Born in Tasmania and raised in Victoria, he joined the RAAF in 1936 and was promoted to flight lieutenant on the outbreak of World War II. He held training positions before being posted to No. 3 Squadron at the beginning of 1943, flying P‑40 Kittyhawk fighter-bombers in North Africa. Despite being shot down three times within ten days soon after arriving, Eaton quickly rose to become the unit's commanding officer and, by year's end, had been awarded the Distinguished Flying Cross. His leadership earned him the Distinguished Service Order and Bar in 1944–45, and command of No. 239 Wing RAF in Italy, with the temporary rank of group captain. He was also awarded the US Silver Star in 1946 in recognition of his war service.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/1d/MALTA0154EatonPortrait1954Cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Brian_Eaton",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
