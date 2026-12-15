@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-13",
-  "generatedAt": "2026-12-14T02:39:09.175Z",
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-15T01:20:17.191Z",
   "art": null,
   "bird": {
-    "name": "White-rumped swift",
+    "name": "White-gorgeted flycatcher",
     "scientific": "",
-    "blurb": "The white-rumped swift is a species of swift. Although this small bird is superficially similar to a house martin, it is not closely related to that passerine species. The resemblances between the swallows and swifts are due to convergent evolution reflecting similar life styles.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8a/White-rumped_swift%2C_Apus_caffer%2C_at_Suikerbosrand_Nature_Reserve%2C_Gauteng%2C_South_Africa_%2823057155930%29%2C_crop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The white-gorgeted flycatcher is a species of passerine bird in the Old World flycatcher family. It is native to Bangladesh, Bhutan, China, India, Laos, Myanmar, Nepal, Thailand and Vietnam. Its natural habitat is subtropical or tropical moist montane forests. It was formerly placed in the genus Ficedula.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c2/White-gorgeted_Flycatcher.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/White-rumped_swift",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=White-rumped%20swift%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/White-gorgeted_flycatcher",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=White-gorgeted%20flycatcher%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Leader of the Liberal Democrats",
-    "description": "Most senior politician within the Liberal Democrats in the United Kingdom",
-    "extract": "The Liberal Democrats are a political party in the United Kingdom. Party members elect the leader of the Liberal Democrats, the head and highest-ranking member of the party. Liberal Democrat members of Parliament also elect a deputy leader of the Parliamentary Party in the House of Commons, often colloquially referred to as the deputy leader. Under the federal constitution of the Liberal Democrats the leader is required to be a member of the House of Commons.",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Official_portrait_of_Ed_Davey_MP%2C_2024.jpg/3840px-Official_portrait_of_Ed_Davey_MP%2C_2024.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "pageUrl": "https://en.wikipedia.org/wiki/Leader_of_the_Liberal_Democrats",
-    "source": "Wikipedia · On this day"
+    "title": "Rugrats: Search for Reptar",
+    "description": "1998 video game",
+    "extract": "Rugrats: Search for Reptar is a 1998 platform video game developed by n-Space and published by THQ. It was released in North America in the last quarter of 1998 and the PAL region in November 1998, exclusively for the PlayStation. Based on the television show Rugrats, the game follows the show's main character, Tommy Pickles, who has lost pieces of his Reptar puzzle and seeks to find them. It features stages based on episodes from the television show and minigames. Its sequel is Rugrats: Studio Tour (1999).",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/f/fc/Rugrats_-_Search_for_Reptar_Coverart.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Rugrats%3A_Search_for_Reptar",
+    "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
     "title": "APOD",
