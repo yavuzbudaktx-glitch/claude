@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-17",
-  "generatedAt": "2026-12-17T17:22:43.709Z",
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T12:29:10.504Z",
   "art": null,
   "bird": {
-    "name": "Papuan spinetail",
+    "name": "Pale-eyed thrush",
     "scientific": "",
-    "blurb": "The Papuan spinetail, also known as the Papuan needletail, New Guinea spine-tailed swift or Papuan spine-tailed swift, is a species of swift native to the island of New Guinea.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Mearnsia_novaeguineae_-_avocat_-_708591741.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "audioUrl": "",
+    "blurb": "The pale-eyed thrush is a species of bird in the family Turdidae, the thrushes and allies. It is found in Bolivia, Brazil, Colombia, Ecuador, Guyana, Peru, Suriname, and Venezuela.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Turdus_leucops.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "audioUrl": "/api/bird-audio?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F0f%2FTurdus_leucops_-_Pale-eyed_Thrush_XC243245.mp3%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Papuan_spinetail",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Papuan%20spinetail%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Pale-eyed_thrush",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Pale-eyed%20thrush%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "SMS Schleswig-Holstein",
-    "description": "German Imperial Navy battleship",
-    "extract": "SMS Schleswig-Holstein was the last of the five pre-dreadnought-type Deutschland-class battleships built by the German Kaiserliche Marine. The ship, named for the province of Schleswig-Holstein, was laid down in the Germaniawerft shipyard in Kiel in August 1905 and commissioned into the fleet nearly three years later in July 1908. The ships of her class were already outdated by the time they entered service, being inferior in size, armor, firepower, and speed to the new generation of dreadnought battleships. She nevertheless saw extensive service over a career that lasted nearly forty years, across three iterations of the German Navy.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/14/Bundesarchiv_DVM_10_Bild-23-63-47%2C_Linienschiff_%22Schleswig-Holstein%22.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/SMS_Schleswig-Holstein",
+    "title": "For Your Eyes Only (short story collection)",
+    "description": "Collection of short stories by Ian Fleming",
+    "extract": "For Your Eyes Only is a collection of short stories by Ian Fleming, and the eighth book to feature the fictional British Secret Service agent Commander James Bond. It was first published by Jonathan Cape on 11 April 1960. It marked a change of approach for Fleming, who had previously only written Bond stories as full-length novels.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/For_Your_Eyes_Only-Ian_Fleming.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/For_Your_Eyes_Only_(short_story_collection)",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
