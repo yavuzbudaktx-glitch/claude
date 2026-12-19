@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-18",
-  "generatedAt": "2026-12-18T16:57:47.765Z",
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T11:54:00.281Z",
   "art": null,
   "bird": {
-    "name": "Pale-eyed thrush",
+    "name": "Paddyfield warbler",
     "scientific": "",
-    "blurb": "The pale-eyed thrush is a species of bird in the family Turdidae, the thrushes and allies. It is found in Bolivia, Brazil, Colombia, Ecuador, Guyana, Peru, Suriname, and Venezuela.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/0/08/Turdus_leucops.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "audioUrl": "/api/bird-audio?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F0f%2FTurdus_leucops_-_Pale-eyed_Thrush_XC243245.mp3%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
+    "blurb": "The paddyfield warbler is a species of marsh warbler. It was formerly included in the \"Old World warbler\" assemblage. The Manchurian reed warbler was included in A. agricola as a subspecies.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/74/Paddyfield_Warbler_%28Acrocephalus_agricola%29_in_Kolkata_Im_IMG_0496.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Pale-eyed_thrush",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Pale-eyed%20thrush%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Paddyfield_warbler",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Paddyfield%20warbler%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "For Your Eyes Only (short story collection)",
-    "description": "Collection of short stories by Ian Fleming",
-    "extract": "For Your Eyes Only is a collection of short stories by Ian Fleming, and the eighth book to feature the fictional British Secret Service agent Commander James Bond. It was first published by Jonathan Cape on 11 April 1960. It marked a change of approach for Fleming, who had previously only written Bond stories as full-length novels.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/6/66/For_Your_Eyes_Only-Ian_Fleming.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/For_Your_Eyes_Only_(short_story_collection)",
+    "title": "Martinique macaw",
+    "description": "Extinct species of bird",
+    "extract": "The Martinique macaw or orange-bellied macaw is a hypothetical extinct species of macaw which may have lived on the Lesser Antillean island of Martinique, in the eastern Caribbean Sea. It was scientifically described by Walter Rothschild in 1905, based on a 1630s description of blue and orange-yellow macaws by Jacques Bouton. No other evidence of its existence is known, but it may have been depicted in a 1626 painting. Some writers have suggested that the birds observed were actually blue-and-yellow macaws. The red-tailed blue-and-yellow macaw, another species named by Rothschild in 1907 based on a 1658 account, may be identical to the Martinique macaw, if either ever existed.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/75/Ara_martinica.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Martinique_macaw",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
