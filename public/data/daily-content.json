@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-20",
-  "generatedAt": "2026-12-20T16:20:43.503Z",
+  "date": "2026-12-21",
+  "generatedAt": "2026-12-21T14:54:00.567Z",
   "art": null,
   "bird": {
-    "name": "Yellow-vented woodpecker",
+    "name": "Styan's bulbul",
     "scientific": "",
-    "blurb": "The yellow-vented woodpecker is a species of bird in subfamily Picinae of the woodpecker family Picidae. It is found in Colombia, Ecuador, Peru, and Venezuela.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Yellow-vented_Woodpecker_-_Colombia_S4E8871_%2816223080170%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "Styan's bulbul is a species of bulbul that is endemic to eastern and southern Taiwan. Though locally common in some areas, it has been listed as a species vulnerable to extinction. Its decline has been caused by habitat destruction and hybridisation with the closely related Chinese or light-vented bulbul. The two species' ranges overlap in several areas, partly because birds of the latter species have been released for Buddhist ceremonies. The species has already become extinct in Yilan County (Taiwan).",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Styan%27s_Bulbul_-_Taiwan_S4E5288_%2817052025025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Yellow-vented_woodpecker",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Yellow-vented%20woodpecker%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Styan's_bulbul",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Styan's%20bulbul%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "In Memory of Theo Faiss",
-    "description": "1921 reliefs by Edith Maryon",
-    "extract": "In Memory of Theo Faiss is the name of two related 1921 reliefs by the English sculptor Edith Maryon. A close associate of Anthroposophical Society leader Rudolf Steiner, Maryon made the work to commemorate the seven-year-old Theo Faiss, who was killed by an overturned horse-drawn wagon in 1914. Faiss had been well liked by the community in Dornach, Switzerland—the centre of Steiner's spiritual movement and the place where the Society was building the Goetheanum, a structure designed by Steiner, as its headquarters. In the years afterwards, Steiner frequently invoked Faiss's death, terming it a voluntary sacrifice that enveloped the Goetheanum with a protective spiritual sheath.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f8/In_Memory_of_Theo_Faiss_by_Edith_Maryon_%28version_1%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/In_Memory_of_Theo_Faiss",
+    "title": "Fredonian Rebellion",
+    "description": "1826–27 secession attempt in Mexican Texas",
+    "extract": "The Fredonian Rebellion or Texan revolt of 1826 was the first attempt by Texans to secede from Mexico. The settlers, led by empresario Haden Edwards, declared independence from Mexican Texas and created the Republic of Fredonia near Nacogdoches. The short-lived republic encompassed the land the Mexican government had granted to Edwards in 1825 and included areas that had been previously settled. Edwards's actions soon alienated the established residents, and the increasing hostilities between them and settlers recruited by Edwards led Víctor Blanco of the Mexican government to revoke Edwards's contract.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Map_of_Texas_highlighting_Nacogdoches_County.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Fredonian_Rebellion",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
