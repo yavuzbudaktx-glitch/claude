@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-21",
-  "generatedAt": "2026-12-21T20:26:04.713Z",
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T13:54:10.337Z",
   "art": null,
   "bird": {
-    "name": "Styan's bulbul",
+    "name": "Streaked flycatcher",
     "scientific": "",
-    "blurb": "Styan's bulbul is a species of bulbul that is endemic to eastern and southern Taiwan. Though locally common in some areas, it has been listed as a species vulnerable to extinction. Its decline has been caused by habitat destruction and hybridisation with the closely related Chinese or light-vented bulbul. The two species' ranges overlap in several areas, partly because birds of the latter species have been released for Buddhist ceremonies. The species has already become extinct in Yilan County (Taiwan).",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Styan%27s_Bulbul_-_Taiwan_S4E5288_%2817052025025%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The streaked flycatcher is a passerine bird in the family Tyrannidae, the tyrant flycatchers. It is found in Mexico, in every South American country except El Salvador, in Trinidad and Tobago, in every mainland South American country, and as a vagrant to Bonaire.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/BEM-TE-VI-RAJADO_%28_Myiodynastes_maculatus%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Styan's_bulbul",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Styan's%20bulbul%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Streaked_flycatcher",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Streaked%20flycatcher%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Fredonian Rebellion",
-    "description": "1826–27 secession attempt in Mexican Texas",
-    "extract": "The Fredonian Rebellion or Texan revolt of 1826 was the first attempt by Anglo-American settlers in Texas to secede from Mexico. The settlers, led by empresario Haden Edwards, declared independence from Mexican Texas and created the Republic of Fredonia near Nacogdoches. The short-lived republic encompassed the land the Mexican government had granted to Edwards in 1825 and included areas that had been previously settled. Edwards's actions soon alienated the established residents, and the increasing hostilities between them and settlers recruited by Edwards led Víctor Blanco of the Mexican government to revoke Edwards's contract.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/71/Map_of_Texas_highlighting_Nacogdoches_County.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Fredonian_Rebellion",
-    "source": "Wikipedia · Today's Featured Article"
+    "title": "2018 Sunda Strait tsunami",
+    "description": "Tsunami in coastal regions of Banten and Lampung, Indonesia",
+    "extract": "The 2018 Sunda Strait tsunami occurred on 22 December 2018 at around 21:38 local time after large parts of the southwestern side of Anak Krakatoa collapsed onto its caldera. The landslide spawned a tsunami wave that struck multiple coastal regions in Banten and Lampung, including the tourist destination of Anyer.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Sunda_strait_tsunami.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "pageUrl": "https://en.wikipedia.org/wiki/2018_Sunda_Strait_tsunami",
+    "source": "Wikipedia · On this day"
   },
   "nasa": {
     "title": "APOD",
