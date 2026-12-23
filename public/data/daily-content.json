@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-22",
-  "generatedAt": "2026-12-22T18:08:36.899Z",
+  "date": "2026-12-23",
+  "generatedAt": "2026-12-23T13:36:40.138Z",
   "art": null,
   "bird": {
-    "name": "Streaked flycatcher",
+    "name": "St. Lucia warbler",
     "scientific": "",
-    "blurb": "The streaked flycatcher is a passerine bird in the family Tyrannidae, the tyrant flycatchers. It is found in Mexico, in every South American country except El Salvador, in Trinidad and Tobago, in every mainland South American country, and as a vagrant to Bonaire.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2d/BEM-TE-VI-RAJADO_%28_Myiodynastes_maculatus%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The St. Lucia warbler is a species of passerine in the family Parulidae, the New World warblers. It is endemic to Saint Lucia.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/St._Lucia_Warbler_nEO.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Streaked_flycatcher",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Streaked%20flycatcher%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Saint_Lucia_warbler",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=St.%20Lucia%20warbler%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "2018 Sunda Strait tsunami",
-    "description": "Tsunami in coastal regions of Banten and Lampung, Indonesia",
-    "extract": "The 2018 Sunda Strait tsunami occurred on 22 December 2018 at around 21:38 local time after large parts of the southwestern side of Anak Krakatoa collapsed onto its caldera. The landslide spawned a tsunami wave that struck multiple coastal regions in Banten and Lampung, including the tourist destination of Anyer.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Sunda_strait_tsunami.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "pageUrl": "https://en.wikipedia.org/wiki/2018_Sunda_Strait_tsunami",
-    "source": "Wikipedia · On this day"
+    "title": "Richard Thomas Glyn",
+    "description": "British Army officer (1831–1900)",
+    "extract": "Lieutenant-General Richard Thomas Glyn was a British Army officer. He joined the 82nd Regiment of Foot in 1850 after his father purchased him an ensign's commission. Glyn served with the regiment in the Crimean War and rose in rank to captain before transferring to the 24th Regiment of Foot in 1856. He served with that regiment during the Indian Mutiny and was appointed to command it in 1872. In 1875 he accompanied the regiment's 1st Battalion on service in the Cape Colony, fighting with them in the 9th Cape Frontier War of 1877–78.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Richard_Thomas_Glyn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Richard_Thomas_Glyn",
+    "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
     "title": "APOD",
