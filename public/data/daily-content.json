@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-23",
-  "generatedAt": "2026-12-23T18:04:56.171Z",
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-24T13:43:58.209Z",
   "art": null,
   "bird": {
-    "name": "St. Lucia warbler",
+    "name": "Razor-billed curassow",
     "scientific": "",
-    "blurb": "The St. Lucia warbler is a species of passerine in the family Parulidae, the New World warblers. It is endemic to Saint Lucia.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/32/St._Lucia_Warbler_nEO.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The razor-billed curassow is a species of bird in the family Cracidae, the chachalacas, guans, and curassows. It is found in Bolivia, Brazil, Colombia, and Peru.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Mitu_tuberosa_Whaldener_Endo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Saint_Lucia_warbler",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=St.%20Lucia%20warbler%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Razor-billed_curassow",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Razor-billed%20curassow%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Richard Thomas Glyn",
-    "description": "British Army officer (1831–1900)",
-    "extract": "Lieutenant-General Richard Thomas Glyn was a British Army officer. He joined the 82nd Regiment of Foot in 1850 after his father purchased him an ensign's commission. Glyn served with the regiment in the Crimean War and rose in rank to captain before transferring to the 24th Regiment of Foot in 1856. He served with that regiment during the Indian Mutiny and was appointed to command it in 1872. In 1875 he accompanied the regiment's 1st Battalion on service in the Cape Colony, fighting with them in the 9th Cape Frontier War of 1877–78.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Richard_Thomas_Glyn.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Richard_Thomas_Glyn",
+    "title": "Nativity (Christus)",
+    "description": "Oil on wood panel painting by Petrus Christus",
+    "extract": "The Nativity is a devotional mid-1450s oil-on-wood panel painting by the Early Netherlandish painter Petrus Christus. It shows a nativity scene with grisaille archways and trompe-l'œil sculptured reliefs. Christus was influenced by the first generation of Netherlandish artists, especially Jan van Eyck and Rogier van der Weyden, and the panel is characteristic of the simplicity and naturalism of art of that period. Placing archways as a framing device is a typical van der Weyden device, and here likely borrowed from that artist's Saint John Altarpiece and Miraflores Altarpiece. However, Christus adapts these painterly motifs to a uniquely mid-15th century sensibility, and the unusually large panel—perhaps painted as a central altarpiece panel for a triptych—is nuanced and visually complex. It shows his usual harmonious composition and employment of one-point-perspective, especially evident in the geometric forms of the shed's roof, and his bold use of color. It is one of Christus's most important works. Max Jakob Friedländer definitely attributed the panel to Christus in 1930, concluding that \"in scope and importance, [it] is superior to all other known creations of this master.\"",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Petrus_Christus_Nativit%C3%A9_Haute_r%C3%A9solution.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Nativity_(Christus)",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
