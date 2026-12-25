@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-24",
-  "generatedAt": "2026-12-24T17:57:23.179Z",
+  "date": "2026-12-25",
+  "generatedAt": "2026-12-25T13:34:38.157Z",
   "art": null,
   "bird": {
-    "name": "Razor-billed curassow",
+    "name": "Purple-crowned fairy",
     "scientific": "",
-    "blurb": "The razor-billed curassow is a species of bird in the family Cracidae, the chachalacas, guans, and curassows. It is found in Bolivia, Brazil, Colombia, and Peru.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Mitu_tuberosa_Whaldener_Endo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The purple-crowned fairy is a species of hummingbird in the subfamily Polytminae, the mangoes. It is found from southeastern Mexico south into northern Peru.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Heliothryx_barroti_on_nest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Razor-billed_curassow",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Razor-billed%20curassow%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Purple-crowned_fairy",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Purple-crowned%20fairy%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Nativity (Christus)",
-    "description": "Oil on wood panel painting by Petrus Christus",
-    "extract": "The Nativity is a devotional mid-1450s oil-on-wood panel painting by the Early Netherlandish painter Petrus Christus. It shows a nativity scene with grisaille archways and trompe-l'œil sculptured reliefs. Christus was influenced by the first generation of Netherlandish artists, especially Jan van Eyck and Rogier van der Weyden, and the panel is characteristic of the simplicity and naturalism of art of that period. Placing archways as a framing device is a typical van der Weyden device, and here likely borrowed from that artist's Saint John Altarpiece and Miraflores Altarpiece. However, Christus adapts these painterly motifs to a uniquely mid-15th century sensibility, and the unusually large panel—perhaps painted as a central altarpiece panel for a triptych—is nuanced and visually complex. It shows his usual harmonious composition and employment of one-point-perspective, especially evident in the geometric forms of the shed's roof, and his bold use of color. It is one of Christus's most important works. Max Jakob Friedländer definitely attributed the panel to Christus in 1930, concluding that \"in scope and importance, [it] is superior to all other known creations of this master.\"",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Petrus_Christus_Nativit%C3%A9_Haute_r%C3%A9solution.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Nativity_(Christus)",
-    "source": "Wikipedia · Today's Featured Article"
+    "title": "Azerbaijan Airlines Flight 8243",
+    "description": "2024 aircraft shootdown over Russia",
+    "extract": "Azerbaijan Airlines Flight 8243 was a scheduled international passenger flight from Heydar Aliyev International Airport in Baku, Azerbaijan, to Kadyrov Grozny International Airport near Grozny, Russia, operated by Azerbaijan Airlines. On 25 December 2024, the Embraer E190 operating the flight was severely damaged by a Russian surface-to-air missile during the aircraft's approach to Grozny. The pilots attempted to divert but the hydraulic system failed, leading to a loss of control and ultimately a crash near Aktau International Airport in Aktau, Kazakhstan, with 62 passengers and five crew on board. Of those 67 people, 38 died in the accident, including both of the pilots and a flight attendant, while 29 people survived with injuries.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Azerbaijan_Airlines_-_Embraer_190AR_%28ERJ-190-100IGW%29_4K-AZ65_Antalya_Airport_June_18%2C_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "pageUrl": "https://en.wikipedia.org/wiki/Azerbaijan_Airlines_Flight_8243",
+    "source": "Wikipedia · On this day"
   },
   "nasa": {
     "title": "APOD",
