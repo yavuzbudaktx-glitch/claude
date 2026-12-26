@@ -1,26 +1,26 @@
 {
-  "date": "2026-12-25",
-  "generatedAt": "2026-12-25T17:57:03.125Z",
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-26T12:52:03.042Z",
   "art": null,
   "bird": {
-    "name": "Purple-crowned fairy",
+    "name": "Long-tailed ground dove",
     "scientific": "",
-    "blurb": "The purple-crowned fairy is a species of hummingbird in the subfamily Polytminae, the mangoes. It is found from southeastern Mexico south into northern Peru.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/23/Heliothryx_barroti_on_nest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The long-tailed ground dove is a species of bird in the dove and pigeon family, Columbidae. It is found in Bolivia and Brazil.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Uropelia_campestris_-_Long-tailed_Ground_Dove%3B_Corumb%C3%A1%2C_Mato_Grosso_do_Sul%2C_Brazil.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Purple-crowned_fairy",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Purple-crowned%20fairy%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Long-tailed_ground_dove",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Long-tailed%20ground%20dove%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Azerbaijan Airlines Flight 8243",
-    "description": "2024 aircraft shootdown over Russia",
-    "extract": "Azerbaijan Airlines Flight 8243 was a scheduled international passenger flight from Heydar Aliyev International Airport in Baku, Azerbaijan, to Kadyrov Grozny International Airport near Grozny, Russia, operated by Azerbaijan Airlines. On 25 December 2024, the Embraer E190 operating the flight was severely damaged by a Russian surface-to-air missile during the aircraft's approach to Grozny. The pilots attempted to divert but the hydraulic system failed, leading to a loss of control and ultimately a crash near Aktau International Airport in Aktau, Kazakhstan, with 62 passengers and five crew on board. Of those 67 people, 38 died in the accident, including both of the pilots and a flight attendant, while 29 people survived with injuries.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Azerbaijan_Airlines_-_Embraer_190AR_%28ERJ-190-100IGW%29_4K-AZ65_Antalya_Airport_June_18%2C_2016.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "pageUrl": "https://en.wikipedia.org/wiki/Azerbaijan_Airlines_Flight_8243",
-    "source": "Wikipedia · On this day"
+    "title": "Downtown Line",
+    "description": "Mass Rapid Transit line in Singapore",
+    "extract": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre. Coloured blue on the rail map, the DTL is the fifth MRT line on the network.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Downtown_Line",
+    "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
     "title": "APOD",
