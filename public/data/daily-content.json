@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-26",
-  "generatedAt": "2026-12-26T16:59:39.479Z",
+  "date": "2026-12-27",
+  "generatedAt": "2026-12-27T13:02:59.091Z",
   "art": null,
   "bird": {
-    "name": "Long-tailed ground dove",
+    "name": "Little kingfisher",
     "scientific": "",
-    "blurb": "The long-tailed ground dove is a species of bird in the dove and pigeon family, Columbidae. It is found in Bolivia and Brazil.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/4/45/Uropelia_campestris_-_Long-tailed_Ground_Dove%3B_Corumb%C3%A1%2C_Mato_Grosso_do_Sul%2C_Brazil.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The little kingfisher is a species of kingfisher in the subfamily Alcedininae.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Little_Kingfisher_0A2A6873.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Long-tailed_ground_dove",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Long-tailed%20ground%20dove%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Little_kingfisher",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Little%20kingfisher%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Downtown Line",
-    "description": "Mass Rapid Transit line in Singapore",
-    "extract": "The Downtown Line (DTL) is a rail line on the Singapore Mass Rapid Transit (MRT) system. Operated by SBS Transit, the line runs from Bukit Panjang station in the north-west of the country towards Sungei Bedok station in the east, while also making a loop around the city centre. Coloured blue on the rail map, the DTL is the fifth MRT line on the network.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f9/%28SGP-Singapore%29_Stevens_MRT_Station_Platform_B_2025-02-28.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Downtown_Line",
+    "title": "Deadalive",
+    "description": "15th episode of the 8th season of The X-Files",
+    "extract": "\"Deadalive\" is the fifteenth episode of the eighth season of the science fiction television series The X-Files. It was written by executive producers Chris Carter and Frank Spotnitz, and was directed by Tony Wharmby. It explores the series' alien mythology story arc. Following its North American premiere on April 1, 2001, it received a Nielsen household rating of 7.3 and was watched by 12.4 million viewers. It garnered mixed reviews; while most critics were happy with the return of actor David Duchovny, some criticized the episode's plot holes. It later won the show's last Emmy Award, for Outstanding Makeup.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/d/d9/Deadalive_TXF.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/Deadalive",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
