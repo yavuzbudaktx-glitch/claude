@@ -1,6 +1,6 @@
 {
   "date": "2026-12-28",
-  "generatedAt": "2026-12-28T18:16:51.790Z",
+  "generatedAt": "2026-12-28T21:42:39.306Z",
   "art": null,
   "bird": {
     "name": "Fawn-breasted thrush",
@@ -17,7 +17,7 @@
   "wiki": {
     "title": "Ice core",
     "description": "Cylindrical ice sheet sample",
-    "extract": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier. Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years. Cores are drilled with hand augers or powered drills; they can reach depths of over 3.4 km (2.1 mi), and contain ice up to 800,000 years old.",
+    "extract": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier. Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years. Cores are drilled with hand augers or powered drills; they can reach depths of over 3,400 m (11,200 ft), and contain ice up to 800,000 years old.",
     "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Icecore_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
     "pageUrl": "https://en.wikipedia.org/wiki/Ice_core",
     "source": "Wikipedia · Today's Featured Article"
