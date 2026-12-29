@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-28",
-  "generatedAt": "2026-12-28T21:42:39.306Z",
+  "date": "2026-12-29",
+  "generatedAt": "2026-12-29T14:57:11.390Z",
   "art": null,
   "bird": {
-    "name": "Fawn-breasted thrush",
+    "name": "Eurasian golden oriole",
     "scientific": "",
-    "blurb": "The fawn-breasted thrush is a species of bird in the family Turdidae. It is endemic to the Tanimbar Islands in Indonesia. Its natural habitat is subtropical or tropical moist lowland forests. It is threatened by habitat loss.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Zoothera_machiki_-_James_Eaton_-_336775710.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-    "audioUrl": "",
+    "blurb": "The Eurasian golden oriole, also known as the common golden oriole, is a species of passerine bird, measuring approximately 24cm in length with a wingspan of 44-45cm, and the only Old World oriole breeding in Northern Hemisphere temperate regions. It is a summer migrant in Europe and the Palearctic and spends the winter season in central and southern Africa.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/6/69/Rigogolo-%28Oriolus_oriolus%29_Lazio%2C_isola_di_Ventotene_%28LT%29_19.4.2024_%28cropped%29.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "audioUrl": "/api/bird-audio?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2F0%2F0a%2FOriolus_oriolus_voice.ogg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Fawn-breasted_thrush",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Fawn-breasted%20thrush%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Eurasian_golden_oriole",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Eurasian%20golden%20oriole%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Ice core",
-    "description": "Cylindrical ice sheet sample",
-    "extract": "An ice core is a core sample that is typically removed from an ice sheet or a high mountain glacier. Since the ice forms from the incremental buildup of annual layers of snow, lower layers are older than upper ones, and an ice core contains ice formed over a range of years. Cores are drilled with hand augers or powered drills; they can reach depths of over 3,400 m (11,200 ft), and contain ice up to 800,000 years old.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Icecore_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Ice_core",
+    "title": "The Hand That Signed the Paper",
+    "description": "1994 novel and literary hoax",
+    "extract": "The Hand That Signed the Paper is a 1994 novel and literary hoax. It was written by Helen Darville, now Helen Dale, and was published under the name Helen Demidenko. The novel tells the story of a Ukrainian family that collaborated with Nazi Germany during the Holocaust. While the novel initially received a positive reception and was the 1995 winner of Australia's top literary prize, the Miles Franklin Award, it eventually became the subject of a heated debate—first over accusations of antisemitism, followed by the revelation that Darville had adopted a false identity to imply that the novel was based on her own family history.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/4/40/The_Hand_that_Signed_the_Paper_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/The_Hand_That_Signed_the_Paper",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
