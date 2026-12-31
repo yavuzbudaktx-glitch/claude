@@ -7,6 +7,8 @@ import { Card } from "@/components/Card";
 import { FormGuide, MiniBars, ProgressRing, Sparkline } from "@/components/charts/Charts";
 import { DashboardGrid } from "@/components/dashboard/DashboardGrid";
 import { DayRibbon } from "@/components/widgets/DayRibbon";
+import { HabitsCard } from "@/components/widgets/HabitsCard";
+import { PrayerChecklist } from "@/components/widgets/PrayerTimes";
 import { THEMES, applyThemeDom, type ThemeId } from "@/lib/theme";
 
 // A living style guide for Rest Area.
@@ -169,6 +171,14 @@ export default function StyleGuidePage() {
               <span className="inline-flex items-center gap-1 rounded-full px-1.5 py-[1px] font-mono text-[9.5px] uppercase tracking-wider bg-[var(--accent-soft)] text-accent">tomorrow</span>
             </div>
           </div>
+        </Card>
+      </div>
+
+      {/* ---- the real habits card, live against synced prefs ---- */}
+      <div className="grid md:grid-cols-3 gap-5">
+        <HabitsCard />
+        <Card title="Prayer" collapsible={false} className="h-full md:col-span-2">
+          <PrayerChecklist />
         </Card>
       </div>
 

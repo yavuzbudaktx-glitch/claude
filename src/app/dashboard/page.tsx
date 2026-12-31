@@ -6,6 +6,7 @@ import { Masthead } from "@/components/widgets/Masthead";
 import { TopUtilityBar } from "@/components/widgets/TopUtilityBar";
 import { AnalogClock } from "@/components/AnalogClock";
 import { PrayersVerseCard } from "@/components/widgets/PrayersVerseCard";
+import { HabitsCard } from "@/components/widgets/HabitsCard";
 import { CalendarCard } from "@/components/widgets/CalendarCard";
 import { NewsCard } from "@/components/widgets/NewsCard";
 import { EisenhowerMatrix } from "@/components/widgets/EisenhowerMatrix";
@@ -44,6 +45,7 @@ export default async function Page() {
     calendar: <CalendarCard />,
     news: <NewsCard />,
     prayer: <PrayersVerseCard />,
+    habits: <HabitsCard />,
     tasks: <EisenhowerMatrix userId={user.id} />,
     body: <BodyCard />,
     watchlist: <MoversCard />,

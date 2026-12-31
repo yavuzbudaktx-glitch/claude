@@ -299,3 +299,69 @@ export function FormGuide({
     </div>
   );
 }
+
+/**
+ * A calendar heatmap: one square per day, oldest at the left, laid out in
+ * columns of seven so each column is a week and each row a weekday.
+ *
+ * Days are passed oldest-first and the grid is filled top-to-bottom, which
+ * means the first column starts on whatever weekday the window happens to
+ * begin. That is deliberate — aligning to real weekdays would need leading
+ * blanks and, at this size, a ragged first column reads as noise rather than
+ * as information. What the eye is meant to pick up here is density and gaps.
+ */
+export function Heatmap({
+  days,
+  max,
+  cell = 9,
+  gap = 2,
+  className = "",
+  labelOf,
+  title,
+}: {
+  days: { key: string; value: number }[];
+  max: number;
+  cell?: number;
+  gap?: number;
+  className?: string;
+  labelOf?: (d: { key: string; value: number }) => string;
+  title?: string;
+}) {
+  const cols = Math.ceil(days.length / 7);
+  const w = cols * cell + (cols - 1) * gap;
+  const h = 7 * cell + 6 * gap;
+  return (
+    <svg
+      viewBox={`0 0 ${w} ${h}`}
+      width={w}
+      height={h}
+      className={className}
+      role="img"
+      aria-label={title ?? "Daily history"}
+      style={{ overflow: "visible" }}
+    >
+      {title && <title>{title}</title>}
+      {days.map((d, i) => {
+        const col = Math.floor(i / 7);
+        const row = i % 7;
+        // A day with nothing recorded still gets a square, just a faint one:
+        // the gaps are half the point of a heatmap.
+        const ratio = max > 0 ? Math.min(1, d.value / max) : 0;
+        return (
+          <rect
+            key={d.key}
+            x={col * (cell + gap)}
+            y={row * (cell + gap)}
+            width={cell}
+            height={cell}
+            rx={Math.min(2.5, cell / 3)}
+            fill={ratio === 0 ? "var(--rule)" : "var(--accent)"}
+            opacity={ratio === 0 ? 0.55 : 0.3 + ratio * 0.7}
+          >
+            <title>{labelOf ? labelOf(d) : `${d.key} · ${d.value}`}</title>
+          </rect>
+        );
+      })}
+    </svg>
+  );
+}
