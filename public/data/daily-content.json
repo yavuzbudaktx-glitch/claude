@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-30",
-  "generatedAt": "2026-12-30T18:41:45.455Z",
+  "date": "2026-12-31",
+  "generatedAt": "2026-12-31T14:19:55.789Z",
   "art": null,
   "bird": {
-    "name": "Rufous-collared kingfisher",
+    "name": "Rufous piha",
     "scientific": "",
-    "blurb": "The rufous-collared kingfisher is a species of bird in the family Alcedinidae.\nIt is found in Brunei, Indonesia, Malaysia, Myanmar, and Thailand.\nIts natural habitats are subtropical or tropical moist lowland forest and subtropical or tropical moist montane forest.\nIt is threatened by habitat loss.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Rufous-collared_Kingfisher_-_Thailand_S4E3779.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "blurb": "The rufous piha is a species of bird in the family Cotingidae, the cotingas. Its range extends from southern Mexico throughout Central America and the Chocó-Magdalena region.",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rufous_Piha.jpg/3840px-Rufous_Piha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Rufous-collared_kingfisher",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Rufous-collared%20kingfisher%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Rufous_piha",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Rufous%20piha%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "Love, Inc. (TV series)",
-    "description": "American television sitcom (2005–2006)",
-    "extract": "Love, Inc. is an American television sitcom created by Andrew Secunda, which originally aired for one season on UPN from September 22, 2005, to May 11, 2006. With an ensemble cast led by Busy Philipps, Vince Vieluf, Reagan Gomez-Preston, Ion Overman and Holly Robinson Peete, the show revolves around five matchmakers working at a dating agency. The series was produced by Chase TV, the Littlefield Company, Burg/Koules Television, and Paramount Television. It was distributed by UPN in its original run and later by LivingTV and Nelonen in the United Kingdom and Finland respectively. The executive producers were Adam Chase, Warren Littlefield, Mark Burg and Oren Koules.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/en/9/95/LoveIncIntertitle.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/Love%2C_Inc._(TV_series)",
+    "title": "U.S. Route 31 in Michigan",
+    "description": "U.S. Highway in Michigan",
+    "extract": "US Highway 31 (US 31) is a part of the United States Numbered Highway System that runs from Alabama to the Lower Peninsula of the US state of Michigan. In Michigan, it is a state trunkline highway that runs along the western portion of the Lower Peninsula, from the Indiana–Michigan state line at Bertrand Township north to its terminus at Interstate 75 (I-75) south of Mackinaw City. Along its 355.2-mile-long (571.6 km) route, US 31 follows the Michigan section of the St. Joseph Valley Parkway as well as other freeways and divided highways northward to Ludington. North of there, the trunkline is a rural undivided highway through the Northern Michigan tourist destinations of Traverse City and Petoskey before terminating south of Mackinaw City. Along its route, US 31 has been dedicated in memory of a few different organizations, and sections of it carry the Lake Michigan Circle Tour (LMCT) moniker. Four bridges used by the highway have been recognized for their historic character as well.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/US_31.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/U.S._Route_31_in_Michigan",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
