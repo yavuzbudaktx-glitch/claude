@@ -1,862 +1,871 @@
-/* Side panel controller: talks to the active YouTube tab, loads comments,
- * and drives search / filter / sort / analytics / export / pin. */
+// Side panel: decides which video to show, loads its comments, draws the list.
+import { askYouTube, videoLength, seekTo } from "./page.js";
+import {
+  clock, insights, matchRanges, moments, parsePage, parseWatch,
+  select, sortBy, toCsv, toJson, toText, videoIdFromUrl,
+} from "./core.js";
 
-"use strict";
+const VERSION = chrome.runtime.getManifest().version;
+const REPLY_STEP = 10;
+const LIST_STEP = 40;
+const RETRY_WAITS = [700, 1500, 3000, 6000];
 
-// ------------------------------- state -------------------------------
-const state = {
-  tabId: null,
-  videoId: null,
-  videoTitle: "",
-  comments: [], // loaded top-level comments (each may gain .replies)
-  pins: new Set(), // pinned comment ids for the current video
-  loading: false,
-  loadSeq: 0, // bumped to cancel an in-flight load
-  stopRequested: false,
-  source: "", // "api" | "dom"
-  pagesLoaded: 0,
-};
-
-// ------------------------------- dom ---------------------------------
 const $ = (id) => document.getElementById(id);
-const els = {
-  reload: $("reloadBtn"),
-  controls: $("controls"),
-  search: $("search"),
-  sort: $("sort"),
-  minLikes: $("minLikes"),
-  tsOnly: $("tsOnly"),
-  pinnedOnly: $("pinnedOnly"),
-  copy: $("copyBtn"),
-  csv: $("csvBtn"),
-  json: $("jsonBtn"),
-  txt: $("txtBtn"),
-  analyticsBtn: $("analyticsBtn"),
-  debugBtn: $("debugBtn"),
-  analytics: $("analytics"),
-  scrapeBtn: $("scrapeBtn"),
-  stopBtn: $("stopBtn"),
-  status: $("status"),
-  list: $("list"),
-  count: $("countLabel"),
-  videoTitle: $("videoTitle"),
-};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const num = (n) => Math.round(n).toLocaleString("en-US");
+const compact = (n) => new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+const plural = (n, one, many = one + "s") => `${num(n)} ${n === 1 ? one : many}`;
 
-// --------------------------- utilities -------------------------------
-const TS_RE = /(?:\d{1,2}:)?\d{1,2}:\d{2}/g;
-
-function tsToSeconds(ts) {
-  const parts = ts.split(":").map(Number);
-  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-  if (parts.length === 2) return parts[0] * 60 + parts[1];
-  return 0;
+/** Tiny DOM builder. Text always goes in as text, never as HTML. */
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k in node && !k.startsWith("aria-")) node[k] = v;
+    else node.setAttribute(k, v);
+  }
+  node.append(...children.filter((c) => c !== null && c !== undefined && c !== false));
+  return node;
+}
+function icon(name) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", "#i-" + name);
+  svg.append(use);
+  return svg;
 }
 
-function hasTimestamp(text) {
-  TS_RE.lastIndex = 0;
-  return TS_RE.test(text);
-}
+// ------------------------------------------------------------------- sessions
+// One session per video. Everything loaded for a video lives on its own session,
+// so comments from two videos can never mix, and going back to a video is instant.
 
-// Parse relative time ("3 months ago", "just now") into an approximate age in
-// seconds so we can offer newest/oldest sorting without absolute timestamps.
-const UNIT_SECS = {
-  second: 1,
-  minute: 60,
-  hour: 3600,
-  day: 86400,
-  week: 604800,
-  month: 2629800,
-  year: 31557600,
-};
-function relativeAge(text) {
-  if (!text) return Number.MAX_SAFE_INTEGER;
-  const t = text.toLowerCase();
-  if (t.includes("just now") || t.includes("moment")) return 0;
-  const m = t.match(/(\d+)\s*(second|minute|hour|day|week|month|year)/);
-  if (!m) return Number.MAX_SAFE_INTEGER;
-  return parseInt(m[1], 10) * (UNIT_SECS[m[2]] || 1);
-}
+const sessions = new Map();
+let current = null;
+const ui = { view: "all", query: "", minLikes: 0, sort: "likes", limit: LIST_STEP, insights: false };
 
-function debounce(fn, ms) {
-  let h;
-  return (...a) => {
-    clearTimeout(h);
-    h = setTimeout(() => fn(...a), ms);
+function newSession(videoId, tab) {
+  return {
+    videoId,
+    tabId: tab.id,
+    title: (tab.title || "").replace(/^\(\d+\)\s*/, "").replace(/\s*-\s*YouTube$/, ""),
+    comments: [],
+    byId: new Map(),
+    pins: new Set(),
+    status: "new", // new | loading | paused | stopped | failed | off | done
+    message: "",
+    note: "",
+    total: null,
+    length: 0,
+    token: null,
+    used: new Set(),
+    run: null,
+    log: [],
   };
 }
 
-// Build a text fragment with clickable timestamps + highlighted search matches.
-// Uses DOM nodes throughout, so comment text is never treated as HTML (no XSS).
-function renderText(text, query) {
-  const frag = document.createDocumentFragment();
-  TS_RE.lastIndex = 0;
-  let last = 0;
-  let m;
-  while ((m = TS_RE.exec(text)) !== null) {
-    if (m.index > last) appendPlain(frag, text.slice(last, m.index), query);
-    const span = document.createElement("span");
-    span.className = "ts";
-    span.textContent = m[0];
-    span.dataset.s = String(tsToSeconds(m[0]));
-    frag.appendChild(span);
-    last = m.index + m[0].length;
-  }
-  if (last < text.length) appendPlain(frag, text.slice(last), query);
-  return frag;
+const CANCELLED = Symbol("cancelled");
+
+async function inPage(tabId, func, ...args) {
+  const [r] = await chrome.scripting.executeScript({ target: { tabId }, world: "MAIN", func, args });
+  return r ? r.result : null;
 }
 
-function appendPlain(frag, str, query) {
-  if (!query) {
-    frag.appendChild(document.createTextNode(str));
+/** One request, with retries. Throws CANCELLED once its run is cancelled. */
+async function request(s, run, body) {
+  for (let attempt = 0; ; attempt++) {
+    let r;
+    try {
+      r = (await inPage(s.tabId, askYouTube, body)) || { error: "no-answer" };
+    } catch (e) {
+      r = { error: String(e.message || e) };
+    }
+    if (run.cancelled) throw CANCELLED;
+    if (r.data) {
+      if (s.note) s.note = "";
+      return r.data;
+    }
+    s.log.push(r.error);
+    if (attempt >= RETRY_WAITS.length || /http-40[04]|No tab with id/.test(r.error)) throw new Error(r.error);
+    if (attempt > 0) {
+      s.note = "YouTube isn't answering. Trying again…";
+      draw();
+    }
+    await sleep(RETRY_WAITS[attempt]);
+    if (run.cancelled) throw CANCELLED;
+  }
+}
+
+function halt(s, status) {
+  if (!s || s.status !== "loading") return;
+  s.run.cancelled = true;
+  s.status = status;
+  s.note = "";
+}
+
+/** Load a session, or carry on from where it stopped. */
+async function load(s) {
+  if (s.status === "loading") return;
+  const run = (s.run = { cancelled: false });
+  s.status = "loading";
+  s.message = "";
+  draw();
+  try {
+    if (!s.token) {
+      for (let tries = 0; ; tries++) {
+        // Asking by video id is what guarantees these are this video's comments.
+        // The data already in the page can still belong to an earlier video.
+        const watch = parseWatch(await request(s, run, { videoId: s.videoId }));
+        if (watch.title) s.title = watch.title;
+        if (watch.token) {
+          s.token = watch.token;
+          break;
+        }
+        if (watch.message) {
+          s.status = "off";
+          s.message = watch.message;
+          draw();
+          return;
+        }
+        if (tries === 2) throw new Error("no-comments-section");
+        await sleep(800);
+        if (run.cancelled) throw CANCELLED;
+      }
+      inPage(s.tabId, videoLength, s.videoId).then((n) => ((s.length = n || 0), draw()), () => {});
+    }
+    let blanks = 0;
+    while (s.token) {
+      const page = parsePage(await request(s, run, { continuation: s.token }));
+      const added = addComments(s, page.items);
+      if (page.total !== null) s.total = page.total;
+      s.used.add(s.token);
+      if (page.token && s.used.has(page.token)) throw new Error("repeated-page");
+      blanks = added ? 0 : blanks + 1;
+      if (blanks === 4 && page.token) throw new Error("empty-pages");
+      s.token = page.token;
+      draw();
+    }
+    s.status = "done";
+  } catch (e) {
+    if (e === CANCELLED) return; // whoever cancelled has already set the status
+    s.status = "failed";
+    s.message = String(e.message || e);
+  }
+  s.note = "";
+  draw();
+}
+
+function addComments(s, items) {
+  let added = 0;
+  for (const c of items) {
+    if (s.byId.has(c.id)) continue;
+    c.order = s.comments.length;
+    s.byId.set(c.id, c);
+    s.comments.push(c);
+    added++;
+  }
+  return added;
+}
+
+// ------------------------------------------------------------ choosing a video
+
+let detecting = 0;
+
+async function detect({ fresh = false } = {}) {
+  const mine = ++detecting;
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (mine !== detecting) return;
+  const videoId = videoIdFromUrl(tab && tab.url);
+
+  if (!videoId) {
+    // Looking at another tab? Keep showing the video as long as its tab is still on it.
+    if (current) {
+      const t = await chrome.tabs.get(current.tabId).catch(() => null);
+      if (mine !== detecting) return;
+      if (t && videoIdFromUrl(t.url) === current.videoId) return fresh ? restart(t) : undefined;
+    }
+    return show(null);
+  }
+  if (fresh) return restart(tab);
+  if (current && current.videoId === videoId) {
+    current.tabId = tab.id;
     return;
   }
-  const lower = str.toLowerCase();
-  const q = query.toLowerCase();
-  let i = 0;
-  let pos;
-  while ((pos = lower.indexOf(q, i)) !== -1) {
-    if (pos > i) frag.appendChild(document.createTextNode(str.slice(i, pos)));
-    const mk = document.createElement("mark");
-    mk.textContent = str.slice(pos, pos + q.length);
-    frag.appendChild(mk);
-    i = pos + q.length;
+  let s = sessions.get(videoId);
+  if (s) s.tabId = tab.id;
+  else s = await open(videoId, tab);
+  if (mine === detecting) show(s);
+}
+
+async function open(videoId, tab) {
+  const s = newSession(videoId, tab);
+  const key = "ycg_pins_" + videoId;
+  const saved = await chrome.storage.local.get(key).catch(() => ({}));
+  if (Array.isArray(saved[key])) s.pins = new Set(saved[key]);
+  return s;
+}
+
+async function restart(tab) {
+  const mine = detecting;
+  const s = await open(videoIdFromUrl(tab.url), tab);
+  if (mine === detecting) show(s, true);
+}
+
+function show(s, keepFilters = false) {
+  halt(current, "paused");
+  current = s;
+  cards.clear();
+  $("list").replaceChildren();
+  if (!keepFilters) {
+    Object.assign(ui, { view: "all", query: "", minLikes: 0, sort: "likes" });
+    $("query").value = $("minLikes").value = "";
+    $("sort").value = "likes";
   }
-  if (i < str.length) frag.appendChild(document.createTextNode(str.slice(i)));
-}
-
-function setStatus(msg, isError) {
-  els.status.textContent = msg;
-  els.status.classList.toggle("error", !!isError);
-  els.status.hidden = !msg;
-}
-
-// --------------------------- tab / video -----------------------------
-async function getActiveTab() {
-  let tabs = await chrome.tabs.query({ active: true, currentWindow: true });
-  if (!tabs.length) {
-    tabs = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+  ui.insights = false;
+  ui.limit = LIST_STEP;
+  $("scroller").scrollTop = 0;
+  if (s) {
+    sessions.delete(s.videoId);
+    sessions.set(s.videoId, s);
+    if (sessions.size > 6) sessions.delete(sessions.keys().next().value);
+    if (["new", "paused", "failed"].includes(s.status)) return void load(s);
   }
-  return tabs[0] || null;
+  drawNow();
 }
 
-function videoIdFromUrl(url) {
+// -------------------------------------------------------------------- replies
+
+async function loadReplies(s, c, want) {
+  const t = c.thread;
+  if (t.busy) return;
+  t.busy = true;
+  t.error = false;
+  refreshCard(c);
+  const run = { cancelled: false };
   try {
-    const u = new URL(url);
-    if (u.hostname.endsWith("youtube.com") && u.pathname === "/watch") {
-      return u.searchParams.get("v");
+    while (t.items.length < want && t.tokens.length) {
+      const token = t.tokens[0];
+      const page = parsePage(await request(s, run, { continuation: token }));
+      t.tokens.shift();
+      t.used.add(token);
+      addReplies(t, page.items);
+      for (const next of [page.token, ...page.items.map((r) => r.replyToken)]) {
+        if (next && !t.used.has(next) && !t.tokens.includes(next)) t.tokens.push(next);
+      }
     }
-    if (u.hostname === "youtu.be") return u.pathname.slice(1);
-  } catch (e) {
-    /* ignore */
+  } catch {
+    t.error = true;
+    s.note = "";
+  }
+  t.busy = false;
+  refreshCard(c);
+}
+
+function addReplies(t, items) {
+  for (const r of items) {
+    if (t.ids.has(r.id)) continue;
+    t.ids.add(r.id);
+    r.order = t.items.length;
+    t.items.push(r);
+    addReplies(t, r.firstReplies);
+  }
+}
+
+function wantedReplies(t) {
+  return t.sort === "likes" ? Infinity : t.shown;
+}
+
+function toggleReplies(c) {
+  if (!c.thread) {
+    c.thread = {
+      open: false, shown: REPLY_STEP, sort: "posted", items: [], ids: new Set(),
+      tokens: c.replyToken ? [c.replyToken] : [], used: new Set(), busy: false, error: false,
+    };
+    addReplies(c.thread, c.firstReplies);
+  }
+  const t = c.thread;
+  t.open = !t.open;
+  if (t.open) loadReplies(current, c, wantedReplies(t));
+  else refreshCard(c);
+}
+
+function threadEl(c) {
+  const t = c.thread;
+  const box = el("div", { className: "thread" });
+  if (c.replyCount > 3) {
+    const pick = (value, label) =>
+      el("button", { "data-act": "order", "data-order": value, "aria-pressed": String(t.sort === value) }, label);
+    box.append(el("div", { className: "order" }, pick("posted", "As posted"), pick("likes", "Most liked")));
+  }
+  // "Most liked" needs every reply before it can show the right first ten.
+  const waiting = t.sort === "likes" && t.tokens.length > 0;
+  const list = waiting ? [] : t.sort === "likes" ? sortBy(t.items, "likes") : t.items;
+  const visible = list.slice(0, t.shown);
+  for (const r of visible) box.append(commentEl(r, true));
+
+  if (t.busy) {
+    const got = waiting && t.items.length ? ` ${num(t.items.length)} so far` : "";
+    box.append(el("div", { className: "busy", role: "status" }, "Loading replies…" + got));
+  } else if (t.error) {
+    box.append(el("div", { className: "busy" }, "Couldn't load the replies. ", el("button", { className: "more", "data-act": "retry" }, "Try again")));
+  } else {
+    const left = (t.tokens.length ? Math.max(c.replyCount, t.items.length + 1) : t.items.length) - visible.length;
+    if (left > 0) {
+      const n = Math.min(REPLY_STEP, left);
+      box.append(el("button", { className: "replies", "data-act": "more-replies" }, `Show ${n} more`, el("span", { className: "note" }, `\u00a0of ${num(left)} left`)));
+    } else if (!visible.length) {
+      box.append(el("div", { className: "busy" }, "These replies are no longer available."));
+    }
+  }
+  return box;
+}
+
+// ------------------------------------------------------------------- comments
+
+const cards = new Map(); // comment id → its element, reused between draws
+
+function textNodes(c) {
+  const out = [];
+  const times = c.times;
+  const marks = matchRanges(c.text, ui.query.trim());
+  const run = (from, to) => {
+    let at = from;
+    for (const [a, b] of marks) {
+      const x = Math.max(a, from), y = Math.min(b, to);
+      if (y <= x) continue;
+      if (x > at) out.push(c.text.slice(at, x));
+      out.push(el("mark", {}, c.text.slice(x, y)));
+      at = y;
+    }
+    if (at < to) out.push(c.text.slice(at, to));
+  };
+  let at = 0;
+  for (const t of times) {
+    run(at, t.start);
+    out.push(el("button", { className: "time", "data-act": "seek", "data-s": t.seconds, title: "Jump to this moment" }, c.text.slice(t.start, t.end)));
+    at = t.end;
+  }
+  run(at, c.text.length);
+  return out;
+}
+
+const isLong = (c) => c.text.length > 420 || c.text.split("\n").length > 8;
+
+function nameEl(c) {
+  const b = el("b");
+  let at = 0;
+  for (const [x, y] of matchRanges(c.author, ui.query.trim())) {
+    b.append(c.author.slice(at, x), el("mark", {}, c.author.slice(x, y)));
+    at = y;
+  }
+  b.append(c.author.slice(at));
+  return b;
+}
+
+function commentEl(c, isReply = false) {
+  const face = el("div", { className: "avatar" }, el("span", { "aria-hidden": "true" }, (c.author.replace(/^@/, "")[0] || "?").toUpperCase()));
+  if (c.avatar) {
+    const img = el("img", { alt: "", loading: "lazy", referrerPolicy: "no-referrer", src: c.avatar });
+    img.addEventListener("error", () => img.remove());
+    face.append(img);
+  }
+  const link = `https://www.youtube.com/watch?v=${current.videoId}&lc=${encodeURIComponent(c.id)}`;
+  const who = el(
+    "div",
+    { className: "who" },
+    c.creator ? el("span", { className: "badge", title: "Made this video" }, c.author) : nameEl(c),
+    el("a", { href: link, target: "_blank", rel: "noopener", title: "Open this comment on YouTube" }, c.when || "Open"),
+    c.hearted && el("span", { className: "note heart", title: "Liked by the creator" }, icon("heart")),
+    c.channelPin && el("span", { className: "note" }, "Pinned by creator")
+  );
+
+  const cut = isLong(c) && !c.expanded && !ui.query.trim();
+  const body = el("div", {}, who, el("div", { className: "text" + (cut ? " cut" : "") + (c.text.length > 160 ? " long" : "") }, ...textNodes(c)));
+  if (isLong(c) && !ui.query.trim()) {
+    body.append(el("button", { className: "more", "data-act": "expand" }, c.expanded ? "Show less" : "Read more"));
+  }
+
+  const acts = el(
+    "div",
+    { className: "acts" },
+    el("span", { className: "likes", title: plural(c.likes, "like") }, icon("like"), c.likeLabel)
+  );
+  if (!isReply) {
+    const open = !!(c.thread && c.thread.open);
+    if (c.replyCount || c.replyToken || c.firstReplies.length) {
+      const n = c.replyCount || c.firstReplies.length;
+      acts.append(el("button", { className: "replies", "data-act": "replies", "aria-expanded": String(open) }, n ? plural(n, "reply", "replies") : "Replies", icon("down")));
+    }
+    const pinned = current.pins.has(c.id);
+    acts.append(
+      el("button", { className: "icon push", "data-act": "copy", "aria-label": "Copy comment", title: "Copy comment" }, icon("copy")),
+      el("button", { className: "icon pin", "data-act": "pin", "aria-pressed": String(pinned), "aria-label": "Pin comment", title: pinned ? "Unpin" : "Pin" }, icon("pin"))
+    );
+  }
+  body.append(acts);
+  const card = el("article", { className: "comment", "data-id": c.id }, face, body);
+  if (!isReply && c.thread && c.thread.open) card.append(threadEl(c));
+  return card;
+}
+
+/** Everything that changes how a card looks, apart from its reply thread. */
+const cardKey = () => ui.query.trim();
+
+function cardFor(c) {
+  let card = cards.get(c.id);
+  if (!card || card.key !== cardKey()) {
+    const fresh = commentEl(c);
+    if (card && card.isConnected) card.replaceWith(fresh);
+    fresh.key = cardKey();
+    cards.set(c.id, fresh);
+    card = fresh;
+  }
+  return card;
+}
+
+/** Rebuild one card in place (reply thread, pin, read more), keeping focus. */
+function refreshCard(c) {
+  const old = cards.get(c.id);
+  if (!old) return;
+  const act = old.contains(document.activeElement) && document.activeElement.dataset.act;
+  const order = act === "order" && document.activeElement.dataset.order;
+  const fresh = commentEl(c);
+  fresh.key = cardKey();
+  fresh.classList.toggle("hero", old.classList.contains("hero"));
+  fresh.classList.toggle("loud", old.classList.contains("loud"));
+  old.replaceWith(fresh);
+  cards.set(c.id, fresh);
+  if (act) fresh.querySelector(`[data-act="${act}"]${order ? `[data-order="${order}"]` : ""}`)?.focus({ preventScroll: true });
+}
+
+// -------------------------------------------------------------------- drawing
+
+let drawTimer = 0;
+/** Ask for a redraw soon. Pages arrive fast, so several share one redraw. */
+function draw() {
+  if (!drawTimer) drawTimer = setTimeout(drawNow, current && current.comments.length ? 300 : 0);
+}
+
+function drawNow({ toTop = false } = {}) {
+  clearTimeout(drawTimer);
+  drawTimer = 0;
+  const s = current;
+  const loading = !!s && s.status === "loading";
+  const reading = toTop ? null : readingSpot(); // measured before anything moves
+  const has = !!s && s.comments.length > 0;
+  $("video").hidden = !s;
+  $("bar").hidden = !has;
+  $("insightsBtn").disabled = $("exportBtn").disabled = !has;
+  $("skeleton").hidden = !(loading && !has);
+  $("progress").classList.toggle("on", loading);
+
+  drawEmpty(s, has);
+  if (!s) {
+    for (const id of ["notice", "end", "insights", "track"]) $(id).hidden = true;
+    return;
+  }
+
+  const replies = s.comments.reduce((n, c) => n + c.replyCount, 0);
+  const covered = s.comments.length + replies;
+  const pct = s.status === "done" ? 100 : s.total ? Math.min(98, (covered / s.total) * 100) : 5;
+  $("progress").firstElementChild.style.width = pct + "%";
+  $("progress").setAttribute("aria-valuenow", Math.round(pct));
+  if ($("title").textContent !== s.title) $("title").textContent = s.title;
+  const thumb = `https://i.ytimg.com/vi/${s.videoId}/mqdefault.jpg`;
+  if ($("thumb").src !== thumb) $("thumb").src = thumb;
+  $("totals").textContent = !has
+    ? loading ? "Loading comments…" : ""
+    : loading && s.total
+      ? `Loading… ${num(covered)} of ${num(s.total)}`
+      : `${plural(s.comments.length, "comment")}, ${plural(replies, "reply", "replies")}`;
+
+  drawNotice(s, has, loading);
+  $("insightsBtn").setAttribute("aria-pressed", String(ui.insights));
+  $("insights").hidden = !ui.insights;
+  $("filters").hidden = ui.insights;
+  $("list").hidden = ui.insights;
+  if (ui.insights) {
+    $("track").hidden = $("end").hidden = $("empty").hidden = true;
+    drawInsights(s);
+    return;
+  }
+  if (has) drawList(s, loading, covered, toTop, reading);
+  else $("track").hidden = $("end").hidden = true;
+}
+
+/** The comment at the top of the view, so new ones arriving above don't move it. */
+function readingSpot() {
+  if ($("list").hidden || $("scroller").scrollTop <= $("video").offsetHeight) return null;
+  const barEnd = $("bar").getBoundingClientRect().bottom;
+  for (const card of $("list").children) {
+    const box = card.getBoundingClientRect();
+    if (box.bottom > barEnd) return { id: card.dataset.id, top: box.top };
   }
   return null;
 }
 
-// Detect the active YouTube video; reload comments if it changed.
-async function detectAndMaybeLoad(force) {
-  const tab = await getActiveTab();
-  if (!tab || !tab.url) {
-    setStatus("Open a YouTube video to load its comments.");
-    return;
-  }
-  const vid = videoIdFromUrl(tab.url);
-  if (!vid) {
-    els.controls.hidden = true;
-    els.analytics.hidden = true;
-    setStatus("This isn't a YouTube video page. Open a video and reopen me.");
-    els.videoTitle.textContent = "";
-    return;
-  }
-  state.tabId = tab.id;
-  state.videoTitle = (tab.title || "").replace(/\s*-\s*YouTube\s*$/, "");
-  els.videoTitle.textContent = state.videoTitle;
+function drawList(s, loading, covered, toTop, reading) {
+  const found = select(s.comments, { ...ui, pins: s.pins });
+  const scroller = $("scroller");
+  const list = $("list");
+  const at = reading ? found.findIndex((c) => c.id === reading.id) : -1;
+  if (at !== -1) ui.limit = Math.max(ui.limit, at + 20);
 
-  if (vid !== state.videoId || force) {
-    state.videoId = vid;
-    await loadPins();
-    await loadComments();
-  }
-}
-
-// --------------------------- loading ---------------------------------
-async function injectFetch(token) {
-  const results = await chrome.scripting.executeScript({
-    target: { tabId: state.tabId },
-    world: "MAIN",
-    func: YCG_fetchPage,
-    args: [token || null, state.videoId || null],
-  });
-  return (results && results[0] && results[0].result) || null;
-}
-
-async function injectScrape(maxScrolls) {
-  const results = await chrome.scripting.executeScript({
-    target: { tabId: state.tabId },
-    world: "MAIN",
-    func: YCG_scrapeDom,
-    args: [maxScrolls],
-  });
-  return (results && results[0] && results[0].result) || null;
-}
-
-// Try the internal API; return {ok, debug, error}. Fills state.comments.
-// Pages through EVERY comment while a nextToken exists (high safety ceiling
-// only to prevent a runaway loop). Stops early if the user hits Stop.
-async function loadViaApi(seq) {
-  let token = null;
-  let pages = 0;
-  let firstDebug = null;
-  let lastError = null;
-  const MAX_PAGES = 5000;
-  state.firstDebug = null;
-  state.lastDebug = null;
-  do {
-    const res = await injectFetch(token);
-    if (seq !== state.loadSeq) return { ok: false, aborted: true };
-    if (!res) {
-      lastError = "no-result";
-      break;
-    }
-    if (!firstDebug) firstDebug = res.debug || null;
-    state.firstDebug = firstDebug;
-    state.lastDebug = res.debug || null; // debug of the page where we stop
-    if (res.error) {
-      lastError = res.error;
-      break;
-    }
-    state.comments.push(...res.comments);
-    token = res.nextToken;
-    pages++;
-    state.pagesLoaded = pages;
-    setStatus(
-      `Loaded ${state.comments.length} comments…` +
-        (token ? " (still loading — hit Stop to halt)" : "")
-    );
-    render();
-    if (state.stopRequested) break;
-    if (token) await new Promise((r) => setTimeout(r, 0));
-  } while (token && pages < MAX_PAGES);
-  return { ok: state.comments.length > 0, debug: firstDebug, error: lastError };
-}
-
-async function loadComments() {
-  if (state.loading) return;
-  const seq = ++state.loadSeq;
-  state.loading = true;
-  state.stopRequested = false;
-  state.comments = [];
-  state.source = "";
-  els.list.innerHTML = "";
-  els.controls.hidden = false;
-  els.reload.classList.add("spinning");
-  els.stopBtn.hidden = false;
-  setStatus("Loading comments…");
-
-  els.scrapeBtn.hidden = true;
-  try {
-    // Internal InnerTube API only — never scrolls the page.
-    const api = await loadViaApi(seq);
-    if (api.aborted) return;
-    if (api.ok) {
-      state.source = "api";
-      setStatus(
-        state.stopRequested
-          ? `Stopped at ${state.comments.length} comments.`
-          : ""
-      );
-      render();
-    } else {
-      // Do NOT auto-scroll. Explain, and offer the page-scroll method as an
-      // explicit opt-in the user can decline.
-      const d = api.debug || {};
-      const detail =
-        `Couldn't load comments via YouTube's API [${api.error || "0 parsed"}` +
-        (d.http != null ? `, http ${d.http}` : "") +
-        (d.items != null ? `, items ${d.items}` : "") +
-        (d.entities != null ? `, entities ${d.entities}` : "") +
-        `]. You can try the page-scroll method below (it briefly scrolls the ` +
-        `page, then returns you to your spot).`;
-      setStatus(detail, true);
-      els.scrapeBtn.hidden = false;
-      render();
-    }
-  } catch (e) {
-    if (seq === state.loadSeq) setStatus("Failed: " + e.message, true);
-  } finally {
-    if (seq === state.loadSeq) {
-      state.loading = false;
-      els.reload.classList.remove("spinning");
-      els.stopBtn.hidden = true;
-    }
-  }
-}
-
-// Explicit, opt-in page-scroll load (only when the API method fails).
-async function loadViaScrape() {
-  if (state.loading) return;
-  const seq = ++state.loadSeq;
-  state.loading = true;
-  state.comments = [];
-  els.list.innerHTML = "";
-  els.scrapeBtn.hidden = true;
-  els.reload.classList.add("spinning");
-  setStatus("Reading comments from the page…");
-  try {
-    const scrape = await injectScrape(60);
-    if (seq !== state.loadSeq) return;
-    if (scrape && scrape.comments && scrape.comments.length) {
-      state.comments = scrape.comments;
-      state.source = "dom";
-      setStatus("");
-      render();
-    } else {
-      setStatus("Still couldn't read comments from the page.", true);
-      els.scrapeBtn.hidden = false;
-    }
-  } catch (e) {
-    setStatus("Page-scroll failed: " + e.message, true);
-    els.scrapeBtn.hidden = false;
-  } finally {
-    if (seq === state.loadSeq) {
-      state.loading = false;
-      els.reload.classList.remove("spinning");
-    }
-  }
-}
-
-// --------------------------- replies ---------------------------------
-async function loadReplies(comment) {
-  if (comment.repliesLoaded || !comment.replyToken) return;
-  comment.replies = [];
-  let token = comment.replyToken;
-  let guard = 0;
-  while (token && guard < 100) {
-    const res = await injectFetch(token);
-    if (!res || res.error) break;
-    comment.replies.push(...res.comments);
-    token = res.nextToken;
-    guard++;
-  }
-  comment.repliesLoaded = true;
-}
-
-const REPLY_PAGE = 10;
-
-// Render replies for a comment in batches of REPLY_PAGE, with a "show more"
-// button that reveals the next batch from the already-loaded replies.
-function renderReplies(comment, wrap) {
-  wrap.innerHTML = "";
-  const total = (comment.replies || []).length;
-  const shown = Math.min(comment.repliesShown || 0, total);
-  for (let i = 0; i < shown; i++) {
-    wrap.appendChild(commentEl(comment.replies[i], true));
-  }
-  const remaining = total - shown;
-  if (remaining > 0) {
-    const more = document.createElement("button");
-    more.className = "replies-btn more-replies";
-    more.dataset.moreReplies = comment.id;
-    more.textContent =
-      "↓ Show " + Math.min(REPLY_PAGE, remaining) + " more (" + remaining + " left)";
-    wrap.appendChild(more);
-  }
-}
-
-// --------------------------- pins ------------------------------------
-function pinKey() {
-  return "ycg_pins_" + state.videoId;
-}
-async function loadPins() {
-  state.pins = new Set();
-  if (!state.videoId) return;
-  try {
-    const obj = await chrome.storage.local.get(pinKey());
-    const arr = obj[pinKey()];
-    if (Array.isArray(arr)) state.pins = new Set(arr);
-  } catch (e) {
-    /* ignore */
-  }
-}
-async function savePins() {
-  try {
-    await chrome.storage.local.set({ [pinKey()]: [...state.pins] });
-  } catch (e) {
-    /* ignore */
-  }
-}
-function togglePin(id) {
-  if (state.pins.has(id)) state.pins.delete(id);
-  else state.pins.add(id);
-  savePins();
-  render();
-}
-
-// --------------------------- filtering -------------------------------
-function currentQuery() {
-  return els.search.value.trim();
-}
-
-function applyFilters(list) {
-  const q = currentQuery().toLowerCase();
-  const minLikes = parseInt(els.minLikes.value, 10) || 0;
-  const tsOnly = els.tsOnly.checked;
-
-  let out = list.filter((c) => {
-    if (minLikes && c.likeCount < minLikes) return false;
-    if (tsOnly && !hasTimestamp(c.text)) return false;
-    if (q) {
-      const hay = (c.text + " " + c.author).toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
+  const visible = found.slice(0, ui.limit);
+  const keep = new Set(visible.map((c) => c.id));
+  for (const card of [...list.children]) if (!keep.has(card.dataset.id)) card.remove();
+  const ranked = ui.sort === "likes" && ui.view === "all" && !ui.query.trim();
+  let spot = list.firstElementChild;
+  visible.forEach((c, i) => {
+    const wasSpot = spot && spot.dataset.id === c.id;
+    const card = cardFor(c);
+    card.classList.toggle("hero", ranked && i === 0 && c.likes > 0);
+    card.classList.toggle("loud", ranked && i > 0 && i < 3 && c.likes > 0 && c.text.length <= 280);
+    if (wasSpot || card === spot) spot = card.nextElementSibling;
+    else list.insertBefore(card, spot);
   });
 
-  const sort = els.sort.value;
-  out = out.slice();
-  if (sort === "top") out.sort((a, b) => b.likeCount - a.likeCount);
-  else if (sort === "long") out.sort((a, b) => b.text.length - a.text.length);
-  else if (sort === "new")
-    out.sort((a, b) => relativeAge(a.publishedTime) - relativeAge(b.publishedTime));
-  else if (sort === "old")
-    out.sort((a, b) => relativeAge(b.publishedTime) - relativeAge(a.publishedTime));
-
-  return out;
-}
-
-// --------------------------- rendering -------------------------------
-function commentEl(c, isReply) {
-  const el = document.createElement("div");
-  el.className = "comment" + (isReply ? " reply" : "");
-  el.dataset.id = c.id;
-
-  const avatar = document.createElement("img");
-  avatar.className = "avatar" + (isReply ? " small" : "");
-  avatar.src = c.authorThumb || "";
-  avatar.alt = "";
-  avatar.loading = "lazy";
-  avatar.referrerPolicy = "no-referrer";
-  el.appendChild(avatar);
-
-  const body = document.createElement("div");
-  body.className = "body";
-
-  const meta = document.createElement("div");
-  meta.className = "meta";
-  const author = document.createElement("span");
-  author.className = "author";
-  author.textContent = c.author;
-  meta.appendChild(author);
-  if (c.authorIsVerified) {
-    const v = document.createElement("span");
-    v.className = "verified";
-    v.textContent = "✓";
-    meta.appendChild(v);
+  $("clearQuery").hidden = !ui.query;
+  for (const b of document.querySelectorAll("[data-view]")) {
+    b.setAttribute("aria-selected", String(b.dataset.view === ui.view));
   }
-  const time = document.createElement("span");
-  time.className = "time";
-  time.textContent = c.publishedTime;
-  meta.appendChild(time);
-  body.appendChild(meta);
+  const pinned = s.comments.filter((c) => s.pins.has(c.id)).length;
+  document.querySelector('[data-view="pinned"]').textContent = pinned ? `Pinned ${pinned}` : "Pinned";
+  const narrowed = found.length !== s.comments.length;
+  $("shown").textContent = narrowed ? `${num(found.length)} found` : "";
+  $("exportNote").textContent = narrowed
+    ? `Exports the ${plural(found.length, "comment")} found by your filters.`
+    : `Exports all ${plural(found.length, "comment")}, in this order.`;
 
-  const text = document.createElement("div");
-  text.className = "text";
-  text.appendChild(renderText(c.text, currentQuery()));
-  body.appendChild(text);
+  drawTrack(s);
 
-  const actions = document.createElement("div");
-  actions.className = "actions";
-
-  const likes = document.createElement("span");
-  likes.className = "likes";
-  likes.textContent = "👍 " + (c.likeLabel || c.likeCount || 0);
-  actions.appendChild(likes);
-
-  if (!isReply) {
-    const pinBtn = document.createElement("button");
-    pinBtn.className = "pin-btn" + (state.pins.has(c.id) ? " pinned" : "");
-    pinBtn.textContent = state.pins.has(c.id) ? "📌 Pinned" : "📌 Pin";
-    pinBtn.dataset.pin = c.id;
-    actions.appendChild(pinBtn);
-
-    if (c.replyCount > 0 && c.replyToken) {
-      const rb = document.createElement("button");
-      rb.className = "replies-btn";
-      rb.dataset.replies = c.id;
-      rb.textContent = "▸ " + c.replyCount + " repl" + (c.replyCount === 1 ? "y" : "ies");
-      actions.appendChild(rb);
-    }
-  }
-  body.appendChild(actions);
-
-  if (!isReply) {
-    const wrap = document.createElement("div");
-    wrap.className = "reply-wrap";
-    wrap.dataset.replyWrap = c.id;
-    body.appendChild(wrap);
+  // Last, once everything above the list has its final height.
+  if (at !== -1) {
+    scroller.scrollTop += cards.get(reading.id).getBoundingClientRect().top - reading.top;
+  } else if (toTop) {
+    scroller.scrollTop = Math.min(scroller.scrollTop, $("video").offsetHeight);
   }
 
-  el.appendChild(body);
-  return el;
-}
-
-function sectionLabel(txt) {
-  const d = document.createElement("div");
-  d.className = "section-label";
-  d.textContent = txt;
-  return d;
-}
-
-function render() {
-  const filtered = applyFilters(state.comments);
-  const pinnedOnly = els.pinnedOnly.checked;
-  const pinned = filtered.filter((c) => state.pins.has(c.id));
-  const rest = pinnedOnly ? [] : filtered.filter((c) => !state.pins.has(c.id));
-
-  els.list.innerHTML = "";
-
-  if (pinned.length) {
-    els.list.appendChild(sectionLabel("📌 Pinned"));
-    for (const c of pinned) els.list.appendChild(commentEl(c, false));
-    if (rest.length) els.list.appendChild(sectionLabel("All comments"));
+  const end = $("end");
+  end.hidden = true;
+  if (!found.length) {
+    end.hidden = false;
+    end.textContent =
+      loading ? "Nothing yet. Still loading…"
+      : ui.view === "pinned" && !pinned ? "Pin a comment and it's kept here, even after you close Chrome."
+      : ui.view === "times" && !narrowedBeyondView() ? "Nobody mentions a time in this video."
+      : "No comments match. Try a different search or a lower like count.";
+  } else if (s.status === "done" && visible.length === found.length && !narrowed) {
+    end.hidden = false;
+    // Be honest when YouTube's own total is well above what it actually sent.
+    end.textContent =
+      s.total && covered < s.total * 0.95
+        ? `That's everything YouTube sent. It counts ${num(s.total)} in total, which can include hidden or removed ones.`
+        : "That's every comment.";
   }
-  for (const c of rest) els.list.appendChild(commentEl(c, false));
+}
 
-  const shown = pinned.length + rest.length;
-  const src =
-    state.source === "dom"
-      ? " · via page"
-      : state.source === "api"
-      ? ` · via API (${state.pagesLoaded}p)`
-      : "";
-  els.count.textContent =
-    `${shown} shown / ${state.comments.length} loaded` +
-    (state.pins.size ? ` · ${state.pins.size} pinned` : "") +
-    src;
+const narrowedBeyondView = () => !!(ui.query.trim() || ui.minLikes);
 
-  if (!state.loading && shown === 0 && state.comments.length > 0) {
-    setStatus("No comments match your filters.");
+function drawNotice(s, has, loading) {
+  const box = $("notice");
+  const [text, button] = box.children;
+  let msg = "";
+  let act = "";
+  if (loading && s.note) msg = s.note;
+  else if (loading && s.comments.length >= 100) (msg = "Still loading. The order settles once everything is in."), (act = "stop");
+  else if (has && s.status === "stopped") (msg = "Stopped. More comments are waiting."), (act = "resume");
+  else if (has && s.status === "failed") (msg = "YouTube stopped answering, so some comments are missing."), (act = "resume");
+  box.hidden = !msg;
+  if (text.textContent !== msg) text.textContent = msg;
+  button.hidden = !act;
+  button.dataset.act = act;
+  button.textContent = act === "stop" ? "Stop" : "Load the rest";
+}
+
+function drawEmpty(s, has) {
+  const box = $("empty");
+  const [, title, text, button] = box.children;
+  let say = null;
+  if (!s) say = ["Open a YouTube video", "Its comments show up here on their own, most liked first."];
+  else if (has || s.status === "loading") say = null;
+  else if (s.status === "off") say = ["Comments are off", s.message];
+  else if (s.status === "done") say = ["No comments yet", "Nobody has commented on this video."];
+  else if (s.message === "no-comments-section") say = ["No comments here", "YouTube didn't send a comment section for this video. They may be turned off."];
+  else if (s.message === "page-not-ready") say = ["The page isn't ready", "Refresh the YouTube tab, then try again.", true];
+  else if (s.status === "stopped") say = ["Stopped", "Loading was stopped before any comments arrived.", true];
+  else say = ["Couldn't load comments", "YouTube didn't answer. Refresh the YouTube tab, then try again.", true];
+  box.hidden = !say;
+  if (!say) return;
+  title.textContent = say[0];
+  text.textContent = say[1];
+  button.hidden = !say[2];
+  button.textContent = "Try again";
+}
+
+let trackKey = "";
+function drawTrack(s) {
+  const box = $("track");
+  const data = ui.view === "times" && !narrowedBeyondView() ? moments(s.comments, s.length) : null;
+  box.hidden = !data || !data.bins.length;
+  if (box.hidden) return;
+  const key = [s.videoId, s.comments.length, s.length].join();
+  if (key === trackKey && box.children.length) return;
+  trackKey = key;
+  const max = Math.max(...data.bins.map((b) => b.count));
+  const hint = "Click a bar to jump there.";
+  const read = el("p", { className: "read" }, hint);
+  const bins = el("div", { className: "bins" });
+  for (const b of data.bins) {
+    const label = `${clock(b.from)} to ${clock(b.to)}: ${plural(b.count, "mention")}`;
+    const bar = el("button", { tabIndex: -1, "data-act": "seek", "data-s": b.peak, "aria-label": label }, el("i"));
+    bar.firstChild.style.height = b.count ? Math.max(6, (b.count / max) * 100) + "%" : "0";
+    bar.addEventListener("pointerenter", () => (read.textContent = label));
+    bins.append(bar);
   }
-
-  renderAnalytics();
-}
-
-// --------------------------- analytics -------------------------------
-const STOPWORDS = new Set(
-  ("a an the and or but if then this that these those is are was were be been being " +
-    "to of in on for with as at by from about into over after before it its it's im i'm " +
-    "you your he she they we me my our their his her them us not no yes do does did done " +
-    "have has had will would can could should just so up out down off very really more most " +
-    "than too also get got like one all any some what when where who how why which there here " +
-    "he's she's don't can't isn't im dont u ur youre you're gonna wanna lol").split(/\s+/)
-);
-const POS_WORDS = new Set(
-  "love loved amazing awesome great good best beautiful perfect nice excellent wonderful fantastic incredible thank thanks helpful brilliant favorite favourite happy enjoyed enjoy fun cool masterpiece goat legend inspiring epic".split(
-    /\s+/
-  )
-);
-const NEG_WORDS = new Set(
-  "hate hated bad worst terrible awful boring waste horrible annoying disappointing disappointed cringe trash stupid dislike sad angry wrong fake ugly poor sucks worse dumb useless".split(
-    /\s+/
-  )
-);
-
-function renderAnalytics() {
-  if (els.analytics.hidden) return;
-  const list = state.comments;
-  if (!list.length) {
-    els.analytics.innerHTML = "";
-    return;
-  }
-
-  const freq = new Map();
-  let totalLen = 0;
-  let pos = 0,
-    neg = 0,
-    neu = 0;
-  let top = list[0];
-
-  for (const c of list) {
-    totalLen += c.text.length;
-    if (c.likeCount > top.likeCount) top = c;
-    const words = c.text.toLowerCase().match(/[#]?[a-z0-9']{2,}/g) || [];
-    let p = 0,
-      n = 0;
-    for (const w of words) {
-      if (POS_WORDS.has(w)) p++;
-      if (NEG_WORDS.has(w)) n++;
-      if (w.length < 3 || STOPWORDS.has(w)) continue;
-      freq.set(w, (freq.get(w) || 0) + 1);
-    }
-    if (p > n) pos++;
-    else if (n > p) neg++;
-    else neu++;
-  }
-
-  const topWords = [...freq.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 12);
-  const total = list.length;
-  const avg = Math.round(totalLen / total);
-  const pct = (x) => Math.round((x / total) * 100);
-
-  els.analytics.innerHTML = "";
-
-  const grid = document.createElement("div");
-  grid.className = "stat-grid";
-  const stat = (num, lbl) => {
-    const s = document.createElement("div");
-    s.className = "stat";
-    const n = document.createElement("div");
-    n.className = "num";
-    n.textContent = num;
-    const l = document.createElement("div");
-    l.className = "lbl";
-    l.textContent = lbl;
-    s.appendChild(n);
-    s.appendChild(l);
-    return s;
-  };
-  grid.appendChild(stat(total, "loaded"));
-  grid.appendChild(stat(avg, "avg chars"));
-  grid.appendChild(stat(top.likeLabel || top.likeCount, "top likes"));
-  grid.appendChild(stat(pct(pos) + "%", "positive"));
-  els.analytics.appendChild(grid);
-
-  if (topWords.length) {
-    const chips = document.createElement("div");
-    chips.className = "chips";
-    for (const [w, n] of topWords) {
-      const chip = document.createElement("span");
-      chip.className = "chip";
-      chip.textContent = `${w} ${n}`;
-      chip.dataset.word = w;
-      chips.appendChild(chip);
-    }
-    els.analytics.appendChild(chips);
-  }
-
-  const bar = document.createElement("div");
-  bar.className = "sentiment-bar";
-  const seg = (cls, n) => {
-    const d = document.createElement("div");
-    d.className = cls;
-    d.style.width = pct(n) + "%";
-    return d;
-  };
-  bar.appendChild(seg("pos", pos));
-  bar.appendChild(seg("neu", neu));
-  bar.appendChild(seg("neg", neg));
-  els.analytics.appendChild(bar);
-
-  const legend = document.createElement("div");
-  legend.className = "sentiment-legend";
-  legend.innerHTML = `<span>🟢 ${pct(pos)}% positive</span><span>⚪ ${pct(
-    neu
-  )}% neutral</span><span>🔴 ${pct(neg)}% negative</span>`;
-  els.analytics.appendChild(legend);
-}
-
-// --------------------------- export ----------------------------------
-function currentExportSet() {
-  return applyFilters(state.comments);
-}
-
-function download(filename, text, type) {
-  const blob = new Blob([text], { type });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
-}
-
-function baseName() {
-  return "youtube-comments-" + (state.videoId || "export");
-}
-
-function toTXT(list) {
-  return list
-    .map(
-      (c) =>
-        `${c.author} (${c.publishedTime}) [${c.likeLabel || c.likeCount} likes]\n${c.text}\n`
+  bins.addEventListener("pointerleave", () => (read.textContent = hint));
+  box.replaceChildren(
+    el("h2", {}, "Most mentioned moments"),
+    read,
+    bins,
+    el("div", { className: "ends" }, el("span", {}, "0:00"), el("span", {}, clock(data.span))),
+    ...data.top.map((b) =>
+      el("button", { className: "peak", "data-act": "seek", "data-s": b.peak }, el("b", {}, clock(b.peak)), el("span", {}, `${num(b.count)} mentions: ${b.best.text.replace(/\s+/g, " ")}`))
     )
-    .join("\n");
+  );
 }
-function toJSON(list) {
+
+function drawInsights(s) {
+  const box = $("insights");
+  const d = insights(s.comments);
+  const n = s.comments.length;
+  const share = Math.round(d.topTenShare * 100);
+  const fact = (label, value) => el("div", {}, el("dt", {}, label), el("dd", {}, value));
+  const parts = [
+    ["good", "Positive", d.tone.good, "var(--good)"],
+    ["neutral", "Neither", d.tone.neutral, "var(--none)"],
+    ["bad", "Negative", d.tone.bad, "var(--bad)"],
+  ];
+  const tone = el("div", { className: "tone" });
+  const key = el("div", { className: "key" });
+  for (const [, label, count, color] of parts) {
+    const text = `${label} ${Math.round((count / n) * 100)}%`;
+    const seg = el("i", { title: `${text}, ${plural(count, "comment")}` });
+    seg.style.cssText = `flex:${count} 0 0;background:${color}`;
+    if (count) tone.append(seg);
+    const k = el("span", {}, text);
+    k.style.setProperty("--c", color);
+    key.append(k);
+  }
+  const max = d.words[0] ? d.words[0][1] : 1;
+  const useTop = n > 10 && d.likes > 0;
+  const focused = box.contains(document.activeElement) && document.activeElement.dataset.act;
+  box.replaceChildren(
+    el(
+      "div",
+      { className: "top" },
+      el("header", {}, "Insights", el("button", { className: "icon", "data-act": "close-insights", "aria-label": "Close insights", title: "Close" }, icon("close"))),
+      el("div", { className: "big" }, useTop ? share + "%" : compact(d.likes)),
+      el("p", {}, useTop ? "of all likes went to just the 10 most liked comments." : "likes across every comment.")
+    ),
+    el("div", {}, el("dl", {}, fact("Comments", num(n)), fact("Replies", num(d.replies)), fact("Likes", compact(d.likes)))),
+    d.words.length
+      ? el(
+          "div",
+          {},
+          el("h2", {}, "Words that keep coming up"),
+          el("p", { className: "hint" }, "Number of comments using each. Click one to search it."),
+          ...d.words.map(([w, count]) => {
+            const bar = el("i");
+            bar.style.width = `calc((100% - 44px) * ${count / max})`;
+            return el("button", { className: "word", "data-act": "word", "data-word": w }, el("span", {}, w), el("div", {}, bar, num(count)));
+          })
+        )
+      : "",
+    el("div", {}, el("h2", {}, "Mood"), el("p", { className: "hint" }, "A rough guess from common English words."), tone, key)
+  );
+  if (focused) box.querySelector(`[data-act="${focused}"]`)?.focus({ preventScroll: true });
+}
+
+// -------------------------------------------------------------------- actions
+
+let toastTimer = 0;
+function toast(text) {
+  $("toast").textContent = text;
+  $("toast").classList.add("on");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("on"), 2200);
+}
+
+async function copy(text, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(done);
+  } catch {
+    toast("Chrome blocked the copy. Click inside the panel and try again.");
+  }
+}
+
+function save(name, text, type) {
+  const url = URL.createObjectURL(new Blob([text], { type }));
+  el("a", { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 5000);
+}
+
+function report(s) {
   return JSON.stringify(
-    list.map((c) => ({
-      author: c.author,
-      text: c.text,
-      likes: c.likeCount,
-      likesLabel: c.likeLabel,
-      published: c.publishedTime,
-      replies: c.replyCount,
-    })),
+    {
+      version: VERSION,
+      videoId: s.videoId,
+      status: s.status,
+      message: s.message,
+      comments: s.comments.length,
+      replies: s.comments.reduce((n, c) => n + c.replyCount, 0),
+      youtubeTotal: s.total,
+      pages: s.used.size,
+      moreWaiting: !!s.token,
+      errors: s.log.slice(-10),
+      topLikes: sortBy(s.comments, "likes").slice(0, 5).map((c) => [c.likeLabel, c.likes]),
+    },
     null,
     2
   );
 }
-function csvCell(s) {
-  const v = String(s == null ? "" : s);
-  return '"' + v.replace(/"/g, '""') + '"';
+
+function exportAs(kind) {
+  const s = current;
+  $("exportMenu").hidePopover();
+  if (kind === "report") return copy(report(s), "Report copied");
+  const list = select(s.comments, { ...ui, pins: s.pins });
+  const name = "youtube-comments-" + s.videoId;
+  if (kind === "copy") return copy(toText(list), `Copied ${plural(list.length, "comment")}`);
+  if (kind === "csv") save(name + ".csv", toCsv(list), "text/csv");
+  if (kind === "txt") save(name + ".txt", toText(list), "text/plain");
+  if (kind === "json") save(name + ".json", toJson(list), "application/json");
+  toast(`Saved ${plural(list.length, "comment")}`);
 }
-function toCSV(list) {
-  const header = ["author", "text", "likes", "published", "replies"].join(",");
-  const rows = list.map((c) =>
-    [c.author, c.text, c.likeCount, c.publishedTime, c.replyCount]
-      .map(csvCell)
-      .join(",")
+
+function togglePin(s, c) {
+  if (!s.pins.delete(c.id)) s.pins.add(c.id);
+  const key = "ycg_pins_" + s.videoId;
+  (s.pins.size ? chrome.storage.local.set({ [key]: [...s.pins] }) : chrome.storage.local.remove(key)).catch(() =>
+    toast("Couldn't save the pin")
   );
-  return header + "\n" + rows.join("\n");
+  refreshCard(c);
+  drawNow();
 }
 
-// --------------------------- events ----------------------------------
-const rerender = debounce(render, 120);
-els.search.addEventListener("input", rerender);
-els.sort.addEventListener("change", render);
-els.minLikes.addEventListener("input", rerender);
-els.tsOnly.addEventListener("change", render);
-els.pinnedOnly.addEventListener("change", render);
-
-els.reload.addEventListener("click", () => detectAndMaybeLoad(true));
-els.scrapeBtn.addEventListener("click", loadViaScrape);
-els.stopBtn.addEventListener("click", () => {
-  state.stopRequested = true;
-  els.stopBtn.hidden = true;
-});
-
-els.analyticsBtn.addEventListener("click", () => {
-  els.analytics.hidden = !els.analytics.hidden;
-  renderAnalytics();
-});
-
-els.debugBtn.addEventListener("click", async () => {
-  const info = {
-    version: "1.3.5",
-    videoId: state.videoId,
-    source: state.source,
-    pagesLoaded: state.pagesLoaded,
-    commentsLoaded: state.comments.length,
-    firstPageDebug: state.firstDebug || null,
-    lastPageDebug: state.lastDebug || null,
-  };
-  const text = JSON.stringify(info, null, 2);
-  try {
-    await navigator.clipboard.writeText(text);
-    setStatus("Debug info copied to clipboard — paste it to the developer.");
-  } catch (e) {
-    // Fallback: show it so it can be copied manually.
-    setStatus("Copy failed; debug below:\n" + text, true);
-  }
-});
-
-els.copy.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(toTXT(currentExportSet()));
-    setStatus("Copied to clipboard.");
-    setTimeout(() => setStatus(""), 1500);
-  } catch (e) {
-    setStatus("Copy failed: " + e.message, true);
-  }
-});
-els.csv.addEventListener("click", () =>
-  download(baseName() + ".csv", toCSV(currentExportSet()), "text/csv")
-);
-els.json.addEventListener("click", () =>
-  download(baseName() + ".json", toJSON(currentExportSet()), "application/json")
-);
-els.txt.addEventListener("click", () =>
-  download(baseName() + ".txt", toTXT(currentExportSet()), "text/plain")
-);
-
-// Delegated clicks in the list (timestamps, pin, replies) and analytics chips.
-els.list.addEventListener("click", async (e) => {
-  const ts = e.target.closest(".ts");
-  if (ts && state.tabId != null) {
-    const secs = parseInt(ts.dataset.s, 10) || 0;
-    chrome.scripting
-      .executeScript({
-        target: { tabId: state.tabId },
-        world: "MAIN",
-        func: YCG_seek,
-        args: [secs],
-      })
-      .catch((err) => setStatus("Seek failed: " + err.message, true));
-    return;
-  }
-
-  const pinId = e.target.dataset.pin;
-  if (pinId) {
-    togglePin(pinId);
-    return;
-  }
-
-  // "Show more replies" — reveal the next batch.
-  const moreId = e.target.dataset.moreReplies;
-  if (moreId) {
-    const c = state.comments.find((x) => x.id === moreId);
-    const wrap = els.list.querySelector(`[data-reply-wrap="${CSS.escape(moreId)}"]`);
-    if (!c || !wrap) return;
-    c.repliesShown = Math.min(
-      (c.repliesShown || 0) + REPLY_PAGE,
-      (c.replies || []).length
-    );
-    renderReplies(c, wrap);
-    return;
-  }
-
-  const repId = e.target.dataset.replies;
-  if (repId) {
-    const c = state.comments.find((x) => x.id === repId);
-    const wrap = els.list.querySelector(`[data-reply-wrap="${CSS.escape(repId)}"]`);
-    if (!c || !wrap) return;
-    const btn = e.target;
-    if (wrap.classList.contains("open")) {
-      wrap.classList.remove("open");
-      btn.textContent = "▸ " + c.replyCount + " repl" + (c.replyCount === 1 ? "y" : "ies");
-      return;
-    }
-    btn.textContent = "Loading replies…";
-    btn.disabled = true;
-    if (!c.repliesLoaded) await loadReplies(c);
-    btn.disabled = false;
-    if (c.replies && c.replies.length) {
-      // Show the first batch (preserve a larger count if re-expanding).
-      c.repliesShown = Math.min(
-        Math.max(c.repliesShown || 0, REPLY_PAGE),
-        c.replies.length
-      );
-      renderReplies(c, wrap);
-      wrap.classList.add("open");
-      btn.textContent = "▾ Hide replies";
-    } else {
-      btn.textContent = "⚠ Couldn't load replies";
-    }
-  }
-});
-
-els.analytics.addEventListener("click", (e) => {
-  const w = e.target.dataset.word;
-  if (w) {
-    els.search.value = w;
-    render();
-  }
-});
-
-// Auto-refresh when the user navigates to a different video.
-const maybeReload = debounce(() => detectAndMaybeLoad(false), 400);
-chrome.tabs.onActivated.addListener(maybeReload);
-chrome.tabs.onUpdated.addListener((tabId, info) => {
-  if (info.url || info.status === "complete") maybeReload();
-});
-if (chrome.webNavigation && chrome.webNavigation.onHistoryStateUpdated) {
-  chrome.webNavigation.onHistoryStateUpdated.addListener(maybeReload, {
-    url: [{ hostContains: "youtube.com" }],
-  });
+function setInsights(on) {
+  ui.insights = on;
+  $("scroller").scrollTop = 0;
+  drawNow();
 }
 
-// Kick off on open.
-detectAndMaybeLoad(true);
+function change(patch) {
+  Object.assign(ui, patch, { limit: LIST_STEP });
+  drawNow({ toTop: true });
+}
+
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-act], [data-view], [data-export]");
+  if (!b || !current) return;
+  if (b.dataset.view) return change({ view: b.dataset.view });
+  if (b.dataset.export) return exportAs(b.dataset.export);
+  const s = current;
+  const card = b.closest("#list > .comment");
+  const c = card && s.byId.get(card.dataset.id);
+
+  switch (b.dataset.act) {
+    case "seek": {
+      const ok = await inPage(s.tabId, seekTo, s.videoId, Number(b.dataset.s)).catch(() => false);
+      return toast(ok ? "Jumped to " + clock(Number(b.dataset.s)) : "That video isn't open any more");
+    }
+    case "pin":
+      return togglePin(s, c);
+    case "copy":
+      return copy(`${c.author}: ${c.text}`, "Comment copied");
+    case "expand": {
+      const id = b.closest(".comment").dataset.id;
+      const target = id === c.id ? c : c.thread.items.find((r) => r.id === id);
+      target.expanded = !target.expanded;
+      return refreshCard(c);
+    }
+    case "replies":
+      return toggleReplies(c);
+    case "more-replies":
+      c.thread.shown += REPLY_STEP;
+      return loadReplies(s, c, wantedReplies(c.thread));
+    case "retry":
+      return loadReplies(s, c, wantedReplies(c.thread));
+    case "order":
+      c.thread.sort = b.dataset.order;
+      c.thread.shown = REPLY_STEP;
+      return c.thread.busy ? refreshCard(c) : loadReplies(s, c, wantedReplies(c.thread));
+    case "stop":
+      halt(s, "stopped");
+      return drawNow();
+    case "resume":
+      return load(s);
+    case "close-insights":
+      return setInsights(false);
+    case "word":
+      $("query").value = b.dataset.word;
+      ui.insights = false;
+      $("scroller").scrollTop = 0;
+      return change({ query: b.dataset.word, view: "all", minLikes: ($("minLikes").value = "") || 0 });
+  }
+});
+
+let typing = 0;
+const later = (fn) => () => {
+  clearTimeout(typing);
+  typing = setTimeout(fn, 140);
+};
+$("query").addEventListener("input", later(() => change({ query: $("query").value })));
+$("minLikes").addEventListener("input", later(() => change({ minLikes: Math.max(0, Number($("minLikes").value) || 0) })));
+$("sort").addEventListener("change", () => change({ sort: $("sort").value }));
+$("clearQuery").addEventListener("click", () => {
+  $("query").value = "";
+  $("query").focus();
+  change({ query: "" });
+});
+$("exportMenu").addEventListener("beforetoggle", () => {
+  $("exportMenu").style.top = $("exportBtn").getBoundingClientRect().bottom + 6 + "px";
+});
+$("insightsBtn").addEventListener("click", () => setInsights(!ui.insights));
+$("reload").addEventListener("click", () => detect({ fresh: true }));
+$("empty").querySelector("button").addEventListener("click", () => detect({ fresh: true }));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && ui.insights) setInsights(false);
+  if (e.key === "/" && !/INPUT|SELECT/.test(e.target.tagName) && !$("bar").hidden && !ui.insights) {
+    e.preventDefault();
+    $("query").focus();
+  }
+});
+
+// Draw more of the list as the reader nears the end of what is drawn.
+$("scroller").addEventListener(
+  "scroll",
+  () => {
+    const s = $("scroller");
+    if (ui.insights || !current || s.scrollHeight - s.scrollTop - s.clientHeight > 1200) return;
+    if ($("list").children.length < ui.limit) return;
+    ui.limit += LIST_STEP;
+    drawNow();
+  },
+  { passive: true }
+);
+
+$("skeleton").append(...Array.from({ length: 6 }, () => el("div", { className: "ghost" }, el("b"), el("i"), el("i"), el("i"))));
+
+// Follow the user between tabs and videos.
+let following = 0;
+const follow = () => {
+  clearTimeout(following);
+  following = setTimeout(detect, 150);
+};
+chrome.tabs.onActivated.addListener(follow);
+chrome.tabs.onRemoved.addListener(follow);
+chrome.tabs.onUpdated.addListener((id, info, tab) => {
+  if ((tab.active || (current && id === current.tabId)) && (info.url || info.status)) follow();
+});
+detect();

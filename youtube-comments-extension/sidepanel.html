@@ -2,82 +2,98 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>YouTube Comment Grabber</title>
     <link rel="stylesheet" href="sidepanel.css" />
   </head>
   <body>
-    <header class="header">
-      <div class="title-row">
-        <span class="logo">💬</span>
-        <h1>Comment Grabber</h1>
-        <button id="reloadBtn" class="icon-btn" title="Reload comments">⟳</button>
+    <svg hidden>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 3.5v4h-4" /></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M5 20v-6M12 20V4M19 20v-9" /></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M4.5 19.5h15" /></symbol>
+      <symbol id="i-like" viewBox="0 0 24 24"><path d="M7.5 11v9H4v-9zm0 0L12 3.5c1.6 0 2.6 1.3 2.3 2.8L13.5 10H19a1.8 1.8 0 0 1 1.7 2.2l-1.5 6.4A1.8 1.8 0 0 1 17.5 20H7.5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-.8 6 3.3 3v2h-11v-2l3.3-3zM12 15v6" /></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2.5" /><path d="M15.5 5.5V5A1.5 1.5 0 0 0 14 3.5H5.5A2 2 0 0 0 3.5 5.5V14A1.5 1.5 0 0 0 5 15.5h.5" /></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5" /></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S4 15.2 4 9.300A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.300C20 15.2 12 20 12 20z" /></symbol>
+    </svg>
+
+    <div id="scroller">
+      <header id="video" hidden>
+        <img id="thumb" alt="" />
+        <div class="about">
+          <h1 id="title"></h1>
+          <p id="totals"></p>
+        </div>
+        <div class="tools">
+          <button id="insightsBtn" class="icon" aria-label="Insights" title="Insights" aria-pressed="false"><svg><use href="#i-chart" /></svg></button>
+          <button id="exportBtn" class="icon" aria-label="Copy or download" title="Copy or download" popovertarget="exportMenu"><svg><use href="#i-share" /></svg></button>
+          <button id="reload" class="icon" aria-label="Reload comments" title="Reload comments"><svg><use href="#i-refresh" /></svg></button>
+        </div>
+      </header>
+
+      <div id="bar" hidden>
+        <div id="progress" role="progressbar" aria-label="Loading comments" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <div id="filters">
+          <label class="search">
+            <svg><use href="#i-search" /></svg>
+            <input id="query" type="text" placeholder="Search comments and people" aria-label="Search comments and people" autocomplete="off" spellcheck="false" />
+            <button id="clearQuery" class="icon" aria-label="Clear search" hidden><svg><use href="#i-close" /></svg></button>
+          </label>
+          <div class="tabs" role="tablist" aria-label="Which comments">
+            <button role="tab" data-view="all" aria-selected="true">All</button>
+            <button role="tab" data-view="times" aria-selected="false">Timestamps</button>
+            <button role="tab" data-view="pinned" aria-selected="false">Pinned</button>
+          </div>
+          <div class="row">
+            <label class="pick">
+              <select id="sort" aria-label="Sort by">
+                <option value="likes">Most liked</option>
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="replies">Most replies</option>
+                <option value="longest">Longest</option>
+                <option value="moment">Order in video</option>
+              </select>
+              <svg><use href="#i-down" /></svg>
+            </label>
+            <label class="min">Min likes <input id="minLikes" type="number" min="0" step="1" placeholder="0" inputmode="numeric" /></label>
+            <span id="shown" role="status"></span>
+          </div>
+        </div>
       </div>
-      <div id="videoTitle" class="video-title"></div>
-    </header>
 
-    <section id="controls" class="controls" hidden>
-      <input
-        id="search"
-        type="search"
-        class="search"
-        placeholder="Search comments or authors…"
-        autocomplete="off"
-      />
-
-      <div class="filter-row">
-        <select id="sort" class="select" title="Sort">
-          <option value="top">Top (most liked)</option>
-          <option value="new">Newest</option>
-          <option value="old">Oldest</option>
-          <option value="long">Longest</option>
-        </select>
-
-        <label class="minlikes" title="Minimum likes">
-          👍<input id="minLikes" type="number" min="0" value="0" />
-        </label>
-
-        <label class="toggle" title="Only comments containing a timestamp">
-          <input id="tsOnly" type="checkbox" /> ⏱ Timestamps
-        </label>
-
-        <label class="toggle" title="Show only pinned comments">
-          <input id="pinnedOnly" type="checkbox" /> 📌 Pinned
-        </label>
-      </div>
-
-      <div class="export-row">
-        <button id="copyBtn" class="mini-btn">Copy all</button>
-        <button id="csvBtn" class="mini-btn">CSV</button>
-        <button id="jsonBtn" class="mini-btn">JSON</button>
-        <button id="txtBtn" class="mini-btn">TXT</button>
-        <button id="analyticsBtn" class="mini-btn" title="Toggle analytics">
-          📊 Insights
-        </button>
-        <button id="debugBtn" class="mini-btn" title="Copy diagnostic info to clipboard">
-          🐛 Debug
-        </button>
-      </div>
-    </section>
-
-    <section id="analytics" class="analytics" hidden></section>
-
-    <div id="status" class="status">Open a YouTube video to load its comments.</div>
-
-    <div class="scrape-row">
-      <button id="stopBtn" class="mini-btn stop" hidden>■ Stop loading</button>
-      <button id="scrapeBtn" class="mini-btn" hidden>
-        ⚠ Load from page instead (scrolls the page)
-      </button>
+      <main>
+        <div id="notice" hidden><p></p><button class="solid"></button></div>
+        <section id="insights" aria-label="Insights" hidden></section>
+        <section id="track" aria-label="Most mentioned moments" hidden></section>
+        <div id="list"></div>
+        <div id="skeleton" aria-hidden="true" hidden></div>
+        <div id="empty" hidden>
+          <svg class="mark" viewBox="0 0 96 88" aria-hidden="true">
+            <path class="bubble" d="M18 4h60a14 14 0 0 1 14 14v36a14 14 0 0 1-14 14H46L28 84V68H18A14 14 0 0 1 4 54V18A14 14 0 0 1 18 4z" />
+            <path class="lines" d="M22 23h52M22 36h36M22 49h20" />
+          </svg>
+          <h2></h2>
+          <p></p>
+          <button class="solid" hidden></button>
+        </div>
+        <p id="end" hidden></p>
+      </main>
     </div>
 
-    <main id="list" class="list"></main>
-
-    <footer class="footer">
-      <span id="countLabel"></span>
-    </footer>
-
-    <script src="injected.js"></script>
-    <script src="sidepanel.js"></script>
+    <div id="exportMenu" popover>
+      <p id="exportNote"></p>
+      <button data-export="copy">Copy as text</button>
+      <button data-export="csv">Download for Excel or Sheets (.csv)</button>
+      <button data-export="txt">Download as text (.txt)</button>
+      <button data-export="json">Download as data (.json)</button>
+      <hr />
+      <button data-export="report">Copy problem report</button>
+    </div>
+    <div id="toast" role="status"></div>
+    <script type="module" src="sidepanel.js"></script>
   </body>
 </html>
