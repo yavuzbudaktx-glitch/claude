@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { usePref, usePrefsLoaded } from "@/components/PrefsProvider";
 import { applyThemeDom, getTheme, setThemeLocal, isThemeId, type ThemeId } from "@/lib/theme";
+import { DENSITY_KEY, type Density } from "@/lib/dashboard-blocks";
 
 // The theme now SYNCS ACROSS DEVICES.
 //
@@ -40,5 +41,17 @@ export function ThemeRestorer() {
     setThemeLocal(remote);
   }, [loaded, remote]);
 
+  return <DensityRestorer />;
+}
+
+// Density rides the same synced blob, so choosing compact on the desktop
+// holds there next time rather than resetting every visit. Unlike the theme
+// it gets no boot script: there is no flash to prevent, because spacing
+// settling a frame later is not something you can see.
+function DensityRestorer() {
+  const [density] = usePref<Density>(DENSITY_KEY, "comfortable");
+  useEffect(() => {
+    document.documentElement.setAttribute("data-density", density === "compact" ? "compact" : "comfortable");
+  }, [density]);
   return null;
 }

@@ -29,6 +29,7 @@ import "./themes/sakura.css";
 import { PrefsProvider } from "@/components/PrefsProvider";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FocusMode } from "@/components/FocusMode";
+import { ShortcutsSheet } from "@/components/ShortcutsSheet";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { ThemeRestorer } from "@/components/ThemeRestorer";
 import { WeatherFx } from "@/components/WeatherFx";
@@ -88,6 +89,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <ScrollProgress />
           {children}
           <CommandPalette />
+          <ShortcutsSheet />
           <FocusMode />
         </PrefsProvider>
       </body>

@@ -6,6 +6,9 @@ import { Search, CornerDownLeft } from "lucide-react";
 import { emitCommand, scrollToSection } from "@/lib/commands";
 import { useCity, searchCities, type GeoResult } from "@/lib/use-city";
 import { createClient } from "@/lib/supabase/client";
+import { THEMES, applyTheme, withViewTransition, type ThemeId } from "@/lib/theme";
+import { usePref } from "@/components/PrefsProvider";
+import { DASHBOARD_BLOCKS, DASHBOARD_HIDDEN_KEY, DENSITY_KEY, type Density } from "@/lib/dashboard-blocks";
 
 // Client created lazily inside the handler so the palette (mounted in the
 // root layout) never instantiates Supabase during SSR/prerender.
@@ -21,7 +24,7 @@ interface Action {
 
 function setTheme(next: "light" | "dark") {
   const root = document.documentElement;
-  root.classList.toggle("dark", next === "dark");
+  withViewTransition(() => root.classList.toggle("dark", next === "dark"));
   try { localStorage.setItem("theme", next); } catch {}
 }
 
@@ -39,6 +42,9 @@ function CommandPaletteInner() {
   const [sel, setSel] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const { setCity } = useCity();
+  const [, setThemePref] = usePref<ThemeId | "">("theme", "");
+  const [hidden, setHidden] = usePref<string[]>(DASHBOARD_HIDDEN_KEY, []);
+  const [density, setDensity] = usePref<Density>(DENSITY_KEY, "comfortable");
 
   // City search state
   const [cityResults, setCityResults] = useState<GeoResult[]>([]);
@@ -95,13 +101,11 @@ function CommandPaletteInner() {
     ] as const,
     [],
   );
+  // Derived from the shared block list rather than a second hardcoded copy:
+  // the two drifted apart otherwise, and a jump target for a card that had
+  // been renamed or removed would scroll to nothing.
   const SECTIONS = useMemo(
-    () => [
-      ["Calendar / Inbox", "sec-calendar"], ["News", "sec-news"],
-      ["Prayer & Hadith", "sec-prayer"], ["Tasks", "sec-tasks"],
-      ["Watchlist", "sec-watchlist"], ["Süper Lig", "sec-superlig"],
-      ["UFC", "sec-ufc"], ["Body", "sec-body"],
-    ] as const,
+    () => DASHBOARD_BLOCKS.map((b) => [b.label, `sec-${b.id}`] as const),
     [],
   );
 
@@ -109,6 +113,34 @@ function CommandPaletteInner() {
     const isDark = typeof document !== "undefined" && document.documentElement.classList.contains("dark");
     const list: Action[] = [
       { id: "theme", label: `Switch to ${isDark ? "light" : "dark"} mode`, hint: "Theme", run: () => { setTheme(isDark ? "light" : "dark"); close(); } },
+      {
+        id: "density",
+        label: density === "compact" ? "Use comfortable spacing" : "Use compact spacing",
+        hint: "Layout",
+        run: () => { setDensity(density === "compact" ? "comfortable" : "compact"); close(); },
+      },
+      { id: "shortcuts", label: "Keyboard shortcuts", hint: "Help", run: () => { close(); window.dispatchEvent(new Event("morning:open-shortcuts")); } },
+      // Show/hide any dashboard card without going through the layout
+      // editor. Phrased by what the command DOES, so typing "hide ufc"
+      // finds it and typing "show ufc" doesn't offer a no-op.
+      ...DASHBOARD_BLOCKS.map((b) => {
+        const off = hidden.includes(b.id);
+        return {
+          id: `vis-${b.id}`,
+          label: `${off ? "Show" : "Hide"} ${b.label} card`,
+          hint: "Layout",
+          run: () => {
+            setHidden(off ? hidden.filter((x) => x !== b.id) : [...hidden, b.id]);
+            close();
+          },
+        };
+      }),
+      ...THEMES.map((t) => ({
+        id: `theme-${t.id}`,
+        label: `Theme: ${t.label}`,
+        hint: t.kind === "concept" ? "Concept" : "Theme",
+        run: () => { applyTheme(t.id); setThemePref(t.id); close(); },
+      })),
       { id: "focus", label: "Start focus mode", hint: "Focus", run: () => { emitCommand({ kind: "focus" }); close(); } },
       { id: "scratch", label: "Open scratchpad", hint: "Note", run: () => { emitCommand({ kind: "scratchpad" }); close(); } },
       { id: "accounting", label: "Open Accounting page", hint: "Tools", run: () => { window.location.href = "/accounting"; close(); } },
@@ -131,7 +163,7 @@ function CommandPaletteInner() {
     ];
     const q = query.trim().toLowerCase();
     return q ? list.filter((a) => a.label.toLowerCase().includes(q)) : list;
-  }, [query, NEWS, SECTIONS, close]);
+  }, [query, NEWS, SECTIONS, close, hidden, setHidden, density, setDensity, setThemePref]);
 
   useEffect(() => { setSel(0); }, [query, mode]);
 

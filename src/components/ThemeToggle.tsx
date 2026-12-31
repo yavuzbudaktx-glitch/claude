@@ -2,6 +2,7 @@
 
 import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
+import { withViewTransition } from "@/lib/theme";
 
 export function ThemeToggle() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -14,7 +15,7 @@ export function ThemeToggle() {
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
     const root = document.documentElement;
-    root.classList.toggle("dark", next === "dark");
+    withViewTransition(() => root.classList.toggle("dark", next === "dark"));
     try {
       localStorage.setItem("theme", next);
     } catch {}

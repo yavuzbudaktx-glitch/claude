@@ -223,7 +223,7 @@ function scoreOf(c: { score?: { value?: number; displayValue?: string } | string
 export async function fetchTeamFixturesFromBrowser(
   espnTeamId: number,
   leagues: string[] = ["tur.1", "uefa.europa", "uefa.europa.conf", "uefa.champions", "tur.cup"],
-): Promise<{ last: LiteFixture | null; next: LiteFixture | null } | null> {
+): Promise<{ last: LiteFixture | null; next: LiteFixture | null; recent: LiteFixture[] } | null> {
   if (typeof window === "undefined") return null;
 
   const all: Array<{ f: LiteFixture; done: boolean; t: number }> = [];
@@ -287,7 +287,15 @@ export async function fetchTeamFixturesFromBrowser(
     if (it.done || it.t <= now) last = it.f;
     else if (!next) next = it.f;
   }
-  return { last, next };
+  // The last five FINISHED matches, oldest first — the order a form guide is
+  // read in. Only matches with both scores count: an abandoned or postponed
+  // fixture can come back flagged complete with nothing to show for it, and
+  // it would otherwise land in the strip as a phantom draw.
+  const recent = all
+    .filter((it) => it.done && it.f.homeScore != null && it.f.awayScore != null)
+    .slice(-5)
+    .map((it) => it.f);
+  return { last, next, recent };
 }
 
 /* ---------------------------------------------------- TheSportsDB --------- */

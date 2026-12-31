@@ -34,8 +34,8 @@
   --paper-2:      #f2fbf5;
   --ink:          #08160d;                  /* near-black with a green cast */
   --ink-soft:     #14522e;
-  --muted:        #3f7a56;
-  --muted-2:      #86ab96;
+  --muted:        #3c7351;
+  --muted-2:      #557b66;
   --rule:         rgba(13, 122, 61, 0.42);  /* green borders, per the brief */
   --rule-soft:    rgba(13, 122, 61, 0.16);
   --accent:       #0b7a3d;                  /* phosphor green, 5.2:1 on white */

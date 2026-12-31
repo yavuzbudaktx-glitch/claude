@@ -24,6 +24,9 @@ import { RadioButton } from "@/components/RadioButton";
 import { ThemeVariantButton } from "@/components/ThemeVariantButton";
 import { FocusButton } from "@/components/FocusButton";
 import { ClaudeChat } from "@/components/ClaudeChat";
+import { DashboardGrid } from "@/components/dashboard/DashboardGrid";
+import { DayRibbon } from "@/components/widgets/DayRibbon";
+import { DASHBOARD_BLOCKS } from "@/lib/dashboard-blocks";
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +39,17 @@ export default async function Page() {
     (user.user_metadata?.full_name as string | undefined)?.split(" ")[0] ??
     (user.user_metadata?.name as string | undefined) ??
     user.email?.split("@")[0];
+
+  const nodes: Record<string, React.ReactNode> = {
+    calendar: <CalendarCard />,
+    news: <NewsCard />,
+    prayer: <PrayersVerseCard />,
+    tasks: <EisenhowerMatrix userId={user.id} />,
+    body: <BodyCard />,
+    watchlist: <MoversCard />,
+    superlig: <SuperLigCard />,
+    ufc: <UfcCard />,
+  };
 
   return (
     <main className="max-w-[1480px] mx-auto px-5 md:px-10 pt-[max(0.75rem,env(safe-area-inset-top))] md:pt-4 pb-6 md:pb-8 space-y-5">
@@ -64,6 +78,7 @@ export default async function Page() {
           <div className="flex flex-col justify-center gap-3 flex-1">
             <Masthead name={name} />
             <TodaySummaryCard />
+            <DayRibbon />
           </div>
         </div>
         <div className="flex items-center justify-center lg:justify-end">
@@ -71,34 +86,10 @@ export default async function Page() {
         </div>
       </section>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-        <div id="sec-calendar" className="scroll-mt-4 [&>*]:h-full"><CalendarCard /></div>
-        <div id="sec-news" className="scroll-mt-4 [&>*]:h-full"><NewsCard /></div>
-        <div id="sec-prayer" className="scroll-mt-4 [&>*]:h-full"><PrayersVerseCard /></div>
-      </div>
-
-      <div id="sec-tasks" className="scroll-mt-4">
-        <EisenhowerMatrix userId={user.id} />
-      </div>
-
-      {/* Body sits above the watchlist / Süper Lig row — it gets used far more
-          often than either, so it earns the higher position. */}
-      <div id="sec-body" className="scroll-mt-4">
-        <BodyCard />
-      </div>
-
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
-        <div id="sec-watchlist" className="scroll-mt-4 lg:col-span-2 [&>*]:h-full">
-          <MoversCard />
-        </div>
-        <div id="sec-superlig" className="scroll-mt-4 [&>*]:h-full">
-          <SuperLigCard />
-        </div>
-      </div>
-
-      <div id="sec-ufc" className="scroll-mt-4">
-        <UfcCard />
-      </div>
+      {/* The inventory and default order live in lib/dashboard-blocks so the
+          command palette can name cards too; this map is only what each id
+          renders. Once the user rearranges anything, their saved order wins. */}
+      <DashboardGrid blocks={DASHBOARD_BLOCKS.map((b) => ({ ...b, node: nodes[b.id] ?? null }))} />
     </main>
   );
 }

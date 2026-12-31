@@ -6,6 +6,7 @@ import { Check } from "lucide-react";
 import { useCity, clockPartsInTz, cityDateDDMMYYYY } from "@/lib/use-city";
 import { usePref } from "@/components/PrefsProvider";
 import { localDateKey } from "@/lib/local-date";
+import { MiniBars, ProgressRing } from "@/components/charts/Charts";
 
 // The five obligatory prayers only — sunrise/imsak/etc. are intentionally
 // excluded per the design.
@@ -57,6 +58,22 @@ export function PrayerChecklist() {
   const todayDone = doneMap[today] ?? [];
   const count = todayDone.length;
 
+  // The last seven days, oldest first. The map is already trimmed to roughly
+  // a week, so this reads whatever history there is and shows a flat slot
+  // for days with nothing recorded rather than skipping them — a gap IS the
+  // information here.
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    const key = localDateKey(d);
+    return {
+      key,
+      n: (doneMap[key] ?? []).length,
+      label: `${d.toLocaleDateString(undefined, { weekday: "short" })} · ${(doneMap[key] ?? []).length}/5`,
+    };
+  });
+  const weekTotal = week.reduce((s, d) => s + d.n, 0);
+
   function toggle(id: string) {
     const cur = todayDone.includes(id) ? todayDone.filter((x) => x !== id) : [...todayDone, id];
     // Keep only today's bucket + the last few days so the blob stays tiny.
@@ -68,11 +85,21 @@ export function PrayerChecklist() {
 
   return (
     <div className="mt-4 pt-4 border-t rule">
-      <div className="flex items-baseline justify-between mb-2">
+      <div className="flex items-center justify-between mb-2 gap-2">
         <span className="label">Today&rsquo;s prayers</span>
-        <span className={`font-mono text-[10px] uppercase tracking-wider ${count === 5 ? "text-accent" : "text-muted"}`}>
-          {count}/5{count === 5 ? " · complete" : ""}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className={`font-mono text-[10px] uppercase tracking-wider ${count === 5 ? "text-accent" : "text-muted"}`}>
+            {count}/5{count === 5 ? " · complete" : ""}
+          </span>
+          <ProgressRing
+            value={count}
+            max={5}
+            size={22}
+            thickness={3}
+            color={count === 5 ? "var(--up)" : "var(--accent)"}
+            title={`${count} of 5 prayed today`}
+          />
+        </div>
       </div>
       <div className="grid grid-cols-5 gap-1.5">
         {ORDER.map((p) => {
@@ -98,6 +125,20 @@ export function PrayerChecklist() {
           );
         })}
       </div>
+
+      {weekTotal > 0 && (
+        <div className="flex items-center gap-2.5 mt-3">
+          <span className="metalabel shrink-0">7 days</span>
+          <MiniBars
+            data={week.map((d) => d.n)}
+            labels={week.map((d) => d.label)}
+            width={104}
+            height={20}
+            title="Prayers marked over the last seven days"
+          />
+          <span className="metalabel ml-auto shrink-0">{weekTotal}/35</span>
+        </div>
+      )}
     </div>
   );
 }

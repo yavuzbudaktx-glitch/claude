@@ -2,7 +2,7 @@
    fall (ThemeFx draws them on a canvas; they flutter and rock as they drop). */
 :root.theme-sakura:not(.dark){color-scheme:light;
  --bg:#fbeef1;--paper:#fffafb;--paper-2:#fdf2f5;--ink:#3a2028;--ink-soft:#5f3a45;
- --muted:#8f6673;--muted-2:#c3a1ac;--rule:rgba(58,32,40,.15);--rule-soft:rgba(58,32,40,.06);
+ --muted:#7a5762;--muted-2:#8f5b6c;--rule:rgba(58,32,40,.15);--rule-soft:rgba(58,32,40,.06);
  --accent:#c25a7d;--accent-soft:rgba(194,90,125,.12);--accent-2:#7a8f5c;--hl:rgba(194,90,125,.09);
  --up:#5f7a3d;--down:#c2415a;--grad-from:#8f3f5c;--grad-via:#e8879f;--grad-to:#f7d3dc;
  --glass:rgba(255,250,251,.82);--glass-border:rgba(255,255,255,.9);--glow:rgba(232,135,159,.28);
@@ -10,7 +10,7 @@
  --aurora-1:rgba(247,211,220,.4);--aurora-2:rgba(232,135,159,.16);--aurora-3:rgba(122,143,92,.1);--aurora-4:transparent;--grain:.04;}
 :root.theme-sakura.dark{color-scheme:dark;
  --bg:#160d11;--paper:rgba(255,190,210,.06);--paper-2:rgba(255,190,210,.1);--ink:#fbe6ec;--ink-soft:#dcb9c6;
- --muted:#a37e8c;--muted-2:#674c57;--rule:rgba(255,190,210,.2);--rule-soft:rgba(255,190,210,.08);
+ --muted:#a78491;--muted-2:#997584;--rule:rgba(255,190,210,.2);--rule-soft:rgba(255,190,210,.08);
  --accent:#f090ac;--accent-soft:rgba(240,144,172,.15);--accent-2:#9ab87a;--hl:rgba(240,144,172,.12);
  --up:#9ab87a;--down:#f0707f;--grad-from:#8f3f5c;--grad-via:#f090ac;--grad-to:#ffe3ec;
  --glass:rgba(30,17,22,.68);--glass-border:rgba(255,190,210,.2);--glow:rgba(240,144,172,.34);

@@ -20,7 +20,7 @@
   --ink:          #0b0b0c;                  /* silkscreen black */
   --ink-soft:     #23242a;
   --muted:        #56565e;
-  --muted-2:      #8b8b93;
+  --muted-2:      #63636a;
   --rule:         rgba(11, 11, 12, 0.88);   /* structure is black, not grey */
   --rule-soft:    rgba(11, 11, 12, 0.13);
   --accent:       #6f6800;                  /* acid yellow taken down until it

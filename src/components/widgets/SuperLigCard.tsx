@@ -6,6 +6,7 @@ import { fetchSuperLigStandingsFromBrowser, fetchTeamFixturesFromBrowser, fetchS
 import { useEffect, useMemo, useState } from "react";
 import { differenceInCalendarDays, format, parseISO } from "date-fns";
 import { Card } from "@/components/Card";
+import { FormGuide, type FormResult } from "@/components/charts/Charts";
 import { localDateKey, msUntilLocalMidnight } from "@/lib/local-date";
 import { useRankChanges, RankArrow } from "@/lib/use-rank-changes";
 import { usePref } from "@/components/PrefsProvider";
@@ -44,6 +45,9 @@ interface Resp {
   standings: Standing[];
   last: Match | null;
   next: Match | null;
+  /** W/D/L for the tracked team's last few matches. Empty when the browser
+   *  fallback didn't run, since the server route doesn't compute it. */
+  form: FormEntry[];
 }
 
 // Server route first, then patch any gaps from the browser. The route races a
@@ -135,8 +139,35 @@ const fetcher = async (url: string): Promise<Resp> => {
     standings,
     last: past[0] ?? null,
     next: future[0] ?? null,
+    form: formFrom(espnFixtures?.recent ?? [], teamName),
   };
 };
+
+export interface FormEntry { r: FormResult; label: string }
+
+/**
+ * Turn recent fixtures into W/D/L from the tracked team's point of view.
+ *
+ * A fixture whose names don't match the tracked team at all is skipped
+ * rather than guessed at: the schedule sweep queries five competitions, and
+ * a mis-keyed row would otherwise show up as a loss the team never played.
+ */
+function formFrom(recent: LiteFixture[], teamName: string): FormEntry[] {
+  const out: FormEntry[] = [];
+  for (const f of recent) {
+    if (f.homeScore == null || f.awayScore == null) continue;
+    const isHome = sameTeam(f.home, teamName);
+    const isAway = sameTeam(f.away, teamName);
+    if (isHome === isAway) continue; // neither side, or ambiguously both
+    const us = isHome ? f.homeScore : f.awayScore;
+    const them = isHome ? f.awayScore : f.homeScore;
+    out.push({
+      r: us > them ? "W" : us < them ? "L" : "D",
+      label: `${f.home} ${f.homeScore}–${f.awayScore} ${f.away}`,
+    });
+  }
+  return out;
+}
 
 // The team whose last/next match is tracked. Synced across devices.
 interface SelectedTeam { name: string; teamId: string }
@@ -283,6 +314,18 @@ export function SuperLigCard() {
               </div>
             )}
           </div>
+
+          {(data.form?.length ?? 0) > 0 && (
+            <div className="flex items-center gap-2">
+              <span className="label shrink-0">Form</span>
+              <FormGuide
+                results={data.form!.map((f) => f.r)}
+                titles={data.form!.map((f) => f.label)}
+                size={17}
+              />
+              <span className="metalabel ml-auto shrink-0">last {data.form!.length}</span>
+            </div>
+          )}
 
           {data.standings.length === 0 ? (
             <p className="text-muted text-xs italic">Standings unavailable.</p>

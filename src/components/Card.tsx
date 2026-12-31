@@ -1,6 +1,6 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
+import { ReactNode, useEffect, useRef, useState } from "react";
 import { ChevronDown, RotateCcw } from "lucide-react";
 import { usePref } from "@/components/PrefsProvider";
 
@@ -87,6 +87,36 @@ export function Card({
   const key = `ui.card.collapsed.${id ?? (title || "untitled").toLowerCase().replace(/\s+/g, "-")}`;
   const [collapsed, setCollapsed] = usePref<boolean>(key, false);
 
+  // The body animates shut rather than vanishing, but a collapsed card must
+  // still stop fetching — that was the whole point of unmounting it. So the
+  // two are separated: `open` drives the 1fr -> 0fr transition, `mounted`
+  // drops the children once that transition has finished.
+  const [open, setOpen] = useState(!collapsed);
+  const [mounted, setMounted] = useState(!collapsed);
+  // The shell has to clip its overflow for the 0fr row to actually hide the
+  // body — but clipping it permanently would cut off anything a card
+  // deliberately hangs outside itself, such as TaskItem's dropdown menu. So
+  // the clip is only on while the height is in motion.
+  const [animating, setAnimating] = useState(false);
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) { first.current = false; return; }
+    setAnimating(true);
+    const done = setTimeout(() => setAnimating(false), 440);
+    if (collapsed) {
+      setOpen(false);
+      const t = setTimeout(() => setMounted(false), 420);
+      return () => { clearTimeout(t); clearTimeout(done); };
+    }
+    setMounted(true);
+    // Two frames: the first paints the children at 0fr, the second flips to
+    // 1fr so there is a previous value for the transition to run from. With
+    // one frame the browser often coalesces both and the card just appears.
+    let inner = 0;
+    const outer = requestAnimationFrame(() => { inner = requestAnimationFrame(() => setOpen(true)); });
+    return () => { cancelAnimationFrame(outer); cancelAnimationFrame(inner); clearTimeout(done); };
+  }, [collapsed]);
+
   // We always render a header when the card is collapsible — otherwise there's
   // no chevron to click. Title-less cards get a slim header that's just the
   // chevron, right-aligned, in normal flow (NOT overlapping the content).
@@ -94,7 +124,7 @@ export function Card({
   const showHeader = hasContent || collapsible;
 
   return (
-    <section className={`card animate-fadeIn ${collapsed ? "is-collapsed" : ""} ${className}`}>
+    <section className={`card animate-fadeIn ${open ? "" : "is-collapsed"} ${className}`}>
       {showHeader && (
         <header className={hasContent ? "headrule" : "flex items-center justify-end mb-2.5"}>
           {hasContent && <span className="dot" aria-hidden />}
@@ -121,7 +151,11 @@ export function Card({
           </div>
         </header>
       )}
-      {!collapsed && children}
+      {mounted && (
+        <div className="collapse-shell" data-closed={!open} data-clip={!open || animating} aria-hidden={!open}>
+          <div>{children}</div>
+        </div>
+      )}
     </section>
   );
 }
