@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The 2027 climb</title>
+<meta name="claude:search" content="A year-long quit-gooning and habit tracker drawn as a mountain climb. Each clean day moves a cartoon climber ten metres up; ticking habits such as gym, run, cold shower or reading makes him act them out. Has a three-minute urge-surfing screen, a streak calendar, an hours calculator and a note to yourself. Bright animated ski-poster look that follows the time of day. Also: nofap counter, streak app, habit checklist.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="scene">
+  <canvas id="mountain" aria-label="A mountain with a trail to the summit, your marker on it, and the climber in front"></canvas>
+  <div class="hero">
+    <h1 id="big">Day one starts now</h1>
+    <p id="sub">No gooning this year.</p>
+    <div class="row">
+      <button id="clean" class="go">Stayed clean today</button>
+      <button id="urge" class="alt">I have an urge</button>
+    </div>
+    <button id="slipBtn" class="text">I slipped</button>
+  </div>
+  <div id="say" role="status" aria-live="polite"></div>
+</header>
+
+<main>
+<section id="today" class="band">
+  <div id="blank" hidden><p id="blankText"></p><button id="blankClean" class="alt">I was clean</button><button id="blankOpen" class="text">Fill them in myself</button></div>
+  <div class="head"><h2 id="dateLine">Today</h2><p id="doneLine"></p><button id="edit" class="text">Edit list</button></div>
+  <div id="tiles"></div>
+</section>
+
+<section id="year" class="band">
+  <h2 id="yearTitle">Your year so far</h2>
+  <div id="stats"></div>
+  <div class="cols">
+    <div>
+      <div class="head"><h3 id="monthName"></h3><button id="prev" class="round" aria-label="Previous month">‹</button><button id="next" class="round" aria-label="Next month">›</button></div>
+      <div id="cal"></div>
+      <p class="key"><span><i class="k1"></i>Clean</span><span><i class="k2"></i>Slipped</span><span><i class="k3"></i>Habits done</span></p>
+    </div>
+    <div>
+      <h3>All twelve months</h3>
+      <div id="months"></div>
+      <p id="why"></p>
+    </div>
+  </div>
+</section>
+
+<section id="hours" class="band">
+  <div class="cols">
+    <div>
+      <h2><span id="hrs">0</span> hours a year</h2>
+      <p>That's what it adds up to. Set it to what a normal week used to look like.</p>
+      <label for="mins">One session: <b id="minsOut"></b></label>
+      <input type="range" id="mins" min="10" max="180" step="5">
+      <label for="times">Times a week: <b id="timesOut"></b></label>
+      <input type="range" id="times" min="1" max="14" step="1">
+      <p id="back"></p>
+    </div>
+    <div>
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <p class="key"><span>Each dot is one hour</span><span><i class="k4"></i>Already taken back</span></p>
+    </div>
+  </div>
+  <div id="buys"></div>
+</section>
+
+<section id="reasons" class="band">
+  <h2>What <span class="g">gooning</span> actually costs you</h2>
+  <div id="cards"></div>
+  <div class="note">
+    <div><h3>A note to yourself, for the hard nights</h3><p>Write it now while your head is clear. It shows up on the urge screen.</p></div>
+    <textarea id="note" rows="4" maxlength="400" aria-label="Note to yourself" placeholder="Why are you doing this? What do you want to have by December?"></textarea>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <p>A slip doesn't undo the days before it. If this ever feels out of your control, or it's hurting your life, talk to a doctor or therapist. They've heard it before and they can help.</p>
+  <div class="row">
+    <button id="sound" class="alt" aria-pressed="false">Sound is off</button>
+    <button id="motion" class="alt" aria-pressed="true">Motion is on</button>
+    <button id="discreet" class="alt" aria-pressed="false">Discreet wording is off</button>
+  </div>
+  <p id="sync"></p>
+  <p>Miss the clay? <a href="../index.html" style="color:inherit">Open the new look</a>. It uses the same log.</p>
+</footer>
+
+<dialog id="surf" aria-label="Ride out the urge">
+  <canvas id="sea"></canvas>
+  <div class="ride">
+    <p id="clock"></p>
+    <h2 id="breath">Breathe in</h2>
+    <p id="tip"></p>
+    <blockquote id="mine" hidden></blockquote>
+  </div>
+  <div class="rideEnd"><p id="tap">Tap the water to do a flip</p><button id="passed" class="go">It passed</button><button id="leave" class="alt">Close</button></div>
+</dialog>
+
+<dialog id="slip"><form method="dialog">
+  <h2>Okay. It happened.</h2>
+  <p>Your streak starts over. Your height on the mountain stays, because you did those days. What set it off?</p>
+  <div id="trig" class="chips"></div>
+  <div class="row"><button id="slipYes" class="go" value="yes">Log it and get up</button><button class="alt" value="no">Cancel</button></div>
+</form></dialog>
+
+<dialog id="day"><form method="dialog">
+  <h2 id="dayName"></h2>
+  <div id="dayState" class="chips"></div>
+  <div id="dayHabits" class="chips"></div>
+  <div class="row"><button class="go" value="ok">Done</button></div>
+</form></dialog>
+
+<dialog id="list"><form method="dialog">
+  <h2>Your daily list</h2>
+  <p>Give each one a name and pick what the climber does when you tick it.</p>
+  <div id="rows"></div>
+  <button id="add" type="button" class="text">Add another</button>
+  <div class="row"><button id="listSave" class="go" value="ok">Save list</button><button class="alt" value="no">Cancel</button></div>
+</form></dialog>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<script src="guy.js"></script>
+<script src="scene.js"></script>
+<script src="surf.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
