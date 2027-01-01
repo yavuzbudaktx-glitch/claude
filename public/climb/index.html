@@ -58,7 +58,7 @@
 </main>
 <footer>
   <p>A slip doesn't undo the days before it. If this ever feels out of your control, or it's hurting your life, talk to a doctor or therapist. They've heard it before and they can help.</p>
-  <div class="row"><button id="sound" aria-pressed="false">Sound is off</button><button id="motion" aria-pressed="true">Motion is on</button><button id="discreet" aria-pressed="false">Discreet wording is off</button><button id="move">Move to another device</button></div>
+  <div class="row"><button id="sound" aria-pressed="false">Sound is off</button><button id="motion" aria-pressed="true">Motion is on</button><button id="discreet" aria-pressed="false">Discreet wording is off</button><button id="bday">Add your birthday</button><button id="move">Move to another device</button></div>
   <p class="small">Your log is saved in this browser and never leaves it. Prefer the cartoon version? <a href="classic/index.html">Open the old look</a>. It uses the same log.</p>
 </footer>
 
@@ -70,6 +70,7 @@
 <dialog id="slip"><form method="dialog"><h2>Okay. It happened.</h2><p>Your streak starts over. Your height on the mountain stays, because you did those days. What set it off?</p><div id="trig" class="chips"></div><div class="row"><button id="slipYes" class="red" value="yes">Log it and get up</button><button value="no">Cancel</button></div></form></dialog>
 <dialog id="day"><form method="dialog"><h2 id="dayName"></h2><div id="dayState" class="chips"></div><div id="dayHabits" class="chips"></div><div class="row"><button class="red" value="ok">Done</button></div></form></dialog>
 <dialog id="list"><form method="dialog"><h2>Your daily list</h2><p>Give each one a name and pick what the climber does when you tick it.</p><div id="rows"></div><button id="add" type="button" class="link">Add another</button><div class="row"><button id="listSave" class="red" value="ok">Save list</button><button value="no">Cancel</button></div></form></dialog>
+<dialog id="cake"><form method="dialog"><h2>When's your birthday?</h2><p>Just the month and day. Something turns up on the mountain.</p><div class="two"><label for="bMonth">Month<select id="bMonth"></select></label><label for="bDay">Day<select id="bDay"></select></label></div><div class="row"><button class="red" value="ok">Save</button><button id="bClear" value="clear">Remove it</button><button value="no">Cancel</button></div></form></dialog>
 <dialog id="pack"><form method="dialog"><h2>Move to another device</h2><p>Copy this code, open the page on the other device, and paste it into the same box there.</p><textarea id="code" rows="5" aria-label="Your log as a code" spellcheck="false" autocomplete="off"></textarea><p id="codeMsg" role="status"></p><div class="row"><button id="copy" type="button" class="red">Copy my code</button><button id="load" type="button">Load a pasted code</button><button value="no">Close</button></div></form></dialog>
 <canvas id="fx" aria-hidden="true"></canvas>
 <noscript>This page needs JavaScript.</noscript>

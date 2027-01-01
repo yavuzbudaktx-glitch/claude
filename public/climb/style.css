@@ -72,6 +72,7 @@ textarea,input[type=text],select{font:700 18px/1.45 Karla,system-ui,sans-serif;c
 footer{display:grid;gap:24px}footer>p:first-of-type{font-size:19px;max-width:44em}footer button{--b:#4a2a68;color:#fff3e4}.night footer button{--b:#22307a}.small{font-size:15px}
 
 dialog{border:0;border-radius:8px;padding:30px;width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--year);color:var(--ink);box-shadow:0 24px 50px rgba(20,0,40,.5)}dialog[open]{animation:rise .33s steps(4)}dialog::backdrop{background:rgba(25,8,45,.68)}dialog h2{font-size:40px;margin-bottom:12px}dialog .row{margin-top:26px}dialog button{--b:var(--soft)}dialog .red{--b:var(--red)}
+.two{display:grid;grid-template-columns:1.6fr 1fr;gap:12px}.two select{margin-top:6px}
 #code{margin-top:18px;font:500 13px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}#codeMsg{margin-top:12px;font-weight:800;min-height:1.5em}
 #rows{display:grid;gap:12px;margin:20px 0 8px}#rows div{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 48px;gap:8px}#rows select,#rows input{font-size:16px;padding:10px 12px;min-height:48px}
 #beast{width:100vw;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:0;overflow:hidden;background:#17c3a6;color:#2a1440}#stage{cursor:pointer}

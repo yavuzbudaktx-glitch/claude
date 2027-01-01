@@ -1,6 +1,7 @@
 import { World, CAMPS } from './world.js';
 import { Minis } from './models.js';
 import { ACTS } from './figure.js';
+import { whatsOn, SAYS, TAPS } from './surprise.js';
 const $ = id => document.getElementById(id), root = document.documentElement, pad = n => String(n).padStart(2, '0');
 const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, at = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
 const shift = (k, n) => { const d = at(k); d.setDate(d.getDate() + n); return key(d); }, nf = n => Math.round(n).toLocaleString('en-US'), plural = (n, a, b = a + 's') => `${nf(n)} ${n === 1 ? a : b}`;
@@ -38,17 +39,18 @@ function headline(o) {
   const c = dayOf(today).c; if (early() && !o.streak) { const s = Math.max(0, Math.floor((new Date(FIRST, 0, 1) - Date.now()) / 1000)), d = Math.floor(s / 86400); put($('big'), `${FIRST} starts in ${d ? plural(d, 'day') : `${Math.floor(s / 3600)}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`}`); }
   else put($('big'), c === -1 ? 'Back up tomorrow' : o.streak ? cfg('discreet') ? `Still going in ${yearNow()}` : `No gooning in ${yearNow()}` : 'Day one starts now');
 }
-let film = null, had = null;
+let film = null, had = null; const TRY = new URLSearchParams(location.search).get('try'); // ?try=ufo shows any surprise on any day
 const setOf = o => ({ days: o.clean, len: o.len, streak: o.streak, buff: Math.min(1, o.gym / 120), biome: [30, 90, 180, 270].filter(n => o.clean >= n).length, goat: o.best >= 7 });
 function render() {
   const o = sums(), D = dayOf(today), H = habits(), done = H.filter(h => D.h?.[h.id]).length, Y = yearNow(), g = cfg('discreet') ? 'it' : 'gooning', camp = CAMPS.map(([d, n]) => [n === 'Summit' ? o.len : d, n]).find(([d]) => d > o.clean);
   document.querySelectorAll('.g').forEach(e => e.textContent = g); headline(o);
   $('sub').textContent = early() ? (cfg('discreet') ? 'The first clean day puts you on the trail.' : 'No gooning next year. The first clean day puts you on the trail.') : camp ? `You're ${nf(o.clean * 10)} m up. ${camp[1]} is ${plural(camp[0] - o.clean, 'clean day')} away.` : 'You\'re standing on the summit.';
   $('clean').textContent = D.c === 1 ? 'Clean today. Undo?' : early() ? 'Count today too' : 'Stayed clean today'; $('clean').classList.toggle('on', D.c === 1); $('slipBtn').textContent = D.c === -1 ? 'Undo today\'s slip' : 'I slipped';
-  if (!film) { World.set(setOf(o)); $('tag').textContent = o.streak === 1 ? 'day clean' : 'days clean'; }
+  if (!film) { World.surprise(whatsOn(at(today), cfg('bday', 0), o.streak, TRY)); World.set(setOf(o)); $('tag').textContent = o.streak === 1 ? 'day clean' : 'days clean'; }
   $('dateLine').textContent = long(today); $('doneLine').textContent = done === H.length && done ? 'All done. Perfect day.' : `${done} of ${H.length} done`;
   const b = blanks(); $('blank').hidden = !b.length; if (b.length) $('blankText').textContent = b.length === 1 ? `${at(b[0]).toLocaleDateString('en-US', { weekday: 'long' })} is blank. How did it go?` : `${b.length} days are blank. How did they go?`;
   tiles(H, D, o); gym(H, D); stats(o); calendar(); trophies(o); hours(o); $('play').hidden = Object.values(S.days).filter(d => d.c).length < 2;
+  $('bday').textContent = cfg('bday') ? `Birthday: ${MONTHS[Math.floor(cfg('bday') / 100) - 1]} ${cfg('bday') % 100}` : 'Add your birthday';
   if (document.activeElement !== $('note')) $('note').value = cfg('note', '');
   for (const [id, v, t] of [['sound', pref.sound, 'Sound is'], ['motion', pref.motion, 'Motion is'], ['discreet', !!cfg('discreet'), 'Discreet wording is']]) { $(id).textContent = `${t} ${v ? 'on' : 'off'}`; $(id).setAttribute('aria-pressed', v); }
   if (!pref.motion) still();
@@ -143,13 +145,18 @@ $('load').onclick = () => {
   try {
     const d = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob($('code').value.trim()), c => c.charCodeAt(0)))); if (!d.climb || typeof d.days !== 'object') throw 0; let n = 0; const num = (v, a, b) => Math.min(b, Math.max(a, +v || 0));
     for (const k in d.days) if (/^\d{4}-\d\d-\d\d$/.test(k)) { const x = d.days[k], h = {}; for (const i in x.h || {}) h[String(i)] = x.h[i] ? 1 : 0; S.days[k] = blend(S.days[k], { ...(x.c ? { c: num(x.c, -1, 1) } : {}), ...(x.w ? { w: num(x.w, 0, 99) } : {}), ...(x.g ? { g: String(x.g) } : {}), ...(x.why?.length ? { why: x.why.map(String) } : {}), h }); n++; }
-    const c = d.cfg || {}; if (Array.isArray(c.habits)) S.cfg.habits = c.habits.filter(h => h?.id && h.name && COLOR[h.act]).map(h => ({ id: String(h.id), name: String(h.name).slice(0, 40), act: h.act })); if (!S.cfg.habits?.length) delete S.cfg.habits; if (c.note) S.cfg.note = String(c.note).slice(0, 400); if (c.mins) S.cfg.mins = num(c.mins, 10, 180); if (c.times) S.cfg.times = num(c.times, 1, 14); S.cfg.discreet = !!c.discreet; keep(LS, S); World.snap(); render(); $('codeMsg').textContent = `Loaded ${plural(n, 'day')}.`;
+    const c = d.cfg || {}; if (Array.isArray(c.habits)) S.cfg.habits = c.habits.filter(h => h?.id && h.name && COLOR[h.act]).map(h => ({ id: String(h.id), name: String(h.name).slice(0, 40), act: h.act })); if (!S.cfg.habits?.length) delete S.cfg.habits; if (c.note) S.cfg.note = String(c.note).slice(0, 400); if (c.mins) S.cfg.mins = num(c.mins, 10, 180); if (c.times) S.cfg.times = num(c.times, 1, 14); S.cfg.discreet = !!c.discreet; if (c.bday) S.cfg.bday = num(c.bday, 101, 1231); keep(LS, S); World.snap(); render(); $('codeMsg').textContent = `Loaded ${plural(n, 'day')}.`;
   } catch { $('codeMsg').textContent = 'That code didn\'t work. Copy the whole thing from the other device and try again.'; }
 };
 
+/* ---------- Birthday: month and day only, for the cake ---------- */
+$('bMonth').innerHTML = MONTHS.map((m, i) => `<option value="${i + 1}">${m}</option>`).join(''); const fillDays = () => { const d = +$('bDay').value || 1, n = new Date(2028, +$('bMonth').value, 0).getDate(); $('bDay').innerHTML = Array.from({ length: n }, (_, i) => `<option>${i + 1}</option>`).join(''); $('bDay').value = Math.min(d, n); }; $('bMonth').onchange = fillDays;
+$('bday').onclick = () => { const b = cfg('bday', 101); $('bMonth').value = Math.floor(b / 100); fillDays(); $('bDay').value = b % 100; $('bClear').hidden = !cfg('bday'); $('cake').returnValue = ''; $('cake').showModal(); };
+$('cake').onclose = () => { const v = $('cake').returnValue, was = World.fun.day; if (v === 'ok') patch('settings', { bday: +$('bMonth').value * 100 + +$('bDay').value }); if (v === 'clear') patch('settings', { bday: 0 }); if (was !== 'birthday' && World.fun.day === 'birthday') { scrollTo({ top: 0 }); hello(); } };
+
 /* ---------- Watch it back: the year so far as a short film ---------- */
 $('play').onclick = () => {
-  const marked = Object.keys(S.days).filter(k => S.days[k].c && k <= today).sort(); if (marked.length < 2) return; const list = []; for (let k = marked[0]; k <= today; k = shift(k, 1)) if (dayOf(k).c) list.push(k); scrollTo({ top: 0, behavior: pref.motion ? 'smooth' : 'auto' }); $('say').classList.remove('on'); film = { list, i: -1, wait: 700, step: Math.min(420, Math.max(90, 17000 / list.length)) }; root.classList.add('filming'); $('reel').hidden = false; $('reelDay').textContent = long(list[0]); World.snap(); World.set({ days: 0, streak: 0, buff: 0, biome: 0, goat: false }); World.play('idle'); $('reelStop').focus({ preventScroll: true });
+  const marked = Object.keys(S.days).filter(k => S.days[k].c && k <= today).sort(); if (marked.length < 2) return; const list = []; for (let k = marked[0]; k <= today; k = shift(k, 1)) if (dayOf(k).c) list.push(k); scrollTo({ top: 0, behavior: pref.motion ? 'smooth' : 'auto' }); $('say').classList.remove('on'); film = { list, i: -1, wait: 700, step: Math.min(420, Math.max(90, 17000 / list.length)) }; root.classList.add('filming'); $('reel').hidden = false; $('reelDay').textContent = long(list[0]); World.snap(); World.surprise({ day: '', guest: '', winter: false }); World.set({ days: 0, streak: 0, buff: 0, biome: 0, goat: false }); World.play('idle'); $('reelStop').focus({ preventScroll: true });
 };
 function reel(ms) {
   if (!film || (film.wait -= ms) > 0) return; film.i++; const k = film.list[film.i]; if (!k) { stopFilm(); World.play('cheer'); fireworks(4); say('And that\'s where we are.'); return; } const o = sums(k), slip = dayOf(k).c === -1; World.set(setOf(o)); $('reelDay').textContent = at(k).toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); $('tag').textContent = o.streak === 1 ? 'day clean' : 'days clean';
@@ -171,11 +178,15 @@ $('stage').onpointerdown = e => { if (!ride || ride.won) return; World.beast.hit
 
 /* ---------- Tapping the climber and the goat, turning the set ---------- */
 const CHAT = ['Boredom isn\'t an emergency.', 'Stand up. That\'s half of it.', 'It takes ten seconds to close a tab.', 'You\'ve never finished and thought "great use of a night".', 'Drink some water and look at a tree.', 'December you is going to be so smug.', 'Text someone back. A real one.', 'I\'m made of clay and even I have self-control.'], LATE = ['Phone on the charger, other room. Go.', 'Nothing good is loading at this hour.', 'Fire\'s warm. Bed\'s warmer.'], GOAT = ['Meh.', 'Meeeh.', 'Meh?', 'MEH.'];
+const NOISE = { ufo: [[300, 0, .5, 900], [900, .5, .6, 300]], penguin: [[700, 0, .1, 900], [700, .18, .12, 500]], yeti: [[130, 0, .5, 70]], balloon: [[200, 0, .8, 420]], snail: [[500, 0, .6, 420]], whale: [[160, 0, .9, 330], [330, .9, .7, 140]], halloween: [[300, 0, .7, 140]], birthday: [[392, 0, .18], [392, .2, .12], [440, .34, .28], [392, .64, .28], [523, .94, .28], [494, 1.24, .5]] };
+function poke(w, r) { const n = World.fun.guest || World.fun.day; World.poke(); tone(NOISE[n] || SND.win); navigator.vibrate?.(20); say(TAPS[n], 4600); if (n === 'birthday') { Fx.burst(r.left + w.x, r.top + w.y, 46, 520); World.play('cheer'); } if (n === 'whale') World.play('shower'); if (!pref.motion) still(); }
+function hello() { const f = World.fun, n = f.day || f.guest || (f.winter ? 'winter' : ''); if (!n) return chat(); if (film || ride) return; say(SAYS[n](yearNow(), sums().streak), 6000); if (n === 'newyear' || n === 'birthday' || n === 'fifty') { World.play('cheer'); fireworks(5); tone(SND.win); } if (!pref.motion) still(); }
 let ci = Math.floor(Math.random() * 8), drag = null; const chat = () => { const h = new Date().getHours(), L = h >= 22 || h < 5 ? [...LATE, ...CHAT] : CHAT; say(L[ci++ % L.length]); }, ptr = { dx: -999, dy: -999 }, F = $('film');
 F.onpointerdown = e => { if (ride) return; drag = { x: e.clientX, y: e.clientY, yaw: World.yaw, far: 0 }; F.setPointerCapture?.(e.pointerId); }; F.onpointermove = e => { if (!drag) return; const d = e.clientX - drag.x; drag.far = Math.max(drag.far, Math.abs(d)); if (drag.far > 6) { World.turn(drag.yaw - d / innerWidth * 1.5); $('say').classList.remove('on'); $('tag').style.visibility = 'hidden'; if (!pref.motion) World.turn(World.yaw, true), World.still(); } };
 F.onpointerup = F.onpointercancel = e => {
   const d = drag; drag = null; if (!d) return; if (d.far > 6) { World.turn(0, !pref.motion); setTimeout(() => $('tag').style.visibility = '', pref.motion ? 500 : 0); if (!pref.motion) World.still(); return; } if (film || e.type !== 'pointerup') return; const r = F.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, p = World.where(), q = World.where('pet'), u = World.px;
-  if (World.st.goat && Math.hypot(x - q.x, y - q.y) < u * .8) { World.pet(); tone(SND.goat, 'sawtooth', .06); say(GOAT[ci++ % 4], 2200, 'pet'); } else if (Math.abs(x - p.x) < u * .9 && y > p.y - 10 && y < p.y + u * 3) { const a = ['dance', 'cheer', 'float', 'lift', 'drink', 'run']; World.play(a[ci % 6]); chat(); } if (!pref.motion) still();
+  const z = World.guest, w = z && World.where('guest'), near = z && Math.hypot(x - w.x, y - w.y) < Math.max(34, u * z.r);
+  if (near) poke(w, r); else if ((World.st.goat || World.fun.day === 'fool') && Math.hypot(x - q.x, y - q.y) < u * .8) { World.pet(); tone(SND.goat, 'sawtooth', .06); say(GOAT[ci++ % 4], 2200, 'pet'); } else if (Math.abs(x - p.x) < u * .9 && y > p.y - 10 && y < p.y + u * 3) { const a = ['dance', 'cheer', 'float', 'lift', 'drink', 'run']; World.play(a[ci % 6]); chat(); } if (!pref.motion) still();
 };
 addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = $('dots').getBoundingClientRect(); ptr.dx = e.clientX - r.left; ptr.dy = e.clientY - r.top; }, { passive: true });
 
@@ -187,11 +198,11 @@ function still() { if (World.mode === 'set') { const m = World.man; m.t = { chee
 let last = 0, sec = 0, dacc = 0;
 function loop(t) {
   requestAnimationFrame(loop); const dt = Math.min(.17, (t - last) / 1000 || 0); last = t;
-  if (Math.floor(t / 1000) !== sec) { sec = Math.floor(t / 1000); const k = key(new Date()); if (k !== today) { today = k; view = null; render(); } else if (early()) headline(sums()); if (sec % 30 === 0) phase(); }
+  if (Math.floor(t / 1000) !== sec) { sec = Math.floor(t / 1000); const k = key(new Date()); if (k !== today) { today = k; view = null; render(); hello(); } else if (early()) headline(sums()); if (sec % 30 === 0) phase(); }
   if (ride) { rideFrame(dt); if (pref.motion) World.frame(dt); Fx.frame(dt); return; } reel(dt * 1000); if (!pref.motion) return; if (vis.film) World.frame(dt); Minis.frame(dt); if (vis.dots && (dacc += dt) > 1 / 12) { dacc = 0; drawDots(t / 1000); } Fx.frame(dt);
 }
 if (pref.motion == null) pref.motion = !matchMedia('(prefers-reduced-motion:reduce)').matches; root.classList.toggle('calm', !pref.motion);
 World.build(F); Minis.init(); document.querySelectorAll('#cards canvas').forEach(c => Minis.add(c, { model: c.dataset.m, spin: true })); World.set(setOf(sums())); fitFilm(); phase(); look.observe($('scene')); look.observe($('dots'));
 let shape = ''; new ResizeObserver(() => { const b = F.parentElement.getBoundingClientRect(), n = [b.width, b.height, innerWidth].join(); if (n !== shape) { shape = n; fitFilm(); drawDots(0); } }).observe($('set')); new ResizeObserver(() => { if (ride) fitFilm(); }).observe($('stage'));
 dark.addEventListener('change', phase); document.fonts?.ready.then(() => fitFilm()); addEventListener('storage', e => { if (e.key === LS) { S = { days: {}, cfg: {}, ...load(LS) }; render(); } }); addEventListener('pageshow', e => { if (e.persisted) { S = { days: {}, cfg: {}, ...load(LS) }; render(); } });
-requestAnimationFrame(loop); setTimeout(chat, 1800); if (location.protocol === 'https:') navigator.serviceWorker?.register('sw.js').catch(() => {});
+requestAnimationFrame(loop); setTimeout(hello, 1800); if (location.protocol === 'https:') navigator.serviceWorker?.register('sw.js').catch(() => {});
