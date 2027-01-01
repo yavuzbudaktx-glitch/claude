@@ -565,6 +565,11 @@ main { position: relative; z-index: 1; }
        back mounted but invisible. */
 .collapse-shell[data-clip="true"] > * { overflow: hidden; min-height: 0; }
 .collapse-shell[data-closed="true"] { grid-template-rows: 0fr; opacity: 0; }
+/* Calendar and News are flex columns whose body is a flex-1 box with an
+   absolutely positioned list inside. The shell sits between the two, so it has
+   to pass the height through or that box resolves to 0 and the card is blank. */
+.card.flex > .collapse-shell { flex: 1 1 auto; min-height: 0; }
+.card.flex > .collapse-shell > div { display: flex; flex-direction: column; min-height: 0; }
 
 /* Numbers that change should move, not jump. Applied by <CountUp>. */
 @keyframes tickUp {
