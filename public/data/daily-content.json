@@ -1,25 +1,25 @@
 {
-  "date": "2026-12-31",
-  "generatedAt": "2026-12-31T18:58:40.841Z",
+  "date": "2027-01-01",
+  "generatedAt": "2027-01-01T14:53:35.962Z",
   "art": null,
   "bird": {
-    "name": "Rufous piha",
+    "name": "Red-breasted merganser",
     "scientific": "",
-    "blurb": "The rufous piha is a species of bird in the family Cotingidae, the cotingas. Its range extends from southern Mexico throughout Central America and the Chocó-Magdalena region.",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Rufous_Piha.jpg/3840px-Rufous_Piha.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "blurb": "The red-breasted merganser is a duck species that is native to much of the temperate to subarctic Northern Hemisphere. The red breast that gives the species its common name is only displayed by males in breeding plumage. Individuals fly rapidly, and feed by diving from the surface to pursue aquatic animals underwater, using serrated bills to capture slippery fish. They migrate each year from breeding sites on lakes and rivers to their mostly coastal wintering areas, making them the most frequent species in the genus Mergus to frequent saltwater regularly. The worldwide population of this species is stable, though it is threatened in some areas by habitat loss and other factors.",
+    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg/3840px-Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "audioUrl": "",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Rufous_piha",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Rufous%20piha%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Red-breasted_merganser",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Red-breasted%20merganser%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "U.S. Route 31 in Michigan",
-    "description": "U.S. Highway in Michigan",
-    "extract": "US Highway 31 (US 31) is a part of the United States Numbered Highway System that runs from Alabama to the northern tip of the Lower Peninsula of the US state of Michigan. In Michigan, it is a state trunkline highway that runs along the western portion of the Lower Peninsula, from the Indiana–Michigan state line at Bertrand Township north to its terminus at Interstate 75 (I-75) south of Mackinaw City. Along its 355.2-mile-long (571.6 km) route, US 31 follows the Michigan section of the St. Joseph Valley Parkway as well as other freeways and divided highways northward to Ludington. North of there, the trunkline is a rural undivided highway through the Northern Michigan tourist destinations of Traverse City and Petoskey before terminating south of Mackinaw City. Along its route, US 31 has been dedicated in memory of a few different organizations, and sections of it carry the Lake Michigan Circle Tour (LMCT) moniker. Four bridges used by the highway have been recognized for their historic character as well.",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/US_31.svg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/U.S._Route_31_in_Michigan",
+    "title": "York Park",
+    "description": "Stadium in Launceston, Tasmania",
+    "extract": "York Park is an oval-shaped stadium located in the Inveresk and York Park Precinct in Launceston, Tasmania, Australia. The stadium is primarily used as an Australian rules football ground and hosts regular matches in the Australian Football League (AFL). The stadium will become the shared home ground of the Tasmania Football Club, upon their accession to the AFL in 2028. It is also the home ground of the North Launceston Football Club in the Northern Tasmanian Football Association (NTFA).",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/York_Park_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/York_Park",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
