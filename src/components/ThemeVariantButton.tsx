@@ -6,6 +6,7 @@ import { applyTheme, applyThemeDom, getTheme, THEMES, type ThemeId } from "@/lib
 import { usePref } from "@/components/PrefsProvider";
 
 const SWATCHES: Record<ThemeId, string[]> = {
+  restarea:   ["#17499b", "#f6b91a", "#0a6b43"],
   aurora:     ["#0284c7", "#22d3ee", "#d97706"],
   galaxy:     ["#0b0628", "#c084fc", "#22d3ee"],
   forest:     ["#0e1a12", "#4ade80", "#a3c585"],
@@ -70,6 +71,10 @@ export function ThemeVariantButton() {
     setOpen(false);
   }
 
+  // The road theme lays the header out differently, so previewing into or out of
+  // it would slide this menu away from the pointer. There it is click only.
+  const previews = (id: ThemeId) => theme !== "restarea" && id !== "restarea";
+
   const concepts = THEMES.filter((t) => t.kind === "concept");
   const palettes = THEMES.filter((t) => t.kind === "theme");
 
@@ -81,8 +86,8 @@ export function ThemeVariantButton() {
       <li key={t.id}>
         <button
           onClick={() => choose(t.id)}
-          onMouseEnter={() => applyThemeDom(t.id)}      /* live preview only — never writes localStorage */
-          onMouseLeave={() => applyThemeDom(theme)}     /* restore the saved theme */
+          onMouseEnter={() => { if (previews(t.id)) applyThemeDom(t.id); }}      /* live preview only — never writes localStorage */
+          onMouseLeave={() => { if (previews(t.id)) applyThemeDom(theme); }}     /* restore the saved theme */
           className={`group w-full text-left rounded-xl border px-2 py-2 transition ${
             on ? "border-[var(--accent)] bg-[var(--accent-soft)]" : "border-transparent hover:bg-[var(--rule-soft)]"
           }`}
@@ -114,7 +119,7 @@ export function ThemeVariantButton() {
       </button>
 
       {open && (
-        <div className="fixed inset-x-2 top-[64px] md:absolute md:right-0 md:top-[calc(100%+8px)] z-[70] w-[300px] max-w-[calc(100vw-1rem)] max-h-[80vh] overflow-y-auto rounded-2xl border border-[var(--glass-border)] bg-[var(--paper-2)] backdrop-blur-xl shadow-[var(--shadow-hover)] p-2.5 animate-fadeIn origin-top-right">
+        <div className="fixed inset-x-2 top-[64px] md:absolute md:right-0 md:top-[calc(100%+8px)] z-[70] w-[330px] max-w-[calc(100vw-1rem)] max-h-[80vh] overflow-y-auto rounded-2xl border border-[var(--glass-border)] bg-[var(--paper-2)] backdrop-blur-xl shadow-[var(--shadow-hover)] p-2.5 animate-fadeIn origin-top-right">
           {/* Section toggle — two real buttons, not stacked sections. */}
           <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--rule-soft)] mb-2">
             <button
@@ -145,7 +150,7 @@ export function ThemeVariantButton() {
             {(section === "concept" ? concepts : palettes).map(renderEntry)}
           </ul>
 
-          <p className="px-1.5 pt-2 text-[10px] text-muted-2">Hover to preview · click to keep</p>
+          <p className="px-1.5 pt-2 text-[10px] text-muted-2">{theme === "restarea" ? "Click to switch" : "Hover to preview · click to keep"}</p>
         </div>
       )}
     </div>

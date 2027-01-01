@@ -7,7 +7,6 @@ import { Card } from "@/components/Card";
 import { FormGuide, MiniBars, ProgressRing, Sparkline } from "@/components/charts/Charts";
 import { DashboardGrid } from "@/components/dashboard/DashboardGrid";
 import { DayRibbon } from "@/components/widgets/DayRibbon";
-import { HabitsCard } from "@/components/widgets/HabitsCard";
 import { PrayerChecklist } from "@/components/widgets/PrayerTimes";
 import { THEMES, applyThemeDom, type ThemeId } from "@/lib/theme";
 
@@ -174,10 +173,9 @@ export default function StyleGuidePage() {
         </Card>
       </div>
 
-      {/* ---- the real habits card, live against synced prefs ---- */}
+      {/* ---- the real prayer checklist, live against synced prefs ---- */}
       <div className="grid md:grid-cols-3 gap-5">
-        <HabitsCard />
-        <Card title="Prayer" collapsible={false} className="h-full md:col-span-2">
+        <Card title="Prayer" collapsible={false} className="h-full md:col-span-3">
           <PrayerChecklist />
         </Card>
       </div>

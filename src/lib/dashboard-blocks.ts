@@ -25,7 +25,6 @@ export const DASHBOARD_BLOCKS: BlockMeta[] = [
   { id: "calendar",  label: "Calendar",  span: 1 },
   { id: "news",      label: "News",      span: 1 },
   { id: "prayer",    label: "Prayer",    span: 1 },
-  { id: "habits",    label: "Habits",    span: 1 },
   { id: "tasks",     label: "Tasks",     span: 3 },
   // Body sits above the watchlist / Süper Lig row — it gets used far more
   // often than either, so it earns the higher position.

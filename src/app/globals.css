@@ -659,7 +659,7 @@ main { position: relative; z-index: 1; }
 /* `main` is the element carrying Tailwind's `space-y-5`, which emits
    `.space-y-5 > :not([hidden]) ~ :not([hidden])`. Matching the same children
    through `main` outranks it on specificity. */
-:root[data-density="compact"] main > * + * { margin-top: .85rem; }
+:root[data-density="compact"] :is(main:not(.dash), .dash-body) > * + * { margin-top: .85rem; }
 :root[data-density="compact"] main .gap-5 { gap: .85rem; }
 :root[data-density="compact"] .ribbon { padding: .6rem .8rem .7rem; }
 

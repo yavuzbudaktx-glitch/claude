@@ -1,3 +1,5 @@
+import { isVault } from "@/lib/app-config";
+
 // Theme variants. Each variant is a class applied to the <html> element;
 // the class flips a curated set of CSS variables AND attaches a body class
 // for variant-specific shape/typography overrides in globals.css.
@@ -9,6 +11,8 @@
 // are clean palettes/looks.
 
 export type ThemeId =
+  
+  | "restarea"
   | "aurora" | "galaxy" | "forest" | "water" | "rain" | "sunset"
   | "terminal" | "mono"
   | "newspaper" | "blueprint" | "comic"
@@ -22,6 +26,7 @@ export type ThemeKind = "concept" | "theme";
 export const THEMES: Array<{
   id: ThemeId; label: string; description: string; kind: ThemeKind;
 }> = [
+  { id: "restarea",     label: "Rest Area",    kind: "concept", description: "A roadside stop where the road is your day: real sun, real weather, and the car is now." },
   // ---- CONCEPTS: themes that change the IDENTITY of the site (different
   //                typography, card chrome, decorative chrome — you'd
   //                recognise the look as "a newspaper" or "a comic book").
@@ -53,7 +58,13 @@ export const THEMES: Array<{
 
 const KEY = "brief.theme.v1";
 
+/** What a browser with no saved theme gets. The road belongs to the dashboard;
+ *  the vault deployment and Zuya keep their own look. */
+export const DEFAULT_THEME: ThemeId = isVault ? "aurora" : "restarea";
+export const ownLook = (path: string) => isVault || path.startsWith("/zuya");
+
 const VALID: ThemeId[] = [
+  "restarea",
   "aurora", "galaxy", "forest", "water", "rain", "sunset",
   "ottoman", "stainedglass", "deco", "cyberpunk",
   "y2k", "brutalist", "bauhaus", "retro",
@@ -65,11 +76,11 @@ const VALID: ThemeId[] = [
 const NON_DEFAULT = VALID.filter((v) => v !== "aurora");
 
 export function getTheme(): ThemeId {
-  if (typeof window === "undefined") return "aurora";
+  if (typeof window === "undefined") return DEFAULT_THEME;
   try {
     const v = localStorage.getItem(KEY) as ThemeId | null;
-    return v && VALID.includes(v) ? v : "aurora";
-  } catch { return "aurora"; }
+    return v && VALID.includes(v) ? v : DEFAULT_THEME;
+  } catch { return DEFAULT_THEME; }
 }
 
 export function applyTheme(id: ThemeId) {
@@ -116,6 +127,7 @@ export function isThemeId(v: unknown): v is ThemeId {
 // hover, which is why the theme sometimes "reverted" after a refresh).
 export function applyThemeDom(id: ThemeId) {
   if (typeof document === "undefined") return;
+  if (id === "restarea" && ownLook(window.location.pathname)) id = "aurora";
   const root = document.documentElement;
   for (const v of NON_DEFAULT) root.classList.remove(`theme-${v}`);
   if (id !== "aurora") root.classList.add(`theme-${id}`);
@@ -128,11 +140,13 @@ export const THEME_BOOT_SCRIPT = `
   (function() {
     try {
       var v = localStorage.getItem(${JSON.stringify(KEY)});
-      var ok = ['galaxy','forest','water','rain','sunset','ottoman','stainedglass','deco','cyberpunk','y2k','brutalist','bauhaus','retro','renaissance','marble','subway','terminal','mono','newspaper','blueprint','comic','sakura'];
+      var ok = ['aurora','restarea','galaxy','forest','water','rain','sunset','ottoman','stainedglass','deco','cyberpunk','y2k','brutalist','bauhaus','retro','renaissance','marble','subway','terminal','mono','newspaper','blueprint','comic','sakura'];
       var root = document.documentElement;
-      var saved = v && ok.indexOf(v) >= 0 ? v : null;
-      if (saved) root.classList.add('theme-' + saved);
-      root.setAttribute('data-theme', saved || 'aurora');
+      var zuya = location.pathname.indexOf('/zuya') === 0;
+      var id = v && ok.indexOf(v) >= 0 ? v : zuya ? 'aurora' : ${JSON.stringify(DEFAULT_THEME)};
+      if (zuya && id === 'restarea') id = 'aurora';
+      if (id !== 'aurora') root.classList.add('theme-' + id);
+      root.setAttribute('data-theme', id);
     } catch (e) {}
   })();
 `;

@@ -26,6 +26,8 @@ import "./themes/brutalist.css";
 import "./themes/bauhaus.css";
 import "./themes/retro.css";
 import "./themes/sakura.css";
+import "./themes/restarea.css";
+import "@fontsource-variable/overpass-mono/wght.css";
 import { PrefsProvider } from "@/components/PrefsProvider";
 import { CommandPalette } from "@/components/CommandPalette";
 import { FocusMode } from "@/components/FocusMode";

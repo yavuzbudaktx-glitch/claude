@@ -5,7 +5,9 @@ import { ChevronUp, ChevronDown, ChevronLeft, ChevronRight, Plus, X } from "luci
 import { Card } from "@/components/Card";
 import { localDateKey } from "@/lib/local-date";
 import { createClient } from "@/lib/supabase/client";
-import { usePref } from "@/components/PrefsProvider";
+import { StreakPill } from "@/components/charts/StreakPill";
+import { bestStreak, currentStreak, type DayHistory } from "@/lib/streaks";
+import { usePref, usePrefsLoaded } from "@/components/PrefsProvider";
 import {
   GYM_PREF_KEY,
   DEFAULT_GYM,
@@ -27,10 +29,39 @@ function weekDaysFor(todayKey: string): string[] {
   });
 }
 
+function streakOf(days: string[]): { count: number; best: number } {
+  const h: DayHistory = Object.fromEntries(days.map((d) => [d, 1]));
+  const met = (v: number) => v > 0;
+  return { count: currentStreak(h, met), best: bestStreak(h, met) };
+}
+
 function HabitTracker() {
   const [list, setList] = usePref<string[]>("habitList", ["Water", "Steps", "Reading"]);
   const [done, setDone] = usePref<Record<string, string[]>>("habits", {});
   const [adding, setAdding] = useState("");
+  // A second habits card existed for a short while with its own storage. Fold
+  // anything ticked there into this tracker, once, then clear it.
+  const loaded = usePrefsLoaded();
+  const [dupList, setDupList] = usePref<{ id: string; name: string }[] | null>("hub.habits.list", null);
+  const [dupLog, setDupLog] = usePref<Record<string, string[]> | null>("hub.habits.log", null);
+  useEffect(() => {
+    if (!loaded || (!dupList && !dupLog)) return;
+    const names = new Map((dupList ?? []).map((h) => [h.id, h.name]));
+    const same = (x: string) => list.find((h) => h.toLowerCase() === x.toLowerCase());
+    const extra = [...names.values()].filter((n) => !same(n));
+    if (extra.length) setList([...list, ...extra]);
+    setDone((cur) => {
+      const next = { ...cur };
+      for (const [day, ids] of Object.entries(dupLog ?? {})) for (const id of ids) {
+        const n = names.get(id); if (!n) continue;
+        const key = same(n) ?? n;
+        if (!(next[key] ?? []).includes(day)) next[key] = [...(next[key] ?? []), day];
+      }
+      return next;
+    });
+    setDupList(null);
+    setDupLog(null);
+  }, [loaded, dupList, dupLog, list, setList, setDone, setDupList, setDupLog]);
   // weekOffset: 0 = this week (Mon-Sun), -1 = last week, +1 = next week, etc.
   // The arrows let you flip back to compare; +1 is disabled when you're
   // already on the current week.
@@ -207,6 +238,9 @@ function HabitTracker() {
                   />
                 );
               })}
+              <span className="w-8 shrink-0 flex justify-end">
+                <StreakPill {...streakOf(hdone)} title={`${h}: days in a row`} />
+              </span>
               <button
                 onClick={() => removeHabit(h)}
                 aria-label={`Remove ${h}`}

@@ -26,7 +26,7 @@ export function TopUtilityBar({
   }, []);
 
   const pill =
-    "group inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--paper)] px-3.5 py-1.5 text-[12.5px] text-ink-soft backdrop-blur-md shadow-[var(--shadow-card)] hover:border-[var(--accent)] hover:text-accent transition";
+    "tub-link group inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--paper)] px-3.5 py-1.5 text-[12.5px] text-ink-soft backdrop-blur-md shadow-[var(--shadow-card)] hover:border-[var(--accent)] hover:text-accent transition";
   const dot = "inline-flex h-4 w-4 items-center justify-center rounded-full text-white";
   const dotStyle = { background: "linear-gradient(135deg, var(--grad-from), var(--grad-via), var(--grad-to))" };
 
@@ -37,15 +37,15 @@ export function TopUtilityBar({
   ];
 
   return (
-    <div className="flex items-center justify-between gap-4 flex-wrap">
+    <div className="tub flex items-center justify-between gap-4 flex-wrap">
       <div className="flex items-center gap-2 flex-wrap">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--paper)] px-3 py-1.5 text-[11px] sm:text-[12.5px] text-ink-soft backdrop-blur-md shadow-[var(--shadow-card)] whitespace-nowrap">
-          <span className="font-medium">
+        <div className="tub-now inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] bg-[var(--paper)] px-3 py-1.5 text-[11px] sm:text-[12.5px] text-ink-soft backdrop-blur-md shadow-[var(--shadow-card)] whitespace-nowrap">
+          <span className="tub-date font-medium">
             {/* Shorter on phones so date + weather stay on one line. */}
             <span className="sm:hidden">{now ? format(now, "EEE, MMM d") : ""}</span>
             <span className="hidden sm:inline">{now ? format(now, "EEEE, MMMM d") : ""}</span>
           </span>
-          <span className="h-1 w-1 rounded-full bg-[var(--accent)] shrink-0" aria-hidden />
+          <span className="tub-date h-1 w-1 rounded-full bg-[var(--accent)] shrink-0" aria-hidden />
           <WeatherSummary />
         </div>
         {pills
@@ -66,7 +66,7 @@ export function TopUtilityBar({
           ))}
       </div>
 
-      {right && <div className="flex items-center flex-wrap gap-1.5 md:gap-2 justify-end">{right}</div>}
+      {right && <div className="tub-tools flex items-center flex-wrap gap-1.5 md:gap-2 justify-end">{right}</div>}
     </div>
   );
 }

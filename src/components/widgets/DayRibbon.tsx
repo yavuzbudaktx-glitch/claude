@@ -1,9 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import useSWR from "swr";
-import type { CalendarEvent } from "@/lib/google/calendar";
-import { useCity, clockPartsInTz, cityDateDDMMYYYY } from "@/lib/use-city";
+import { useMemo } from "react";
+import { useDay } from "@/lib/use-day";
 
 /**
  * The day as one strip.
@@ -16,27 +14,6 @@ import { useCity, clockPartsInTz, cityDateDDMMYYYY } from "@/lib/use-city";
  * It fetches the same Aladhan URL the prayer card uses, so SWR serves both
  * from one request rather than doubling the traffic.
  */
-
-const PRAYERS = [
-  { id: "Fajr", abbr: "Fajr" },
-  { id: "Dhuhr", abbr: "Dhuhr" },
-  { id: "Asr", abbr: "Asr" },
-  { id: "Maghrib", abbr: "Maghrib" },
-  { id: "Isha", abbr: "Isha" },
-] as const;
-
-interface AladhanResp { data?: { timings?: Record<string, string> } }
-interface CalResp { events?: CalendarEvent[] }
-
-const json = (u: string) => fetch(u).then((r) => r.json());
-
-/** "13:24" or "13:24 (CDT)" → minutes since midnight. NaN when unparseable. */
-function hhmmToMin(raw: string | undefined): number {
-  if (!raw) return NaN;
-  const m = raw.match(/(\d{1,2}):(\d{2})/);
-  if (!m) return NaN;
-  return Number(m[1]) * 60 + Number(m[2]);
-}
 
 function fmtMin(total: number): string {
   const h = Math.floor(((total % 1440) + 1440) % 1440 / 60);
@@ -56,81 +33,9 @@ interface Marker { at: number; label: string; kind: "prayer" | "sun" }
 interface Block { from: number; to: number; label: string; allDay: boolean }
 
 export function DayRibbon() {
-  const { city } = useCity();
-  const [nowMin, setNowMin] = useState<number | null>(null);
-
-  // Ticks every 30s. `null` until the first client tick so the server HTML
-  // and the first client render agree — otherwise the marker position is a
-  // hydration mismatch.
-  useEffect(() => {
-    const read = () => {
-      const { h, m } = clockPartsInTz(new Date(), city.timezone);
-      setNowMin(h * 60 + m);
-    };
-    read();
-    const t = setInterval(read, 30_000);
-    return () => clearInterval(t);
-  }, [city.timezone]);
-
-  const dateStr = cityDateDDMMYYYY(city.timezone);
-  const { data: pray } = useSWR<AladhanResp>(
-    `https://api.aladhan.com/v1/timings/${dateStr}?latitude=${city.lat}&longitude=${city.lon}&method=2`,
-    json,
-    { revalidateOnFocus: false, dedupingInterval: 60 * 60 * 1000 },
-  );
-  const { data: cal } = useSWR<CalResp>("/api/calendar", json, {
-    refreshInterval: 5 * 60 * 1000, keepPreviousData: true,
-  });
-
-  const timings = pray?.data?.timings;
-
-  const markers: Marker[] = useMemo(() => {
-    if (!timings) return [];
-    const out: Marker[] = [];
-    for (const p of PRAYERS) {
-      const at = hhmmToMin(timings[p.id]);
-      if (Number.isFinite(at)) out.push({ at, label: p.abbr, kind: "prayer" });
-    }
-    return out.sort((a, b) => a.at - b.at);
-  }, [timings]);
-
-  const sunrise = hhmmToMin(timings?.Sunrise);
-  const sunset = hhmmToMin(timings?.Sunset);
-
-  const blocks: Block[] = useMemo(() => {
-    const today = cityDateDDMMYYYY(city.timezone);
-    const out: Block[] = [];
-    for (const e of cal?.events ?? []) {
-      if (e.allDay) continue;
-      const s = new Date(e.start);
-      const en = new Date(e.end);
-      if (Number.isNaN(s.getTime())) continue;
-      if (cityDateDDMMYYYY(city.timezone, s) !== today) continue;
-      const a = clockPartsInTz(s, city.timezone);
-      const b = Number.isNaN(en.getTime()) ? null : clockPartsInTz(en, city.timezone);
-      const from = a.h * 60 + a.m;
-      // An event that runs past midnight is clamped to the end of today
-      // rather than wrapping round to the start of the strip.
-      let to = b ? b.h * 60 + b.m : from + 30;
-      if (to <= from) to = Math.min(1440, from + 30);
-      out.push({ from, to, label: e.summary || "Busy", allDay: false });
-    }
-    return out.sort((x, y) => x.from - y.from);
-  }, [cal, city.timezone]);
-
-  // The visible window. Always wide enough to contain now, every prayer and
-  // every meeting, so nothing the strip claims to show falls off its edge.
-  const [winStart, winEnd] = useMemo(() => {
-    const lo: number[] = [], hi: number[] = [];
-    if (markers.length) { lo.push(markers[0].at - 45); hi.push(markers[markers.length - 1].at + 45); }
-    for (const b of blocks) { lo.push(b.from - 30); hi.push(b.to + 30); }
-    if (nowMin != null) { lo.push(nowMin - 30); hi.push(nowMin + 60); }
-    if (!lo.length) return [5 * 60, 23 * 60];
-    return [
-      Math.max(0, Math.floor(Math.min(...lo) / 60) * 60),
-      Math.min(1440, Math.ceil(Math.max(...hi) / 60) * 60),
-    ];
-  }, [markers, blocks, nowMin]);
+  const { nowMin, prayers, events, winStart, winEnd, sunrise, sunset } = useDay();
+  const markers: Marker[] = useMemo(() => prayers.map((p) => ({ at: p.at, label: p.id, kind: "prayer" })), [prayers]);
+  const blocks: Block[] = useMemo(() => events.map((e) => ({ ...e, allDay: false })), [events]);
 
   const span = Math.max(60, winEnd - winStart);
   const pct = (m: number) => ((m - winStart) / span) * 100;

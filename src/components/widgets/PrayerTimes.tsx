@@ -4,11 +4,11 @@ import useSWR from "swr";
 import { useEffect, useState } from "react";
 import { Check } from "lucide-react";
 import { useCity, clockPartsInTz, cityDateDDMMYYYY } from "@/lib/use-city";
-import { usePref } from "@/components/PrefsProvider";
 import { localDateKey } from "@/lib/local-date";
 import { Heatmap, MiniBars, ProgressRing } from "@/components/charts/Charts";
-import { StreakPill } from "@/components/widgets/HabitsCard";
-import { bestStreak, currentStreak, record, recentDays, HISTORY_DAYS, type DayHistory } from "@/lib/streaks";
+import { StreakPill } from "@/components/charts/StreakPill";
+import { usePrayers } from "@/lib/use-prayers";
+import { bestStreak, currentStreak, recentDays, HISTORY_DAYS } from "@/lib/streaks";
 
 // The five obligatory prayers only — sunrise/imsak/etc. are intentionally
 // excluded per the design.
@@ -55,10 +55,7 @@ function fmtCountdown(totalSec: number): string {
 // naturally resets each day and follows you across devices. Lives under the
 // daily hadith as a gentle accountability nudge.
 export function PrayerChecklist() {
-  const today = localDateKey();
-  const [doneMap, setDoneMap] = usePref<Record<string, string[]>>("hub.prayers.done", {});
-  const [history, setHistory] = usePref<DayHistory>("hub.prayers.history", {});
-  const todayDone = doneMap[today] ?? [];
+  const { doneMap, history, todayDone, toggle } = usePrayers();
   const count = todayDone.length;
 
   // The last seven days, oldest first. The map is already trimmed to roughly
@@ -82,27 +79,6 @@ export function PrayerChecklist() {
   const full = (v: number) => v >= 5;
   const streak = currentStreak(history, full);
   const best = bestStreak(history, full);
-
-  function toggle(id: string) {
-    const cur = todayDone.includes(id) ? todayDone.filter((x) => x !== id) : [...todayDone, id];
-    // Keep only today's bucket + the last few days so the blob stays tiny.
-    const recent = Object.keys(doneMap).filter((d) => d >= today || (Date.now() - new Date(d).getTime()) < 7 * 86400000);
-    const trimmed: Record<string, string[]> = {};
-    for (const d of recent) trimmed[d] = doneMap[d];
-    setDoneMap({ ...trimmed, [today]: cur });
-    // The map above is pruned to a week, which is all it needs for the bar
-    // strip but far too short to say anything about consistency. Mirror the
-    // count into a much cheaper long record — one number a day — so the
-    // streak survives the pruning.
-    // On the first tick after this shipped there is no long record yet, but
-    // the week the checklist already kept is real data — fold it in rather
-    // than making a streak start from zero for someone mid-run.
-    const merged: DayHistory = { ...history };
-    for (const [d, arr] of Object.entries(doneMap)) {
-      if (d !== today && !(d in merged) && arr.length) merged[d] = arr.length;
-    }
-    setHistory(record(merged, today, cur.length));
-  }
 
   return (
     <div className="mt-4 pt-4 border-t rule">
@@ -136,9 +112,9 @@ export function PrayerChecklist() {
               }`}
               style={on ? { background: "linear-gradient(135deg, var(--grad-from), var(--grad-via))" } : undefined}
             >
-              <span className={`label !text-[9px] !tracking-[0.1em] ${on ? "!text-white" : ""}`}>{p.abbr}</span>
+              <span className={`label !text-[9px] !tracking-[0.1em] ${on ? "!text-[color:var(--on-grad,#fff)]" : ""}`}>{p.abbr}</span>
               {on ? (
-                <Check className="h-4 w-4 text-white" strokeWidth={2.5} />
+                <Check className="h-4 w-4 text-[color:var(--on-grad,#fff)]" strokeWidth={2.5} />
               ) : (
                 <span className="h-4 w-4 rounded-full border border-[var(--muted-2)]" />
               )}

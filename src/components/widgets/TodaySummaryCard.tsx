@@ -2,20 +2,18 @@
 
 import useSWR from "swr";
 import { useEffect, useState } from "react";
-import { Dumbbell, CalendarClock, CheckCircle2, CloudSun, Flame } from "lucide-react";
+import { Dumbbell, CalendarClock, CheckCircle2, Flame } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import { usePref } from "@/components/PrefsProvider";
 import { localDateKey } from "@/lib/local-date";
 import type { CalendarEvent } from "@/lib/google/calendar";
 
 // "Here's your day" snapshot that replaced the Britannica box. Built entirely
-// from data the dashboard already has (weather, calendar, tasks, habits) — no
+// from data the dashboard already has (calendar, tasks, habits) — no
 // new upstream to break. A few compact stat chips plus a gym reminder on
 // training days (Mon/Tue/Thu/Sat).
 
 interface CalResp { events?: CalendarEvent[] }
-interface WeatherResp { current?: { temp?: number; condition?: string }; today?: { high?: number; low?: number } }
-interface City { lat: number; lon: number; timezone: string }
 interface TaskRow { id: string; status: string | null; completed: boolean | null }
 
 const jsonFetcher = (u: string) => fetch(u).then((r) => r.json());
@@ -52,16 +50,6 @@ export function TodaySummaryCard() {
   const { data: cal } = useSWR<CalResp>("/api/calendar", jsonFetcher, {
     refreshInterval: 1000 * 60 * 15, keepPreviousData: true, revalidateOnFocus: false,
   });
-  const [city, setCity] = useState<City | null>(null);
-  useEffect(() => {
-    try { const raw = localStorage.getItem("morning.city.v1"); if (raw) setCity(JSON.parse(raw) as City); } catch {}
-  }, []);
-  const { data: weather } = useSWR<WeatherResp>(
-    city ? `/api/weather?lat=${city.lat}&lon=${city.lon}&tz=${encodeURIComponent(city.timezone)}` : null,
-    jsonFetcher,
-    { refreshInterval: 1000 * 60 * 30, keepPreviousData: true, revalidateOnFocus: false },
-  );
-
   const [openTasks, setOpenTasks] = useState<number | null>(null);
   useEffect(() => {
     const supabase = createClient();
@@ -86,8 +74,9 @@ export function TodaySummaryCard() {
   const habitsDone = habitList.filter((h) => (habits[h] ?? []).includes(todayKey)).length;
 
   // Re-tick once a minute so the "in 2h 5m" countdown stays accurate.
-  const [, setTick] = useState(0);
+  const [tick, setTick] = useState(0);
   useEffect(() => {
+    setTick(1);
     const id = setInterval(() => setTick((t) => t + 1), 60_000);
     return () => clearInterval(id);
   }, []);
@@ -98,7 +87,9 @@ export function TodaySummaryCard() {
     .sort((a, b) => +new Date(a.start) - +new Date(b.start))[0];
 
   // Gym days: Mon, Tue, Thu, Sat (getDay → 1, 2, 4, 6).
-  const isGymDay = [1, 2, 4, 6].includes(new Date().getDay());
+  // Only once mounted: the server runs in UTC, so in the evening its "today" is
+  // already tomorrow. Disagreeing here made React discard the whole page.
+  const isGymDay = tick > 0 && [1, 2, 4, 6].includes(new Date().getDay());
 
   return (
     // `readable-plate` is a no-op in most themes; the heavily patterned ones
@@ -109,14 +100,6 @@ export function TodaySummaryCard() {
       <div className="label mb-2">Today</div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
-        {weather?.current?.temp != null && (
-          <Chip icon={CloudSun}>
-            <span className="tabular-nums">{Math.round(weather.current.temp)}°</span>
-            {weather.current.condition ? <span className="text-muted">{weather.current.condition.toLowerCase()}</span> : null}
-            {weather.today?.high != null && <span className="text-muted-2 tabular-nums">H {Math.round(weather.today.high)}°</span>}
-          </Chip>
-        )}
-
         <Chip icon={CalendarClock}>
           {nextEvent
             ? <span>{nextEvent.summary || "Event"} <span className="text-muted-2">· {fmtTime(nextEvent.start)} ({untilLabel(nextEvent.start)})</span></span>

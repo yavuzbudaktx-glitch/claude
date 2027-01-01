@@ -6,7 +6,6 @@ import { Masthead } from "@/components/widgets/Masthead";
 import { TopUtilityBar } from "@/components/widgets/TopUtilityBar";
 import { AnalogClock } from "@/components/AnalogClock";
 import { PrayersVerseCard } from "@/components/widgets/PrayersVerseCard";
-import { HabitsCard } from "@/components/widgets/HabitsCard";
 import { CalendarCard } from "@/components/widgets/CalendarCard";
 import { NewsCard } from "@/components/widgets/NewsCard";
 import { EisenhowerMatrix } from "@/components/widgets/EisenhowerMatrix";
@@ -27,6 +26,8 @@ import { FocusButton } from "@/components/FocusButton";
 import { ClaudeChat } from "@/components/ClaudeChat";
 import { DashboardGrid } from "@/components/dashboard/DashboardGrid";
 import { DayRibbon } from "@/components/widgets/DayRibbon";
+import { ClassicHero } from "@/components/restarea/ClassicHero";
+import { RoadHero } from "@/components/restarea/RoadHero";
 import { DASHBOARD_BLOCKS } from "@/lib/dashboard-blocks";
 
 export const dynamic = "force-dynamic";
@@ -45,7 +46,6 @@ export default async function Page() {
     calendar: <CalendarCard />,
     news: <NewsCard />,
     prayer: <PrayersVerseCard />,
-    habits: <HabitsCard />,
     tasks: <EisenhowerMatrix userId={user.id} />,
     body: <BodyCard />,
     watchlist: <MoversCard />,
@@ -54,8 +54,10 @@ export default async function Page() {
   };
 
   return (
-    <main className="max-w-[1480px] mx-auto px-5 md:px-10 pt-[max(0.75rem,env(safe-area-inset-top))] md:pt-4 pb-6 md:pb-8 space-y-5">
-      <section className="relative z-30 grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-6 items-stretch lg:min-h-[220px]">
+    <main className="dash">
+      <RoadHero name={name} />
+      <div className="dash-body max-w-[1480px] mx-auto px-5 md:px-10 pt-[max(0.75rem,env(safe-area-inset-top))] md:pt-4 pb-6 md:pb-8 space-y-5">
+      <section className="dash-head relative z-30 grid grid-cols-1 lg:grid-cols-[1fr_240px] gap-6 items-stretch lg:min-h-[220px]">
         <div className="flex flex-col gap-4 min-w-0">
           <TopUtilityBar
             context="dashboard"
@@ -77,21 +79,22 @@ export default async function Page() {
               </>
             }
           />
-          <div className="flex flex-col justify-center gap-3 flex-1">
+          <ClassicHero className="flex flex-col justify-center gap-3 flex-1">
             <Masthead name={name} />
             <TodaySummaryCard />
             <DayRibbon />
-          </div>
+          </ClassicHero>
         </div>
-        <div className="flex items-center justify-center lg:justify-end">
+        <ClassicHero className="flex items-center justify-center lg:justify-end">
           <AnalogClock />
-        </div>
+        </ClassicHero>
       </section>
 
       {/* The inventory and default order live in lib/dashboard-blocks so the
           command palette can name cards too; this map is only what each id
           renders. Once the user rearranges anything, their saved order wins. */}
       <DashboardGrid blocks={DASHBOARD_BLOCKS.map((b) => ({ ...b, node: nodes[b.id] ?? null }))} />
+      </div>
     </main>
   );
 }

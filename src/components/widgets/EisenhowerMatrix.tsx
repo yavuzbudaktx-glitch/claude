@@ -7,12 +7,15 @@ import { createClient } from "@/lib/supabase/client";
 import { QUADRANTS, type Task, type Quadrant, type TaskStatus } from "@/types/db";
 import { Card } from "@/components/Card";
 import { ProgressRing } from "@/components/charts/Charts";
+import { usePref } from "@/components/PrefsProvider";
+import { GARDEN_KEY, countTask, type TaskCounts } from "@/lib/garden";
 import { CountUp } from "@/components/motion/CountUp";
 import { TaskItem } from "./TaskItem";
 import { AddTaskInline } from "./AddTaskInline";
 
 export function EisenhowerMatrix({ userId }: { userId: string }) {
   const supabase = createClient();
+  const [, setGarden] = usePref<TaskCounts>(GARDEN_KEY, {});
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   // Track tasks completed during THIS session — only those get the fade
@@ -62,6 +65,7 @@ export function EisenhowerMatrix({ userId }: { userId: string }) {
 
   async function changeStatus(task: Task, status: TaskStatus) {
     const completed = status === "complete";
+    if (completed !== task.completed) setGarden((g) => countTask(g ?? {}, completed ? 1 : -1));
     if (completed) {
       // Mark as recently-completed so TaskItem still plays its fade-out
       // animation in-session; the next page load will skip it entirely.

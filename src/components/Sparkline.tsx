@@ -28,12 +28,15 @@ export function Sparkline({
   height = 24,
   className = "",
   up,
+  fluid = false,
 }: {
   data: number[];
   width?: number;
   height?: number;
   className?: string;
   up?: boolean;
+  /** Stretch to the box it is given, with a soft fill under the line. */
+  fluid?: boolean;
 }) {
   if (!data || data.length < 2) {
     return <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className={className} aria-hidden />;
@@ -54,8 +57,16 @@ export function Sparkline({
   const stroke = isUp ? "var(--up, #16a34a)" : "var(--down, #dc2626)";
 
   return (
-    <svg viewBox={`0 0 ${width} ${height}`} width={width} height={height} className={className} aria-hidden>
-      <path d={path} fill="none" stroke={stroke} strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      viewBox={`0 0 ${width} ${height}`}
+      width={fluid ? "100%" : width}
+      height={fluid ? "100%" : height}
+      preserveAspectRatio={fluid ? "none" : undefined}
+      className={className}
+      aria-hidden
+    >
+      {fluid && <path d={`${path} L ${width},${height} L 0,${height} Z`} fill={stroke} opacity="0.13" />}
+      <path d={path} fill="none" stroke={stroke} strokeWidth={fluid ? 1.75 : 1.25} strokeLinecap="round" strokeLinejoin="round" vectorEffect={fluid ? "non-scaling-stroke" : undefined} />
     </svg>
   );
 }

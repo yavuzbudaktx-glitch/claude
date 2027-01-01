@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePref, usePrefsLoaded } from "@/components/PrefsProvider";
-import { applyThemeDom, getTheme, setThemeLocal, isThemeId, type ThemeId } from "@/lib/theme";
+import { applyThemeDom, getTheme, ownLook, setThemeLocal, isThemeId, type ThemeId } from "@/lib/theme";
 import { DENSITY_KEY, type Density } from "@/lib/dashboard-blocks";
 
 // The theme now SYNCS ACROSS DEVICES.
@@ -19,7 +19,8 @@ import { DENSITY_KEY, type Density } from "@/lib/dashboard-blocks";
 // of truth and overwrites the cache whenever the two disagree.
 export function ThemeRestorer() {
   const loaded = usePrefsLoaded();
-  const [remote] = usePref<ThemeId | "">("theme", "");
+  const [remote, setRemote] = usePref<ThemeId | "">("theme", "");
+  const [moved, setMoved] = usePref<boolean>("theme.restarea.v1", false);
   // Belt-and-suspenders for the class itself: the boot script sets it before
   // paint, but anything that re-renders <html>'s attributes during hydration
   // can strip it, so re-apply the cached value once on mount.
@@ -35,11 +36,20 @@ export function ThemeRestorer() {
     // Wait for the blob to arrive — before that `remote` is just the fallback
     // and would look like "no theme chosen", which must not clear a local pick.
     if (!loaded) return;
+    // The redesign is the new default, so everyone is moved onto it once. The
+    // flag syncs, so a theme picked afterwards is never overridden again.
+    if (!moved && !ownLook(window.location.pathname)) {
+      setMoved(true);
+      setRemote("restarea");
+      applyThemeDom("restarea");
+      setThemeLocal("restarea");
+      return;
+    }
     if (!isThemeId(remote)) return;
     if (remote === getTheme()) return;
     applyThemeDom(remote);
     setThemeLocal(remote);
-  }, [loaded, remote]);
+  }, [loaded, remote, moved, setMoved, setRemote]);
 
   return <DensityRestorer />;
 }

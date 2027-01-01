@@ -246,7 +246,7 @@ function WatchlistTile({ symbol, onRemove }: { symbol: string; onRemove: (s: str
 
   return (
     <li
-      className={`group relative rounded-md p-3 transition ${big ? "" : "border rule-soft hover:border-[var(--rule)]"}`}
+      className={`group relative flex flex-col rounded-md p-3 transition ${big ? "" : "border rule-soft hover:border-[var(--rule)]"}`}
       style={tileStyle}
     >
       {failed && (
@@ -295,11 +295,11 @@ function WatchlistTile({ symbol, onRemove }: { symbol: string; onRemove: (s: str
         {quote?.name ?? (loading ? "Loading…" : failed ? "Couldn't load — click ↻ to retry" : symbol)}
       </div>
 
-      <div className="flex items-end justify-between gap-2">
-        <span className="font-mono tabular-nums text-[15px]">
-          {fmtPrice(quote?.price ?? null)}
-        </span>
-        <Sparkline data={quote?.closes ?? []} width={110} height={28} up={up} />
+      {/* The chart takes whatever height the tile has to give, so a card that
+          is stretched beside a taller one fills with data, not with air. */}
+      <span className="font-mono tabular-nums text-[20px] leading-none">{fmtPrice(quote?.price ?? null)}</span>
+      <div className="relative flex-1 min-h-[40px] mt-2">
+        <Sparkline data={quote?.closes ?? []} width={240} height={80} up={up} className="absolute inset-0 h-full w-full" fluid />
       </div>
     </li>
   );
@@ -414,12 +414,9 @@ function MarketsBody() {
   useCommand((c) => { if (c.kind === "watchlist-add") add(c.value); });
 
   return (
-    <div>
-      <div className="flex items-baseline gap-2 mb-1">
-        <div className="label">Watchlist</div>
-        <div className="font-mono text-[10px] uppercase tracking-wider text-muted">
-          30-day chart · today&rsquo;s move
-        </div>
+    <div className="flex-1 min-h-0 flex flex-col">
+      <div className="flex items-baseline gap-2 mb-2">
+        <div className="label">30 days, today&rsquo;s move</div>
         <form
           className="ml-auto flex items-center gap-1"
           onSubmit={(e) => { e.preventDefault(); add(adding); }}
@@ -446,7 +443,7 @@ function MarketsBody() {
           No tickers yet. Type one above and press Enter.
         </p>
       ) : (
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <ul className="grid flex-1 auto-rows-fr grid-cols-1 sm:grid-cols-2 gap-3">
           {tickers.map((s) => (
             <WatchlistTile key={s} symbol={s} onRemove={remove} />
           ))}
@@ -533,7 +530,7 @@ function useWatchlistFresh(): number | undefined {
 export function MoversCard() {
   const updatedAt = useWatchlistFresh();
   return (
-    <Card num="05" title="Watchlist"
+    <Card num="05" title="Watchlist" className="h-full flex flex-col"
       status={{ updatedAt, loading: false, error: false }}>
       <MarketsBody />
       <CurrencyRates />
