@@ -6,6 +6,9 @@ import { Check } from "lucide-react";
 import { useCity, clockPartsInTz, cityDateDDMMYYYY } from "@/lib/use-city";
 import { usePref } from "@/components/PrefsProvider";
 import { localDateKey } from "@/lib/local-date";
+import { Heatmap, MiniBars, ProgressRing } from "@/components/charts/Charts";
+import { StreakPill } from "@/components/widgets/HabitsCard";
+import { bestStreak, currentStreak, record, recentDays, HISTORY_DAYS, type DayHistory } from "@/lib/streaks";
 
 // The five obligatory prayers only — sunrise/imsak/etc. are intentionally
 // excluded per the design.
@@ -54,8 +57,31 @@ function fmtCountdown(totalSec: number): string {
 export function PrayerChecklist() {
   const today = localDateKey();
   const [doneMap, setDoneMap] = usePref<Record<string, string[]>>("hub.prayers.done", {});
+  const [history, setHistory] = usePref<DayHistory>("hub.prayers.history", {});
   const todayDone = doneMap[today] ?? [];
   const count = todayDone.length;
+
+  // The last seven days, oldest first. The map is already trimmed to roughly
+  // a week, so this reads whatever history there is and shows a flat slot
+  // for days with nothing recorded rather than skipping them — a gap IS the
+  // information here.
+  const week = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    const key = localDateKey(d);
+    return {
+      key,
+      n: (doneMap[key] ?? []).length,
+      label: `${d.toLocaleDateString(undefined, { weekday: "short" })} · ${(doneMap[key] ?? []).length}/5`,
+    };
+  });
+  const weekTotal = week.reduce((s, d) => s + d.n, 0);
+
+  // A full day is all five. Anything looser would call a single prayer a
+  // day's work, which isn't what the number is meant to mean.
+  const full = (v: number) => v >= 5;
+  const streak = currentStreak(history, full);
+  const best = bestStreak(history, full);
 
   function toggle(id: string) {
     const cur = todayDone.includes(id) ? todayDone.filter((x) => x !== id) : [...todayDone, id];
@@ -64,15 +90,37 @@ export function PrayerChecklist() {
     const trimmed: Record<string, string[]> = {};
     for (const d of recent) trimmed[d] = doneMap[d];
     setDoneMap({ ...trimmed, [today]: cur });
+    // The map above is pruned to a week, which is all it needs for the bar
+    // strip but far too short to say anything about consistency. Mirror the
+    // count into a much cheaper long record — one number a day — so the
+    // streak survives the pruning.
+    // On the first tick after this shipped there is no long record yet, but
+    // the week the checklist already kept is real data — fold it in rather
+    // than making a streak start from zero for someone mid-run.
+    const merged: DayHistory = { ...history };
+    for (const [d, arr] of Object.entries(doneMap)) {
+      if (d !== today && !(d in merged) && arr.length) merged[d] = arr.length;
+    }
+    setHistory(record(merged, today, cur.length));
   }
 
   return (
     <div className="mt-4 pt-4 border-t rule">
-      <div className="flex items-baseline justify-between mb-2">
+      <div className="flex items-center justify-between mb-2 gap-2">
         <span className="label">Today&rsquo;s prayers</span>
-        <span className={`font-mono text-[10px] uppercase tracking-wider ${count === 5 ? "text-accent" : "text-muted"}`}>
-          {count}/5{count === 5 ? " · complete" : ""}
-        </span>
+        <div className="flex items-center gap-2">
+          <span className={`font-mono text-[10px] uppercase tracking-wider ${count === 5 ? "text-accent" : "text-muted"}`}>
+            {count}/5{count === 5 ? " · complete" : ""}
+          </span>
+          <ProgressRing
+            value={count}
+            max={5}
+            size={22}
+            thickness={3}
+            color={count === 5 ? "var(--up)" : "var(--accent)"}
+            title={`${count} of 5 prayed today`}
+          />
+        </div>
       </div>
       <div className="grid grid-cols-5 gap-1.5">
         {ORDER.map((p) => {
@@ -98,6 +146,41 @@ export function PrayerChecklist() {
           );
         })}
       </div>
+
+      {weekTotal > 0 && (
+        <div className="flex items-center gap-2.5 mt-3">
+          <span className="metalabel shrink-0">7 days</span>
+          <MiniBars
+            data={week.map((d) => d.n)}
+            labels={week.map((d) => d.label)}
+            width={104}
+            height={20}
+            title="Prayers marked over the last seven days"
+          />
+          <span className="metalabel ml-auto shrink-0">{weekTotal}/35</span>
+        </div>
+      )}
+
+      {(streak > 0 || Object.keys(history).length > 6) && (
+        <div className="mt-3">
+          <div className="flex items-center justify-between mb-1.5">
+            <span className="metalabel">Consistency</span>
+            <StreakPill
+              count={streak}
+              best={best}
+              title={`${streak} full day${streak === 1 ? "" : "s"} in a row`}
+            />
+          </div>
+          <Heatmap
+            days={recentDays(history, HISTORY_DAYS)}
+            max={5}
+            cell={7}
+            gap={2}
+            labelOf={(d) => `${d.key} · ${d.value}/5`}
+            title="Prayers marked over the last twenty weeks"
+          />
+        </div>
+      )}
     </div>
   );
 }

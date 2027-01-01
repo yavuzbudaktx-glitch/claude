@@ -14,8 +14,8 @@
   --paper-2:      #ecdfbe;
   --ink:          #241a0e;                 /* carbon-black ink on papyrus */
   --ink-soft:     #4b3a22;
-  --muted:        #7d6844;
-  --muted-2:      #a8926a;
+  --muted:        #594a30;
+  --muted-2:      #63543a;
   --rule:         rgba(36, 26, 14, 0.26);
   --rule-soft:    rgba(36, 26, 14, 0.10);
   --accent:       #1b4f8f;                 /* lapis lazuli */
@@ -47,8 +47,8 @@
   --paper-2:      rgba(214, 178, 106, 0.10);
   --ink:          #f2e6cd;
   --ink-soft:     #d3c1a0;
-  --muted:        #9a8865;
-  --muted-2:      #6b5d42;
+  --muted:        #9c8a68;
+  --muted-2:      #917e59;
   --rule:         rgba(214, 178, 106, 0.24);
   --rule-soft:    rgba(214, 178, 106, 0.10);
   --accent:       #d8bd6a;                 /* gold in lamplight */

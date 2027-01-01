@@ -73,13 +73,35 @@ export function getTheme(): ThemeId {
 }
 
 export function applyTheme(id: ThemeId) {
-  applyThemeDom(id);
+  withViewTransition(() => applyThemeDom(id));
   setThemeLocal(id);
 }
 
 // Write ONLY the paint cache. The cross-device source of truth is the `theme`
 // key in the synced prefs blob (see ThemeRestorer); this is what the inline
 // boot script reads to avoid a flash of the default theme on next load.
+/**
+ * Run a DOM change inside a View Transition, so the page crossfades from the
+ * old look to the new one instead of snapping.
+ *
+ * Only for changes the user has COMMITTED. Hover previews in the theme picker
+ * call applyThemeDom directly — crossfading each one would turn skimming the
+ * list into a slideshow.
+ *
+ * Falls through to a plain call when the browser has no View Transitions or
+ * the user asked for reduced motion.
+ */
+export function withViewTransition(fn: () => void) {
+  if (typeof document === "undefined") { fn(); return; }
+  const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+  const reduced =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced || typeof doc.startViewTransition !== "function") { fn(); return; }
+  doc.startViewTransition(fn);
+}
+
 export function setThemeLocal(id: ThemeId) {
   try { localStorage.setItem(KEY, id); } catch { /* noop */ }
 }

@@ -6,6 +6,8 @@ import { isPast, isToday, parseISO } from "date-fns";
 import { createClient } from "@/lib/supabase/client";
 import { QUADRANTS, type Task, type Quadrant, type TaskStatus } from "@/types/db";
 import { Card } from "@/components/Card";
+import { ProgressRing } from "@/components/charts/Charts";
+import { CountUp } from "@/components/motion/CountUp";
 import { TaskItem } from "./TaskItem";
 import { AddTaskInline } from "./AddTaskInline";
 
@@ -103,6 +105,11 @@ export function EisenhowerMatrix({ userId }: { userId: string }) {
     const due = parseISO(t.due_date);
     return isPast(due) && !isToday(due);
   };
+  // Counted off `tasks`, not `visibleTasks`: a task that just got ticked is
+  // still in `visibleTasks` while its fade-out plays, so measuring there
+  // would make the ring jump backwards for half a second.
+  const doneCount = tasks.filter((t) => t.status === "complete").length;
+  const totalTracked = tasks.length;
   const overdueCount = openTasks.filter(isOverdue).length;
   const todayCount = openTasks.filter((t) => t.due_date && isToday(parseISO(t.due_date))).length;
 
@@ -114,17 +121,30 @@ export function EisenhowerMatrix({ userId }: { userId: string }) {
           style={{ background: "var(--down)" }}
           title={`${overdueCount} overdue`}
         >
-          <AlertTriangle className="h-2.5 w-2.5" /> {overdueCount} late
+          <AlertTriangle className="h-2.5 w-2.5" /> <CountUp value={overdueCount} /> late
         </span>
       )}
       {todayCount > 0 && (
         <span className="inline-flex items-center gap-1 rounded-full px-2 py-[2px] font-mono text-[10px] uppercase tracking-wider bg-[var(--accent-soft)] text-accent">
-          {todayCount} today
+          <CountUp value={todayCount} /> today
         </span>
       )}
       <span className="font-mono text-[10px] uppercase tracking-wider text-muted">
-        {openTasks.length} open
+        <CountUp value={openTasks.length} /> open
       </span>
+      {/* How much of the list is actually cleared. The three counts above say
+          what is left; the ring says how far through you are, which is the
+          part you can't work out by reading them. */}
+      {totalTracked > 0 && (
+        <ProgressRing
+          value={doneCount}
+          max={totalTracked}
+          size={24}
+          thickness={3}
+          color={doneCount === totalTracked ? "var(--up)" : "var(--accent)"}
+          title={`${doneCount} of ${totalTracked} done`}
+        />
+      )}
     </span>
   );
 

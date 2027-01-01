@@ -26,7 +26,7 @@
   --ink:          #111111;
   --ink-soft:     #2b2b2b;
   --muted:        #5a5a5a;
-  --muted-2:      #8d8b84;
+  --muted-2:      #6b6a63;
   --rule:         #111111;                 /* rules are BLACK, not a tint */
   --rule-soft:    rgba(17, 17, 17, 0.16);
   --accent:       #d81f26;                 /* pure red */
@@ -68,7 +68,7 @@
   --ink:          #f4f1e8;
   --ink-soft:     #d7d3c8;
   --muted:        #9b978c;
-  --muted-2:      #6a675f;
+  --muted-2:      #858177;
   --rule:         #f4f1e8;                 /* the rules go white */
   --rule-soft:    rgba(244, 241, 232, 0.18);
   --accent:       #ff3b30;

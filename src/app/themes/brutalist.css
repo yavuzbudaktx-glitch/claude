@@ -21,8 +21,8 @@
   --paper-2:      #dcdcd4;
   --ink:          #14140f;
   --ink-soft:     #33332b;
-  --muted:        #5c5c52;
-  --muted-2:      #8a8a7e;
+  --muted:        #4c4c44;
+  --muted-2:      #55554d;
   --rule:         rgba(20, 20, 15, 0.42);
   --rule-soft:    rgba(20, 20, 15, 0.14);
   --accent:       #a67c00;                  /* safety yellow, darkened to read */
@@ -54,8 +54,8 @@
   --paper-2:      #1f1f1a;
   --ink:          #f2f2ea;
   --ink-soft:     #c9c9bd;
-  --muted:        #8a8a7e;
-  --muted-2:      #55554c;
+  --muted:        #8f8f83;
+  --muted-2:      #838375;
   --rule:         rgba(242, 242, 234, 0.24);
   --rule-soft:    rgba(242, 242, 234, 0.09);
   --accent:       #ffd400;                  /* the plate marking */
