@@ -1,25 +1,25 @@
 {
-  "date": "2027-01-01",
-  "generatedAt": "2027-01-01T19:01:46.203Z",
+  "date": "2027-01-02",
+  "generatedAt": "2027-01-02T13:28:49.800Z",
   "art": null,
   "bird": {
-    "name": "Red-breasted merganser",
+    "name": "Razorbill",
     "scientific": "",
-    "blurb": "The red-breasted merganser is a duck species that is native to much of the temperate to subarctic Northern Hemisphere. The red breast that gives the species its common name is only displayed by males in breeding plumage. Individuals fly rapidly, and feed by diving from the surface to pursue aquatic animals underwater, using serrated bills to capture slippery fish. They migrate each year from breeding sites on lakes and rivers to their mostly coastal wintering areas, making them the most frequent species in the genus Mergus to frequent saltwater regularly. The worldwide population of this species is stable, though it is threatened in some areas by habitat loss and other factors.",
-    "imageUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg/3840px-Red-breasted_Merganser_male_%28Mergus_serrator%29%2C_Barnegat_Inlet%2C_New_Jersey%2C_USA.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "audioUrl": "",
+    "blurb": "The razorbill is a North Atlantic colonial seabird and the only extant member of the genus Alca of the family Alcidae, the auks. It is the closest living relative of the extinct great auk. Historically, it has also been known as \"auk\", \"razor-billed auk\" and \"lesser auk\".",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Razorbill_with_a_nice_catch.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "audioUrl": "/api/bird-audio?u=https%3A%2F%2Fupload.wikimedia.org%2Fwikipedia%2Fcommons%2Fe%2Fee%2FRazorbill_%2528Alca_torda%2529_%2528W1CDR0001424_BD7%2529.ogg%3Futm_source%3Den.wikipedia.org%26utm_campaign%3Dimageinfo%26utm_content%3Doriginal",
     "recordist": "",
     "place": "",
-    "pageUrl": "https://en.wikipedia.org/wiki/Red-breasted_merganser",
-    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Red-breasted%20merganser%20audio",
+    "pageUrl": "https://en.wikipedia.org/wiki/Razorbill",
+    "xcUrl": "https://commons.wikimedia.org/w/index.php?search=Razorbill%20audio",
     "source": "Wikipedia · Wikimedia Commons"
   },
   "wiki": {
-    "title": "York Park",
-    "description": "Stadium in Launceston, Tasmania",
-    "extract": "York Park is an oval-shaped stadium located in the Inveresk and York Park Precinct in Launceston, Tasmania, Australia. The stadium is primarily used as an Australian rules football ground and hosts regular matches in the Australian Football League (AFL). The stadium will become the shared home ground of the Tasmania Football Club, upon their accession to the AFL in 2028. It is also the home ground of the North Launceston Football Club in the Northern Tasmanian Football Association (NTFA).",
-    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/3/38/York_Park_2018.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
-    "pageUrl": "https://en.wikipedia.org/wiki/York_Park",
+    "title": "History of education in Wales (1870–1939)",
+    "description": "",
+    "extract": "Education was expanded greatly in Wales, a country in the United Kingdom, between the passage of the Elementary Education Act 1870 and the outbreak of the Second World War. This included the development of compulsory and publicly funded education, the creation of a national administrative framework for schools, and increasing opportunities for secondary and higher education. The period was marked by debates about religion, language, national identity and the relationship between Welsh institutions and the wider British state.",
+    "imageUrl": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Yr_Ysgol_Gymraeg_%28Hwiangerddi%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
+    "pageUrl": "https://en.wikipedia.org/wiki/History_of_education_in_Wales_(1870%E2%80%931939)",
     "source": "Wikipedia · Today's Featured Article"
   },
   "nasa": {
